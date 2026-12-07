@@ -146,7 +146,7 @@ def main():
         if who and who != "pm":
             body["assigneeId"] = user_ids[who]
         elif who == "pm":
-            body["assigneeId"] = call("GET", "/auth/me", token=admin)["id"]
+            body["assigneeId"] = call("GET", "/auth/me", token=admin)["user"]["id"]
         task_ids[key] = call("POST", f"/projects/{pid}/tasks", body, admin)["id"]
 
     for who, title, content in DISCUSSIONS:
