@@ -1,6 +1,6 @@
 import { taskStatusKey } from "../../shared/constants/task";
-import type { ProjectPeriod } from "../../shared/types/global";
-import type { OverviewStats } from "../../shared/types/progress";
+import type { ProjectPeriod, TaskStatus } from "../../shared/types/global";
+import type { OverviewStats, TodoItem } from "../../shared/types/progress";
 import type { TaskDetail } from "../../shared/types/task";
 import {
   dateToX,
@@ -31,6 +31,29 @@ export function formatKicker(
   const week = getWeekIndex(period.startDate, today);
   const weeks = getTotalWeeks(period.startDate, period.planEnd);
   return `第 ${formatWeekNo(week, weeks)} 周 · 已完成 ${stats.done} 项 · 待推进 ${stats.remaining} 项 · 逾期 ${stats.overdue} 项`;
+}
+
+export interface TodoRow {
+  id: number;
+  title: string;
+  /** 任务现在的状态，决定前面小方块的颜色；任务表里还没有这个任务时为空 */
+  status: TaskStatus | null;
+  tag: string;
+  tone: "late" | "now" | "";
+}
+
+/** 接口的待办（按得分排好）换成面板的行；状态从任务表里按 id 找 */
+export function toTodoRows(
+  items: TodoItem[],
+  taskMap: Record<number, TaskDetail>,
+): TodoRow[] {
+  return items.map((item) => ({
+    id: item.task.id,
+    title: item.task.title,
+    status: taskMap[item.task.id]?.status ?? null,
+    tag: item.overdueDays > 0 ? `逾期 ${item.overdueDays} 天` : item.dueTag,
+    tone: item.overdueDays > 0 ? "late" : item.dueTag === "今天" ? "now" : "",
+  }));
 }
 
 export interface TaskBar {

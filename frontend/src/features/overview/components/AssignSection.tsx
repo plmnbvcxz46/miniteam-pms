@@ -1,19 +1,18 @@
 import { ListRow } from "../../../components/patterns/ListRow";
-import { Panel } from "../../../components/patterns/Panel";
 import { Button } from "../../../components/ui/Button";
 import type {
   AssignSuggestion,
   AssignSuggestionResult,
 } from "../../../shared/types/reports";
-import { pad2 } from "../../../shared/utils/date";
-import styles from "./AssignPanel.module.css";
+import styles from "./AssignSection.module.css";
 
+/** 一屏最多列几条建议，其余折成“还有 N 项” */
 const MAX_ROWS = 3;
 
 type ApplyItems = { taskId: number; userId: number }[];
 
-interface AssignPanelProps {
-  /** 往期不提供建议 */
+export interface AssignState {
+  /** 往期不提供建议，整块不显示 */
   past: boolean;
   result: AssignSuggestionResult | null;
   error: string;
@@ -21,7 +20,6 @@ interface AssignPanelProps {
   /** 没有“编辑任务”权限时为 false，不显示采纳按钮 */
   canApply: boolean;
   onApply: (items: ApplyItems) => void;
-  onOpenTask: (taskId: number) => void;
 }
 
 interface RowProps {
@@ -81,18 +79,8 @@ function AssignRow({
   );
 }
 
-function noteOf(
-  past: boolean,
-  error: string,
-  result: AssignSuggestionResult | null,
-): string | null {
-  if (past) return "往期不提供分配建议";
-  if (error) return error;
-  if (!result) return "正在计算…";
-  return result.items.length === 0 ? "没有待分配的任务" : null;
-}
-
-export default function AssignPanel({
+/** 今日待办下面的“待分配”：没有未分配的任务时什么也不显示 */
+export default function AssignSection({
   past,
   result,
   error,
@@ -100,67 +88,49 @@ export default function AssignPanel({
   canApply,
   onApply,
   onOpenTask,
-}: AssignPanelProps) {
-  const items = result?.items ?? [];
+}: AssignState & { onOpenTask: (taskId: number) => void }) {
+  if (past || error || !result || result.items.length === 0) return null;
+  const items = result.items;
   const shown = items.slice(0, MAX_ROWS);
   const hidden = items.length - shown.length;
-  const note = noteOf(past, error, result);
   const all: ApplyItems = items.flatMap((item) =>
     item.suggested ? [{ taskId: item.task.id, userId: item.suggested.id }] : [],
   );
 
   return (
-    <Panel
-      variant="flat"
-      kicker="// ASSIGN"
-      title="分配建议"
-      scrollable
-      className={styles.panel}
-      headerRight={
-        <>
-          {canApply && all.length > 1 && (
-            <Button
-              size="sm"
-              variant="accent"
-              loading={applying}
-              onClick={() => onApply(all)}
-            >
-              全部采纳
-            </Button>
-          )}
-          <span className={styles.count}>{pad2(items.length)}</span>
-        </>
-      }
-    >
-      <div className={styles.list}>
-        {note && (
-          <ListRow
-            density="compact"
-            title={<span className={styles.mutedText}>{note}</span>}
-          />
-        )}
-        {shown.map((item) => (
-          <AssignRow
-            key={item.task.id}
-            item={item}
-            applying={applying}
-            canApply={canApply}
-            onApply={onApply}
-            onOpenTask={onOpenTask}
-          />
-        ))}
-        {result && items.length > 0 && (
-          <ListRow
-            density="compact"
-            title={
-              <span className={styles.mutedText}>
-                {hidden > 0 ? `还有 ${hidden} 项 · ` : ""}负载方差{" "}
-                {result.varianceBefore} → {result.varianceAfter}
-              </span>
-            }
-          />
+    <>
+      <div className={styles.head}>
+        <span className={styles.label}>待分配 · {items.length}</span>
+        {canApply && all.length > 1 && (
+          <Button
+            size="sm"
+            variant="accent"
+            loading={applying}
+            onClick={() => onApply(all)}
+          >
+            全部采纳
+          </Button>
         )}
       </div>
-    </Panel>
+      {shown.map((item) => (
+        <AssignRow
+          key={item.task.id}
+          item={item}
+          applying={applying}
+          canApply={canApply}
+          onApply={onApply}
+          onOpenTask={onOpenTask}
+        />
+      ))}
+      <ListRow
+        density="compact"
+        title={
+          <span className={styles.muted}>
+            {hidden > 0 ? `还有 ${hidden} 项 · ` : ""}负载方差{" "}
+            {result.varianceBefore} → {result.varianceAfter}
+          </span>
+        }
+      />
+    </>
   );
 }

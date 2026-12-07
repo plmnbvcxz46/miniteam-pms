@@ -1,12 +1,12 @@
 import { PageState } from "../../../components/patterns/PageState";
 import { useOverviewPage } from "../hooks/useOverviewPage";
-import AssignPanel from "./AssignPanel";
 import CriticalChainPanel from "./CriticalChainPanel";
 import FigureStrip from "./FigureStrip";
 import HeadlinePanel from "./HeadlinePanel";
 import OverviewHeader from "./OverviewHeader";
 import styles from "./OverviewPage.module.css";
 import TaskTimelinePanel from "./TaskTimelinePanel";
+import TodoPanel from "./TodoPanel";
 import ProgressPanel from "./ProgressPanel";
 
 export function OverviewPage() {
@@ -48,13 +48,17 @@ export function OverviewPage() {
       </div>
 
       <div className={styles.rowBottom}>
-        <AssignPanel
-          past={page.assign.isPast}
-          result={page.assign.result}
-          error={page.assign.error}
-          applying={page.assign.applying}
-          canApply={page.canAssign}
-          onApply={page.assign.apply}
+        <TodoPanel
+          todos={page.todos}
+          total={overview.todoTotal}
+          assign={{
+            past: page.assign.isPast,
+            result: page.assign.result,
+            error: page.assign.error,
+            applying: page.assign.applying,
+            canApply: page.canAssign,
+            onApply: page.assign.apply,
+          }}
           onOpenTask={page.openTask}
         />
         <ProgressPanel
