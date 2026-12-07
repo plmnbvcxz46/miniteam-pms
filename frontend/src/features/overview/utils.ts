@@ -1,9 +1,9 @@
-import { taskStatusKey } from "../../shared/constants/task";
 import type { ProjectPeriod, TaskStatus } from "../../shared/types/global";
 import type { OverviewStats, TodoItem } from "../../shared/types/progress";
 import type { TaskDetail } from "../../shared/types/task";
 import {
   dateToX,
+  type AxisRange,
   dayEnd,
   formatDayLabel,
   formatWeekNo,
@@ -13,14 +13,6 @@ import {
   toDay,
 } from "../../shared/utils/date";
 import type { TimelineForecast } from "../../shared/utils/forecast";
-
-/** 此刻是当天的几分之几（0 点为 0，正午为 0.5），按 Asia/Shanghai */
-export function getDayProgress(): number {
-  const now = new Date(
-    new Date().toLocaleString("en-US", { timeZone: "Asia/Shanghai" }),
-  );
-  return (now.getHours() * 60 + now.getMinutes()) / (24 * 60);
-}
 
 /** 页头小标题：第 05/10 周 · 已完成 3 项 · 待推进 8 项 · 逾期 1 项 */
 export function formatKicker(
@@ -56,27 +48,11 @@ export function toTodoRows(
   }));
 }
 
-export interface TaskBar {
-  id: number;
-  title: string;
-  planStart: string;
-  dueDate: string;
-  /** 在进行中 / 待开始 / 阻塞 / 已完成 */
-  tone: "on" | "next" | "stuck" | "done";
-  /** 左边缘和宽度，占时间轴的百分比 */
-  left: number;
-  width: number;
-  /** 任务进度 0 到 1 */
-  progress: number;
-}
-
 export interface TaskTimeline {
-  bars: TaskBar[];
+  tasks: TaskDetail[];
+  /** 所有任务条共用的时间轴 */
+  range: AxisRange;
   ticks: { label: string; left: number }[];
-  /** 今天 0 点在时间轴上的位置（百分比） */
-  todayAt: number;
-  /** 一天在时间轴上占的百分比 */
-  dayWidth: number;
 }
 
 /** 概览里最多画几个任务 */
@@ -107,34 +83,13 @@ export function toTaskTimeline(
     start: Math.min(now, ...picked.map((t) => toDay(t.planStart))) - pad,
     end: Math.max(dayEnd(today), ...picked.map((t) => dayEnd(t.dueDate))) + pad,
   };
-  const bars = picked.map((t): TaskBar => {
-    const left = dateToX(t.planStart, range, 100);
-    const right = dateToX(dayEnd(t.dueDate), range, 100);
-    const key = taskStatusKey[t.status];
-    return {
-      id: t.id,
-      title: t.title,
-      planStart: t.planStart,
-      dueDate: t.dueDate,
-      tone:
-        t.status === "DONE"
-          ? "done"
-          : key === "on" || key === "stuck"
-            ? key
-            : "next",
-      left,
-      width: Math.max(0.5, right - left),
-      progress: Math.min(1, Math.max(0, t.progress / 100)),
-    };
-  });
   return {
-    bars,
+    tasks: picked,
+    range,
     ticks: getAxisTicks(range, 4).map((tick) => ({
       label: tick.label,
       left: dateToX(tick.date, range, 100),
     })),
-    todayAt: dateToX(today, range, 100),
-    dayWidth: 100 / (range.end - range.start),
   };
 }
 

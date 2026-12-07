@@ -9,7 +9,6 @@ import { useIssueData } from "../../../stores/issue/useIssueData";
 import { useTaskStore } from "../../../stores/task/taskStore";
 import {
   formatKicker,
-  getDayProgress,
   toTaskTimeline,
   toTodoRows,
 } from "../utils";
@@ -19,7 +18,7 @@ export function useOverviewPage() {
   const navigate = useNavigate();
   const { canEditTask } = useAccess();
   const period = useProjectPeriod();
-  const { taskMap, openTaskForm, version } = useTaskStore();
+  const { taskMap, activityMap, openTaskForm, version } = useTaskStore();
   const assign = useAssignSuggestions();
   const { today } = useIssue();
 
@@ -56,7 +55,8 @@ export function useOverviewPage() {
     assign,
     canAssign: canEditTask && !assign.isPast,
     forecast,
-    dayProgress: getDayProgress(),
+    today,
+    activityMap,
     kicker: overview ? formatKicker(overview.stats, today, period) : "",
     onCreateTask: canEditTask ? () => openTaskForm() : undefined,
     openTask: (taskId: number) => navigate(`/board/task?id=${taskId}`),
