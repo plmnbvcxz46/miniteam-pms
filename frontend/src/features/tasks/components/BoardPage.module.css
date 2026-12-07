@@ -29,8 +29,9 @@
 }
 
 .headSlot {
-  padding: var(--space-3) var(--space-3) var(--space-0);
+  padding: var(--space-3);
   flex-shrink: 0;
+  border-bottom: var(--border-width-thin) solid var(--color-border-strong);
 }
 
 @media (width <= 1099px) {
