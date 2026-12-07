@@ -22,7 +22,7 @@ miniteam-pms/
 │       ├── java/org/miniteam/pms/
 │       │   ├── common/     统一响应体、异常处理
 │       │   └── auth/ user/ project/ task/ progress/
-│       │       report/ collab/ defect/ document/ system/   业务模块，见 features.md
+│       │       report/ collab/ document/ system/   业务模块，见 features.md
 │       └── resources/
 │           ├── application.yaml
 │           ├── mapper/     MyBatis XML，按模块分子目录

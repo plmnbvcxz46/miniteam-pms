@@ -1,6 +1,6 @@
 # 数据库设计
 
-MySQL 8.0，字符集 utf8mb4，InnoDB。表结构以 `backend/src/main/resources/db/migration/` 下的脚本为准，本文的字段表由 `V1__init.sql` 整理。
+MySQL 8.0，字符集 utf8mb4，InnoDB。表结构以 `backend/src/main/resources/db/migration/` 下的脚本为准，本文的字段表由 `V1__init.sql` 整理，`V4__drop_unused_modules.sql` 删掉了缺陷、里程碑、数据字典三块（表 `defect`、`milestone`、`sys_dict` 和 `task.milestone_id`），本文已按删除后的结果写。
 
 ## 表清单
 
@@ -9,24 +9,21 @@ MySQL 8.0，字符集 utf8mb4，InnoDB。表结构以 `backend/src/main/resource
 | 系统 | `sys_user` | 用户 |
 |  | `sys_role` | 系统角色 |
 |  | `sys_config` | 系统参数 |
-|  | `sys_dict` | 数据字典 |
 |  | `operation_log` | 操作日志（同时用于任务操作记录、项目动态、权限变更记录） |
 |  | `notification` | 站内通知 |
 | 项目 | `project` | 项目 |
 |  | `project_member` | 项目成员 |
-|  | `milestone` | 里程碑（阶段） |
 |  | `daily_issue` | 往期日报（每日只读快照） |
 | 任务 | `task` | 任务 |
 |  | `task_dependency` | 任务依赖（只允许同一项目内） |
 | 协作 | `discussion` | 讨论 |
 |  | `comment` | 评论 |
-|  | `defect` | 缺陷 |
 | 文档 | `document` | 文档 |
 |  | `document_version` | 文档版本 |
 
 ## 表间关系
 
-共 32 个外键，命名 `fk_表名_字段名`。
+共 26 个外键，命名 `fk_表名_字段名`。
 
 | 表 | 字段 | 引用 | 被引用记录删除时 |
 |---|---|---|---|
@@ -34,10 +31,8 @@ MySQL 8.0，字符集 utf8mb4，InnoDB。表结构以 `backend/src/main/resource
 | `project` | `owner_id` | `sys_user` | 禁止删除 |
 | `project_member` | `project_id` | `project` | 级联删除 |
 | `project_member` | `user_id` | `sys_user` | 级联删除 |
-| `milestone` | `project_id` | `project` | 级联删除 |
 | `daily_issue` | `project_id` | `project` | 级联删除 |
 | `task` | `project_id` | `project` | 禁止删除 |
-| `task` | `milestone_id` | `milestone` | 置空 |
 | `task` | `parent_id` | `task` | 置空 |
 | `task` | `assignee_id` | `sys_user` | 禁止删除 |
 | `task` | `creator_id` | `sys_user` | 禁止删除 |
@@ -49,10 +44,6 @@ MySQL 8.0，字符集 utf8mb4，InnoDB。表结构以 `backend/src/main/resource
 | `discussion` | `creator_id` | `sys_user` | 禁止删除 |
 | `comment` | `discussion_id` | `discussion` | 级联删除 |
 | `comment` | `user_id` | `sys_user` | 禁止删除 |
-| `defect` | `project_id` | `project` | 级联删除 |
-| `defect` | `task_id` | `task` | 置空 |
-| `defect` | `reporter_id` | `sys_user` | 禁止删除 |
-| `defect` | `assignee_id` | `sys_user` | 置空 |
 | `document` | `project_id` | `project` | 级联删除 |
 | `document` | `task_id` | `task` | 置空 |
 | `document` | `owner_id` | `sys_user` | 禁止删除 |
@@ -72,18 +63,16 @@ MySQL 8.0，字符集 utf8mb4，InnoDB。表结构以 `backend/src/main/resource
 | 登录 | — | `sys_user`、`sys_role` |
 | 建项目 | `project`、`project_member` | — |
 | 邀请成员 | `project_member`、`notification`、`operation_log` | `sys_user` |
-| 划分阶段 | `milestone` | — |
 | 建任务、设依赖 | `task`、`task_dependency` | — |
 | 分配建议 | 确认后写 `task.assignee_id`、`notification` | `task`、`sys_user.skill_tags` |
 | 更新任务状态 | `task`、`operation_log` | — |
 | 讨论 | `discussion`、`comment`、`notification`（@） | — |
 | 上传文档 | `document`、`document_version` | — |
-| 登记与修复缺陷 | `defect` | — |
 | 关键路径、预测完工、延期预警 | 预警写 `notification` | `task`、`task_dependency` |
 | 今日待办（优先级评分） | — | `task`、`sys_config` |
 | 每日零点生成日报 | `daily_issue` | 当日计算结果 |
-| 统计报表 | — | `task`、`defect` |
-| 系统管理 | `sys_user`、`sys_role`、`sys_dict`、`sys_config` | `operation_log` |
+| 统计报表 | — | `task` |
+| 系统管理 | `sys_user`、`sys_role`、`sys_config` | `operation_log` |
 
 ## 页面与数据
 
@@ -93,12 +82,12 @@ MySQL 8.0，字符集 utf8mb4，InnoDB。表结构以 `backend/src/main/resource
 | 概览 | `task`、`task_dependency`、`project_member`、`daily_issue` |
 | 任务看板 | `task`、`task_dependency` |
 | 任务详情 | `task`、`task_dependency`、`document`、`discussion`、`operation_log` |
-| 进度 | `task`、`task_dependency`、`milestone` |
-| 统计报表 | `task`、`defect` |
-| 团队协作 | `discussion`、`comment`、`defect`、`operation_log` |
+| 进度 | `task`、`task_dependency` |
+| 统计报表 | `task` |
+| 团队协作 | `discussion`、`comment`、`operation_log` |
 | 文档 | `document`、`document_version` |
 | 成员与权限 | `project_member`、`sys_user`、`task`、`operation_log` |
-| 系统管理 | `sys_user`、`sys_role`、`sys_dict`、`sys_config`、`operation_log` |
+| 系统管理 | `sys_user`、`sys_role`、`sys_config`、`operation_log` |
 
 ## 字段
 
@@ -152,20 +141,6 @@ MySQL 8.0，字符集 utf8mb4，InnoDB。表结构以 `backend/src/main/resource
 
 唯一：`config_key`
 
-#### `sys_dict` 数据字典
-
-| 字段 | 类型 | 可空 | 默认值 | 说明 |
-|---|---|---|---|---|
-| `id` | BIGINT | 否 |  | 主键，自增 |
-| `dict_type` | VARCHAR(64) | 否 |  | 字典类型 |
-| `label` | VARCHAR(64) | 否 |  | 显示文字 |
-| `value` | VARCHAR(64) | 否 |  | 存储值 |
-| `sort` | INT | 否 | 0 | 排序 |
-| `status` | TINYINT | 否 | 1 | 1 启用 0 停用 |
-| `created_at` | DATETIME | 否 | CURRENT_TIMESTAMP | 创建时间 |
-
-唯一：`dict_type, value`
-
 #### `operation_log` 操作日志（同时用于任务操作记录、项目动态、权限变更记录）
 
 | 字段 | 类型 | 可空 | 默认值 | 说明 |
@@ -173,7 +148,7 @@ MySQL 8.0，字符集 utf8mb4，InnoDB。表结构以 `backend/src/main/resource
 | `id` | BIGINT | 否 |  | 主键，自增 |
 | `user_id` | BIGINT | 是 |  | 操作人，系统自动操作为空 |
 | `project_id` | BIGINT | 是 |  | 所属项目 |
-| `target_type` | VARCHAR(32) | 否 |  | 对象类型：TASK/DOCUMENT/MEMBER/PROJECT/DEFECT… |
+| `target_type` | VARCHAR(32) | 否 |  | 对象类型：TASK/DOCUMENT/MEMBER/PROJECT/DISCUSSION… |
 | `target_id` | BIGINT | 是 |  | 对象 ID |
 | `action` | VARCHAR(64) | 否 |  | 动作编码 |
 | `detail` | VARCHAR(500) | 是 |  | 可读描述 |
@@ -189,7 +164,7 @@ MySQL 8.0，字符集 utf8mb4，InnoDB。表结构以 `backend/src/main/resource
 | `id` | BIGINT | 否 |  | 主键，自增 |
 | `user_id` | BIGINT | 否 |  | 接收人 |
 | `project_id` | BIGINT | 是 |  | 所属项目 |
-| `type` | VARCHAR(32) | 否 |  | ASSIGN/MENTION/DELAY/DEFECT/SYSTEM… |
+| `type` | VARCHAR(32) | 否 |  | ASSIGN/MENTION/DELAY/SYSTEM… |
 | `title` | VARCHAR(128) | 否 |  | 标题 |
 | `content` | VARCHAR(500) | 是 |  | 内容 |
 | `link` | VARCHAR(255) | 是 |  | 点击跳转的前端路由 |
@@ -235,23 +210,6 @@ MySQL 8.0，字符集 utf8mb4，InnoDB。表结构以 `backend/src/main/resource
 唯一：`project_id, user_id`  
 索引：`user_id`
 
-#### `milestone` 里程碑（阶段）
-
-| 字段 | 类型 | 可空 | 默认值 | 说明 |
-|---|---|---|---|---|
-| `id` | BIGINT | 否 |  | 主键，自增 |
-| `project_id` | BIGINT | 否 |  | 所属项目 |
-| `name` | VARCHAR(64) | 否 |  | 名称 |
-| `description` | VARCHAR(255) | 是 |  | 描述 |
-| `due_date` | DATE | 否 |  | 截止日期 |
-| `status` | VARCHAR(16) | 否 | PENDING | PENDING 未完成 / DONE 已完成 |
-| `completed_at` | DATETIME | 是 |  | 完成时间 |
-| `sort` | INT | 否 | 0 | 排序 |
-| `created_at` | DATETIME | 否 | CURRENT_TIMESTAMP | 创建时间 |
-| `updated_at` | DATETIME | 否 | CURRENT_TIMESTAMP，更新时自动刷新 | 更新时间 |
-
-索引：`project_id, sort`
-
 #### `daily_issue` 往期日报（每日只读快照）
 
 | 字段 | 类型 | 可空 | 默认值 | 说明 |
@@ -279,7 +237,6 @@ MySQL 8.0，字符集 utf8mb4，InnoDB。表结构以 `backend/src/main/resource
 | `id` | BIGINT | 否 |  | 主键，自增 |
 | `project_id` | BIGINT | 否 |  | 所属项目 |
 | `task_no` | INT | 否 |  | 项目内编号，显示为 T-编号 |
-| `milestone_id` | BIGINT | 是 |  | 所属阶段 |
 | `parent_id` | BIGINT | 是 |  | 父任务，子任务拆分用 |
 | `title` | VARCHAR(128) | 否 |  | 标题 |
 | `description` | TEXT | 是 |  | 描述 |
@@ -301,7 +258,7 @@ MySQL 8.0，字符集 utf8mb4，InnoDB。表结构以 `backend/src/main/resource
 | `updated_at` | DATETIME | 否 | CURRENT_TIMESTAMP，更新时自动刷新 | 更新时间 |
 
 唯一：`project_id, task_no`  
-索引：`project_id, status, sort_order`；`assignee_id, status`；`milestone_id`；`parent_id`
+索引：`project_id, status, sort_order`；`assignee_id, status`；`parent_id`
 
 #### `task_dependency` 任务依赖（只允许同一项目内）
 
@@ -347,27 +304,6 @@ MySQL 8.0，字符集 utf8mb4，InnoDB。表结构以 `backend/src/main/resource
 
 索引：`discussion_id, created_at`
 
-#### `defect` 缺陷
-
-| 字段 | 类型 | 可空 | 默认值 | 说明 |
-|---|---|---|---|---|
-| `id` | BIGINT | 否 |  | 主键，自增 |
-| `project_id` | BIGINT | 否 |  | 所属项目 |
-| `task_id` | BIGINT | 是 |  | 关联任务 |
-| `module` | VARCHAR(64) | 是 |  | 关联模块 |
-| `title` | VARCHAR(128) | 否 |  | 标题 |
-| `steps` | TEXT | 是 |  | 复现说明 |
-| `severity` | VARCHAR(16) | 否 | NORMAL | FATAL 致命 / SEVERE 严重 / NORMAL 一般 / MINOR 轻微 |
-| `status` | VARCHAR(16) | 否 | PENDING | PENDING 待确认 / FIXED 已修复 / CLOSED 已关闭 |
-| `reporter_id` | BIGINT | 否 |  | 登记人（测试人员） |
-| `assignee_id` | BIGINT | 是 |  | 修复人 |
-| `fixed_at` | DATETIME | 是 |  | 修复时间 |
-| `closed_at` | DATETIME | 是 |  | 回归通过时间 |
-| `created_at` | DATETIME | 否 | CURRENT_TIMESTAMP | 创建时间 |
-| `updated_at` | DATETIME | 否 | CURRENT_TIMESTAMP，更新时自动刷新 | 更新时间 |
-
-索引：`project_id, status`；`task_id`；`assignee_id`
-
 ### 文档
 
 #### `document` 文档
@@ -378,7 +314,7 @@ MySQL 8.0，字符集 utf8mb4，InnoDB。表结构以 `backend/src/main/resource
 | `project_id` | BIGINT | 否 |  | 所属项目 |
 | `task_id` | BIGINT | 是 |  | 关联任务，空为项目文档 |
 | `name` | VARCHAR(128) | 否 |  | 名称 |
-| `category` | VARCHAR(32) | 否 | OTHER | 分类，见字典 doc_category |
+| `category` | VARCHAR(32) | 否 | OTHER | 分类：REQUIREMENT / DESIGN / API / TEST / MEETING / OTHER |
 | `owner_id` | BIGINT | 否 |  | 负责人 |
 | `status` | VARCHAR(16) | 否 | REVISING | REVISING 修订中 / FINAL 定稿 |
 | `current_version` | VARCHAR(16) | 是 |  | 当前版本号，如 v0.6 |
@@ -412,6 +348,5 @@ MySQL 8.0，字符集 utf8mb4，InnoDB。表结构以 `backend/src/main/resource
 |---|---|
 | `sys_role` | ADMIN 系统管理员（权限 `system:view`）、USER 普通用户（无系统权限）。`V1` 里的 5 个角色已由 `V2__system_roles.sql` 改成这两个，项目内角色见 `project_member.project_role` |
 | `sys_config` | 优先级权重 w1=0.30、w2=0.30、w3=0.25、w4=0.15，α=0.5，今日待办 5 条，默认每周工时上限 40 小时 |
-| `sys_dict` | 任务状态、文档分类、文档状态、缺陷严重级别、缺陷状态 |
 
 迁移脚本不预置用户账号。后端启动时如果 `sys_user` 为空，会按配置 `app.admin`（环境变量 `ADMIN_USERNAME`、`ADMIN_PASSWORD`，默认 `admin` / `123456`）自动创建一个系统管理员。
