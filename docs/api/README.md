@@ -6,13 +6,9 @@
 
 项目设置 → 导入数据 → OpenAPI/Swagger → 选择 `openapi.yaml`。文件更新后重新导入，覆盖同名接口。
 
-## 前端生成类型
+## 前端类型
 
-在 `frontend/` 下执行：
-
-```bash
-pnpm dlx openapi-typescript ../docs/api/openapi.yaml -o src/api/schema.d.ts
-```
+前端的类型手写在 `frontend/src/shared/types/`，字段和结构严格对齐本文件，改接口时一起改。
 
 ## 分组
 
@@ -21,7 +17,7 @@ pnpm dlx openapi-typescript ../docs/api/openapi.yaml -o src/api/schema.d.ts
 | 认证 | `/auth/*` |
 | 用户管理、角色权限 | `/users`、`/roles` |
 | 项目、成员 | `/projects`、`/projects/{projectId}/members` |
-| 任务、依赖 | `/projects/{projectId}/tasks`、`/board`、`/todo`、`/tasks/{taskId}`、`/dependencies` |
+| 任务、依赖 | `/projects/{projectId}/tasks`、`/board`、`/todo`、`/tasks/{taskId}`、`/tasks/{taskId}/predecessors` |
 | 进度 | `/projects/{projectId}/gantt`、`/critical-path` |
 | 统计报表 | `/projects/{projectId}/reports/*`、`/workload`、`/assign-suggestions` |
 | 团队协作 | `/discussions`、`/comments`、`/activities` |
