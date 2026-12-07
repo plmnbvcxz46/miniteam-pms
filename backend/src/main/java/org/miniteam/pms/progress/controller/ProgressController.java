@@ -24,19 +24,16 @@ public class ProgressController {
         this.progressService = progressService;
     }
 
-    /** milestoneId 里程碑不实现，忽略 */
     @GetMapping("/projects/{projectId}/gantt")
     public Result<GanttVO> gantt(
             @PathVariable Long projectId,
-            @RequestParam(required = false) Long milestoneId,
             @RequestParam(required = false) @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate from,
             @RequestParam(required = false) @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate to) {
         return Result.ok(progressService.gantt(projectId, from, to));
     }
 
     @GetMapping("/projects/{projectId}/critical-path")
-    public Result<CriticalPathVO> criticalPath(
-            @PathVariable Long projectId, @RequestParam(required = false) Long milestoneId) {
+    public Result<CriticalPathVO> criticalPath(@PathVariable Long projectId) {
         return Result.ok(progressService.criticalPath(projectId));
     }
 

@@ -199,6 +199,31 @@ public class MemberService {
                 ctx.user().realName() + (after ? " 授予 " : " 收回 ") + target.getRealName() + " " + perm.label());
     }
 
+    /** 移出项目：他负责的任务变成没有负责人；项目至少要留一位项目经理 */
+    @Transactional
+    public void remove(Long projectId, Long userId) {
+        ProjectContext ctx = access.require(projectId);
+        ctx.requirePermission(ProjectPerm.MANAGE_MEMBER);
+        ctx.requireWritable();
+        ProjectMember target = load(projectId, userId);
+        if (ProjectRole.PM.name().equals(target.getProjectRole())) {
+            ctx.requirePm();
+            if (memberMapper.countByRole(projectId, ProjectRole.PM.name()) <= 1) {
+                throw new BusinessException(ResultCode.CONFLICT, "项目至少要有一位项目经理");
+            }
+        }
+        int tasks = taskMapper.unassignByUser(projectId, userId);
+        memberMapper.delete(projectId, userId);
+        logService.record(
+                ctx.user().id(),
+                projectId,
+                TARGET_MEMBER,
+                userId,
+                "REMOVE",
+                ctx.user().realName() + " 把 " + target.getRealName() + " 移出了项目"
+                        + (tasks > 0 ? "，他负责的 " + tasks + " 个任务变成未指派" : ""));
+    }
+
     private MemberVO toVO(Long projectId, Long userId) {
         return MemberVO.of(
                 memberMapper.find(projectId, userId),

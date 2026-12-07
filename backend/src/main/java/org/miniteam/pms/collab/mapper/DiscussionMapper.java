@@ -26,6 +26,14 @@ public interface DiscussionMapper {
     /** 项目里全部讨论的全部评论，往期存档和协作页快照用 */
     List<Comment> listCommentsByProject(@Param("projectId") Long projectId);
 
+    /** 删讨论，评论随外键级联删除 */
+    void delete(@Param("id") Long id);
+
+    void deleteComment(@Param("id") Long id);
+
+    /** 删评论后重算评论数和最后评论时间 */
+    void refresh(@Param("id") Long id);
+
     Comment findComment(@Param("id") Long id);
 
     void insertComment(Comment comment);

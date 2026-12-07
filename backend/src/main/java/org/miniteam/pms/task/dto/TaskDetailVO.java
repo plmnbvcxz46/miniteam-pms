@@ -8,10 +8,7 @@ import org.miniteam.pms.collab.dto.DiscussionBriefVO;
 import org.miniteam.pms.document.dto.DocumentBriefVO;
 import org.miniteam.pms.user.dto.UserBriefVO;
 
-/**
- * 接口里的 TaskDetail（TaskCard 的字段加详情字段，同一层）。
- * milestone 固定为 null。
- */
+/** 接口里的 TaskDetail（TaskCard 的字段加详情字段，同一层）。 */
 public record TaskDetailVO(
         Long id,
         Integer taskNo,
@@ -25,7 +22,6 @@ public record TaskDetailVO(
         int overdueDays,
         int sortOrder,
         Long parentId,
-        Long milestoneId,
         @JsonFormat(pattern = "yyyy-MM-dd") LocalDate actualEnd,
         Long projectId,
         String description,
@@ -39,7 +35,6 @@ public record TaskDetailVO(
         @JsonFormat(pattern = "yyyy-MM-dd") LocalDate planStart,
         @JsonFormat(pattern = "yyyy-MM-dd") LocalDate actualStart,
         TaskRefVO parent,
-        Object milestone,
         List<DependencyTaskVO> predecessors,
         List<DependencyTaskVO> successors,
         List<TaskCardVO> subtasks,

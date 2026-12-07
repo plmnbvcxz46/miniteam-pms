@@ -34,6 +34,9 @@ public interface TaskMapper {
 
     void delete(@Param("id") Long id);
 
+    /** 把某个成员在项目里负责的任务全部改成没有负责人，返回改了几个（移出项目时用） */
+    int unassignByUser(@Param("projectId") Long projectId, @Param("userId") Long userId);
+
     /** 每个成员未完成任务的预估工时之和与任务数 */
     List<WorkloadRow> workloadByProject(@Param("projectId") Long projectId);
 }

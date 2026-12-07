@@ -9,7 +9,7 @@
     </resultMap>
 
     <sql id="selectTask">
-        SELECT t.id, t.project_id, t.task_no, t.milestone_id, t.parent_id, t.title, t.description, t.status,
+        SELECT t.id, t.project_id, t.task_no, t.parent_id, t.title, t.description, t.status,
                t.assignee_id, a.username AS assignee_username, a.real_name AS assignee_real_name,
                t.creator_id, c.username AS creator_username, c.real_name AS creator_real_name,
                t.importance, t.urgency, t.plan_days, t.est_hours, t.required_skills, t.progress,
@@ -45,10 +45,10 @@
     </select>
 
     <insert id="insert" useGeneratedKeys="true" keyProperty="id">
-        INSERT INTO task (project_id, task_no, milestone_id, parent_id, title, description, status, assignee_id,
+        INSERT INTO task (project_id, task_no, parent_id, title, description, status, assignee_id,
                           creator_id, importance, urgency, plan_days, est_hours, required_skills, progress,
                           plan_start, due_date, actual_start, actual_end, sort_order)
-        VALUES (#{projectId}, #{taskNo}, #{milestoneId}, #{parentId}, #{title}, #{description}, #{status},
+        VALUES (#{projectId}, #{taskNo}, #{parentId}, #{title}, #{description}, #{status},
                 #{assigneeId}, #{creatorId}, #{importance}, #{urgency}, #{planDays}, #{estHours},
                 #{requiredSkills,typeHandler=org.miniteam.pms.common.mybatis.JsonStringListTypeHandler},
                 #{progress}, #{planStart}, #{dueDate}, #{actualStart}, #{actualEnd}, #{sortOrder})
@@ -84,4 +84,8 @@
         WHERE project_id = #{projectId} AND assignee_id IS NOT NULL AND status &lt;&gt; 'DONE'
         GROUP BY assignee_id
     </select>
+
+    <update id="unassignByUser">
+        UPDATE task SET assignee_id = NULL WHERE project_id = #{projectId} AND assignee_id = #{userId}
+    </update>
 </mapper>

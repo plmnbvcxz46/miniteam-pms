@@ -10,7 +10,7 @@
 
 ## 包结构
 
-- 根包 `org.miniteam.pms`，按业务模块分包：`auth` `user` `project` `task` `progress` `report` `collab` `defect` `document` `system`，模块职责见各包 `package-info.java` 和 `docs/features.md`。
+- 根包 `org.miniteam.pms`，按业务模块分包：`auth` `user` `project` `task` `progress` `report` `collab` `document` `system`，模块职责见各包 `package-info.java` 和 `docs/features.md`。
 - 模块内分层：`controller` `service` `mapper` `entity` `dto`，按需建子包。只改自己任务所属的模块。
 - 通用代码放 `common`，不放业务逻辑。
 - MyBatis XML 放 `src/main/resources/mapper/<模块>/`。

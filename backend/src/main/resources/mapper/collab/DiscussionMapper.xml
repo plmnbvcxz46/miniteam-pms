@@ -51,6 +51,21 @@
         UPDATE discussion SET comment_count = comment_count + 1, last_comment_at = NOW() WHERE id = #{id}
     </update>
 
+    <delete id="delete">
+        DELETE FROM discussion WHERE id = #{id}
+    </delete>
+
+    <delete id="deleteComment">
+        DELETE FROM comment WHERE id = #{id}
+    </delete>
+
+    <update id="refresh">
+        UPDATE discussion
+        SET comment_count = (SELECT COUNT(*) FROM comment WHERE discussion_id = #{id}),
+            last_comment_at = (SELECT MAX(created_at) FROM comment WHERE discussion_id = #{id})
+        WHERE id = #{id}
+    </update>
+
     <select id="listComments" resultMap="commentMap">
         <include refid="selectComment"/>
         WHERE c.discussion_id = #{discussionId}

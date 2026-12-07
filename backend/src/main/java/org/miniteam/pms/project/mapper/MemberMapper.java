@@ -18,5 +18,7 @@ public interface MemberMapper {
     /** 按 projectId + userId 更新角色、岗位和四项权限 */
     void update(ProjectMember member);
 
+    void delete(@Param("projectId") Long projectId, @Param("userId") Long userId);
+
     int countByRole(@Param("projectId") Long projectId, @Param("projectRole") String projectRole);
 }

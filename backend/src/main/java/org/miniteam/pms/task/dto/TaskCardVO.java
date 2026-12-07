@@ -4,7 +4,7 @@ import com.fasterxml.jackson.annotation.JsonFormat;
 import java.time.LocalDate;
 import org.miniteam.pms.user.dto.UserBriefVO;
 
-/** 接口里的 TaskCard。milestoneId 前端已不用，固定为 null。 */
+/** 接口里的 TaskCard。 */
 public record TaskCardVO(
         Long id,
         Integer taskNo,
@@ -18,5 +18,4 @@ public record TaskCardVO(
         int overdueDays,
         int sortOrder,
         Long parentId,
-        Long milestoneId,
         @JsonFormat(pattern = "yyyy-MM-dd") LocalDate actualEnd) {}

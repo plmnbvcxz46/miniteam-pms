@@ -7,10 +7,12 @@ import org.miniteam.pms.project.dto.ActivityVO;
 import org.miniteam.pms.task.dto.BoardVO;
 import org.miniteam.pms.task.dto.DependencyTaskVO;
 import org.miniteam.pms.task.dto.PredecessorsSet;
+import org.miniteam.pms.task.dto.TaskAssign;
 import org.miniteam.pms.task.dto.TaskCardVO;
 import org.miniteam.pms.task.dto.TaskCreate;
 import org.miniteam.pms.task.dto.TaskDetailVO;
 import org.miniteam.pms.task.dto.TaskPosition;
+import org.miniteam.pms.task.dto.TaskProgress;
 import org.miniteam.pms.task.dto.TaskStatusChange;
 import org.miniteam.pms.task.dto.TaskUpdate;
 import org.miniteam.pms.task.service.TaskService;
@@ -75,6 +77,16 @@ public class TaskController {
     @PutMapping("/tasks/{taskId}/status")
     public Result<TaskCardVO> status(@PathVariable Long taskId, @Valid @RequestBody TaskStatusChange request) {
         return Result.ok(taskService.changeStatus(taskId, request.status()));
+    }
+
+    @PutMapping("/tasks/{taskId}/progress")
+    public Result<TaskCardVO> progress(@PathVariable Long taskId, @Valid @RequestBody TaskProgress request) {
+        return Result.ok(taskService.updateProgress(taskId, request.progress()));
+    }
+
+    @PutMapping("/tasks/{taskId}/assignee")
+    public Result<TaskCardVO> assignee(@PathVariable Long taskId, @RequestBody TaskAssign request) {
+        return Result.ok(taskService.assign(taskId, request.assigneeId()));
     }
 
     @PutMapping("/tasks/{taskId}/position")

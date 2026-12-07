@@ -49,6 +49,16 @@
         UPDATE document SET current_version = #{currentVersion} WHERE id = #{id}
     </update>
 
+    <update id="updateInfo">
+        UPDATE document
+        SET name = #{name}, category = #{category}, task_id = #{taskId}, owner_id = #{ownerId}, due_date = #{dueDate}
+        WHERE id = #{id}
+    </update>
+
+    <delete id="delete">
+        DELETE FROM document WHERE id = #{id}
+    </delete>
+
     <update id="finalizeDocument">
         UPDATE document SET status = 'FINAL', finalized_at = NOW() WHERE id = #{id}
     </update>

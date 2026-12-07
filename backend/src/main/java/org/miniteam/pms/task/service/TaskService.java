@@ -430,6 +430,48 @@ public class TaskService {
         return card(snap.byId.get(taskId), snap);
     }
 
+    /** 单独指派或取消分配负责人，等同于改任务时只传负责人 */
+    @Transactional
+    public TaskCardVO assign(Long taskId, Long assigneeId) {
+        TaskUpdate req = new TaskUpdate();
+        req.setAssigneeId(assigneeId);
+        update(taskId, req);
+        Task task = load(taskId);
+        ProjectContext ctx = access.require(task.getProjectId());
+        ProjectTaskSnapshot snap = snapshot(ctx);
+        return card(snap.byId.get(taskId), snap);
+    }
+
+    /** 更新进度：项目里有“编辑任务”权限的人或任务负责人可以改；待开始和已完成的任务不能改 */
+    @Transactional
+    public TaskCardVO updateProgress(Long taskId, int progress) {
+        Task task = load(taskId);
+        ProjectContext ctx = access.require(task.getProjectId());
+        ctx.requireWritable();
+        if (!ctx.can(ProjectPerm.EDIT_TASK) && !ctx.user().id().equals(task.getAssigneeId())) {
+            throw new BusinessException(ResultCode.FORBIDDEN, "只能更新自己负责的任务的进度");
+        }
+        if (isDone(task)) {
+            throw new BusinessException(ResultCode.CONFLICT, "任务已完成，进度不能再改");
+        }
+        if (TaskStatus.TODO.name().equals(task.getStatus())) {
+            throw new BusinessException(ResultCode.CONFLICT, "任务还没开始，先移到进行中再更新进度");
+        }
+        if (task.getProgress() != null && task.getProgress() != progress) {
+            task.setProgress(progress);
+            taskMapper.updateStatus(task);
+            logService.record(
+                    ctx.user().id(),
+                    task.getProjectId(),
+                    TARGET_TASK,
+                    taskId,
+                    "PROGRESS",
+                    ctx.user().realName() + " 把任务进度更新为 " + progress + "%");
+        }
+        ProjectTaskSnapshot snap = snapshot(ctx);
+        return card(snap.byId.get(taskId), snap);
+    }
+
     @Transactional
     public List<DependencyTaskVO> setPredecessors(Long taskId, List<Long> preTaskIds) {
         Task task = load(taskId);
@@ -744,7 +786,6 @@ public class TaskService {
                 WorkdayCalendar.overdueDays(t.getDueDate(), snap.today, isDone(t)),
                 t.getSortOrder(),
                 t.getParentId(),
-                null,
                 t.getActualEnd());
     }
 
@@ -795,7 +836,6 @@ public class TaskService {
                 c.overdueDays(),
                 c.sortOrder(),
                 c.parentId(),
-                null,
                 c.actualEnd(),
                 t.getProjectId(),
                 t.getDescription(),
@@ -809,7 +849,6 @@ public class TaskService {
                 t.getPlanStart(),
                 t.getActualStart(),
                 TaskRefVO.of(parent),
-                null,
                 dependencies(snap, snap.preds.getOrDefault(t.getId(), List.of()), t.getId(), true),
                 dependencies(snap, snap.succs.getOrDefault(t.getId(), List.of()), t.getId(), false),
                 subtasks,

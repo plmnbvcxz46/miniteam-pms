@@ -42,10 +42,8 @@ public class ReportController {
         return Result.ok(reportService.weeklyCompleted(projectId));
     }
 
-    /** milestoneId 里程碑不实现，忽略 */
     @GetMapping("/projects/{projectId}/reports/duration-deviation")
-    public Result<List<ReportsVO.DurationDeviation>> durationDeviation(
-            @PathVariable Long projectId, @RequestParam(required = false) Long milestoneId) {
+    public Result<List<ReportsVO.DurationDeviation>> durationDeviation(@PathVariable Long projectId) {
         return Result.ok(reportService.durationDeviation(projectId));
     }
 

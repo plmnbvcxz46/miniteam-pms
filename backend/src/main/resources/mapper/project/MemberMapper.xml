@@ -45,4 +45,8 @@
     <select id="countByRole" resultType="int">
         SELECT COUNT(*) FROM project_member WHERE project_id = #{projectId} AND project_role = #{projectRole}
     </select>
+
+    <delete id="delete">
+        DELETE FROM project_member WHERE project_id = #{projectId} AND user_id = #{userId}
+    </delete>
 </mapper>

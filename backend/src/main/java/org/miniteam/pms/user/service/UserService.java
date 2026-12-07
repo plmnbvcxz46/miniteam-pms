@@ -63,6 +63,11 @@ public class UserService {
         return PageResult.of(total, list);
     }
 
+    public UserVO get(Long userId) {
+        AuthContext.requireAdmin();
+        return UserVO.of(load(userId));
+    }
+
     @Transactional
     public UserVO create(UserCreate request) {
         LoginUser operator = AuthContext.requireAdmin();

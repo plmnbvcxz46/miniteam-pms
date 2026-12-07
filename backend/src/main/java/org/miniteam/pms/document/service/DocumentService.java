@@ -18,6 +18,7 @@ import org.miniteam.pms.document.DocumentVersionNo;
 import org.miniteam.pms.document.DocumentViews;
 import org.miniteam.pms.document.dto.DocumentDetailVO;
 import org.miniteam.pms.document.dto.DocumentItemVO;
+import org.miniteam.pms.document.dto.DocumentUpdate;
 import org.miniteam.pms.document.dto.DocumentVersionVO;
 import org.miniteam.pms.document.entity.Document;
 import org.miniteam.pms.document.entity.DocumentVersion;
@@ -250,6 +251,80 @@ public class DocumentService {
                     ctx.user().realName() + " 把文档《" + doc.getName() + "》定稿了");
         }
         return DocumentViews.item(load(documentId), tasks(doc.getProjectId()), today(ctx));
+    }
+
+    /** 改文档信息。没定稿的才能改关联任务；已完成的任务不能再挂新文档 */
+    @Transactional
+    public DocumentDetailVO update(Long documentId, DocumentUpdate req) {
+        Document doc = load(documentId);
+        ProjectContext ctx = access.require(doc.getProjectId());
+        ctx.requirePermission(ProjectPerm.EDIT_DOC);
+        ctx.requireWritable();
+        if (req.name() != null) {
+            if (req.name().isBlank()) {
+                throw new BusinessException(ResultCode.BAD_REQUEST, "文档名称不能为空");
+            }
+            doc.setName(req.name().trim());
+        }
+        if (req.category() != null) {
+            if (!CATEGORIES.contains(req.category())) {
+                throw new BusinessException(ResultCode.BAD_REQUEST, "文档分类不对");
+            }
+            doc.setCategory(req.category());
+        }
+        if (req.taskId() != null && !req.taskId().equals(doc.getTaskId())) {
+            if (DocumentViews.FINAL.equals(doc.getStatus())) {
+                throw new BusinessException(ResultCode.CONFLICT, "已经定稿的文档不能换关联任务");
+            }
+            Task task = taskMapper.findById(req.taskId());
+            if (task == null || !doc.getProjectId().equals(task.getProjectId())) {
+                throw new BusinessException(ResultCode.BAD_REQUEST, "关联的任务不存在，或不在这个项目里");
+            }
+            if (TaskStatus.DONE.name().equals(task.getStatus())) {
+                throw new BusinessException(ResultCode.CONFLICT, "任务已经完成，不能再关联新文档");
+            }
+            doc.setTaskId(req.taskId());
+        }
+        if (req.ownerId() != null && !req.ownerId().equals(doc.getOwnerId())) {
+            if (memberMapper.find(doc.getProjectId(), req.ownerId()) == null) {
+                throw new BusinessException(ResultCode.BAD_REQUEST, "负责人必须是项目成员");
+            }
+            doc.setOwnerId(req.ownerId());
+        }
+        if (req.dueDate() != null) {
+            doc.setDueDate(req.dueDate());
+        }
+        documentMapper.updateInfo(doc);
+        logService.record(
+                ctx.user().id(),
+                doc.getProjectId(),
+                TARGET,
+                documentId,
+                "UPDATE",
+                ctx.user().realName() + " 修改了文档《" + doc.getName() + "》的信息");
+        return detail(ctx, load(documentId));
+    }
+
+    /** 删文档和它的全部版本；已定稿的文档只有项目经理能删 */
+    @Transactional
+    public void delete(Long documentId) {
+        Document doc = load(documentId);
+        ProjectContext ctx = access.require(doc.getProjectId());
+        ctx.requirePermission(ProjectPerm.EDIT_DOC);
+        ctx.requireWritable();
+        if (DocumentViews.FINAL.equals(doc.getStatus())) {
+            ctx.requirePm();
+        }
+        List<DocumentVersion> versions = documentMapper.listVersions(documentId);
+        documentMapper.delete(documentId);
+        logService.record(
+                ctx.user().id(),
+                doc.getProjectId(),
+                TARGET,
+                documentId,
+                "DELETE",
+                ctx.user().realName() + " 删除了文档《" + doc.getName() + "》");
+        versions.forEach(v -> deleteQuietly(v.getFilePath()));
     }
 
     // ---------- 内部 ----------
