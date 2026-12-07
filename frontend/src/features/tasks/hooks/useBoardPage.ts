@@ -14,6 +14,7 @@ import {
   toFullIndex,
 } from "../../../stores/task/utils";
 import type { BoardFilter } from "../components/BoardHeader";
+import { useBatchAssign } from "./useBatchAssign";
 import { useCardDrag, type DropTarget } from "./useCardDrag";
 
 export function useBoardPage() {
@@ -25,6 +26,7 @@ export function useBoardPage() {
   const { taskMap, activityMap, moveTask, openTaskForm, freshTaskId } =
     useTaskStore();
   const [filter, setFilter] = useState<BoardFilter>("all");
+  const batch = useBatchAssign();
 
   const handleDrop = async (taskId: number, target: DropTarget) => {
     const index = toFullIndex(taskMap, taskId, target, canViewTask);
@@ -53,6 +55,11 @@ export function useBoardPage() {
   };
 
   const handleOpenTask = (taskId: number) => {
+    if (batch.selecting) {
+      const task = taskMap[taskId];
+      if (task && canEditTask && task.status !== "DONE") batch.toggle(taskId);
+      return;
+    }
     if (!wasDragged()) navigate(`/board/task?id=${taskId}`);
   };
 
@@ -79,5 +86,7 @@ export function useBoardPage() {
     handlePress,
     handleOpenTask,
     handleCreateTask: canEditTask ? () => openTaskForm() : undefined,
+    batch,
+    handleBatchAssign: canEditTask && !isPast ? batch.start : undefined,
   };
 }

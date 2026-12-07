@@ -41,6 +41,11 @@
   outline-offset: var(--space-1);
 }
 
+.card[data-selected="true"] {
+  outline: var(--border-width-thick) solid var(--color-accent);
+  outline-offset: calc(var(--space-1) * -1);
+}
+
 .card[data-dimmed="true"] {
   opacity: 0.22;
 }

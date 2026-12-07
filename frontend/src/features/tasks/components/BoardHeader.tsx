@@ -17,6 +17,8 @@ interface BoardHeaderProps {
   onChangeFilter: (filter: BoardFilter) => void;
   /** 没有“编辑任务”权限时不传，按钮不显示 */
   onCreateTask?: () => void;
+  /** 没有“编辑任务”权限或在往期时不传 */
+  onBatchAssign?: () => void;
 }
 
 export default function BoardHeader({
@@ -24,6 +26,7 @@ export default function BoardHeader({
   filter,
   onChangeFilter,
   onCreateTask,
+  onBatchAssign,
 }: BoardHeaderProps) {
   return (
     <PageHeader
@@ -47,6 +50,9 @@ export default function BoardHeader({
               </ToggleGroupItem>
             ))}
           </ToggleGroup>
+          {onBatchAssign && (
+            <Button onClick={onBatchAssign}>批量指派</Button>
+          )}
           {onCreateTask && (
             <Button variant="accent" onClick={onCreateTask}>
               + 新建任务

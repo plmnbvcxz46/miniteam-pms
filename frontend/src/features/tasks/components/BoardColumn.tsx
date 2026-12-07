@@ -23,6 +23,8 @@ interface BoardColumnProps {
     target: DropTarget,
   ) => void;
   onOpenTask: (taskId: number) => void;
+  /** 批量指派模式下已勾选的任务，不传表示不在该模式 */
+  selectedIds?: number[];
   /** 列头下方的内容，例如“新建任务”按钮 */
   head?: ReactNode;
   /** 卡片列表下方的内容，例如“因此受阻” */
@@ -41,6 +43,7 @@ export default function BoardColumn({
   freshTaskId,
   onPressCard,
   onOpenTask,
+  selectedIds,
   head,
   children,
 }: BoardColumnProps) {
@@ -64,6 +67,7 @@ export default function BoardColumn({
       <div className={styles.drop} data-drop-zone="true" data-status={status}>
         {visible.map((task, index) => {
           const locked = isPast || !canMove(task);
+          const selecting = selectedIds !== undefined;
           return (
             <Fragment key={task.id}>
               {index === placeholderIndex && placeholder}
@@ -75,8 +79,11 @@ export default function BoardColumn({
                 fresh={task.id === freshTaskId}
                 locked={locked}
                 boardDragging={drag !== null}
+                selected={
+                  selecting ? selectedIds.includes(task.id) : undefined
+                }
                 onPointerDown={
-                  !locked
+                  !locked && !selecting
                     ? (e) => onPressCard(e, task.id, { status, index })
                     : undefined
                 }

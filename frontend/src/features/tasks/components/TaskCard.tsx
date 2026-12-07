@@ -16,6 +16,8 @@ interface TaskCardProps {
   lifted?: boolean;
   floating?: boolean;
   boardDragging?: boolean;
+  /** 批量指派模式：undefined 不在选择模式，否则表示是否已勾选 */
+  selected?: boolean;
   style?: CSSProperties;
   onPointerDown?: (e: PointerEvent<HTMLElement>) => void;
   onClick?: () => void;
@@ -42,6 +44,27 @@ function CardDue({ task, today }: { task: TaskDetail; today: string }) {
   return <span className={styles.dueText}>{date ? formatMonthDay(date) : "—"}</span>;
 }
 
+function CardTag({
+  task,
+  selected,
+}: {
+  task: TaskDetail;
+  selected?: boolean;
+}) {
+  if (task.critical) {
+    return (
+      <Badge variant="solid" size="sm">
+        ■ 关键路径
+      </Badge>
+    );
+  }
+  return (
+    <span className={styles.tag}>
+      {selected !== undefined && (selected ? "☑ " : "☐ ")}T-{task.taskNo}
+    </span>
+  );
+}
+
 export default function TaskCard({
   task,
   today,
@@ -52,6 +75,7 @@ export default function TaskCard({
   lifted = false,
   floating = false,
   boardDragging = false,
+  selected,
   style,
   onPointerDown,
   onClick,
@@ -81,19 +105,15 @@ export default function TaskCard({
       data-lifted={lifted ? "true" : undefined}
       data-floating={floating ? "true" : undefined}
       data-board-dragging={boardDragging ? "true" : undefined}
+      data-selectable={selected !== undefined ? "true" : undefined}
+      data-selected={selected ? "true" : undefined}
       style={style}
       onPointerDown={onPointerDown}
       onClick={onClick}
       onKeyDown={interactive ? handleKeyDown : undefined}
     >
       <div className={styles.top}>
-        {task.critical ? (
-          <Badge variant="solid" size="sm">
-            ■ 关键路径
-          </Badge>
-        ) : (
-          <span className={styles.tag}>T-{task.taskNo}</span>
-        )}
+        <CardTag task={task} selected={selected} />
         {task.status !== "DONE" && (
           <span
             className={styles.score}

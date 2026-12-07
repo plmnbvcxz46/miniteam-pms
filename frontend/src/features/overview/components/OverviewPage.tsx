@@ -37,7 +37,8 @@ export function OverviewPage() {
       <div className={styles.rowTop}>
         <TaskTimelinePanel
           timeline={page.timeline}
-          dayProgress={page.dayProgress}
+          today={page.today}
+          activityMap={page.activityMap}
           onOpenTask={page.openTask}
         />
         <HeadlinePanel
