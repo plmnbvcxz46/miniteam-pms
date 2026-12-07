@@ -1,9 +1,13 @@
 package org.miniteam.pms.project.service;
 
+import java.time.LocalDate;
 import java.util.List;
+import java.util.Map;
 import java.util.Objects;
+import java.util.stream.Collectors;
 import org.miniteam.pms.common.exception.BusinessException;
 import org.miniteam.pms.common.result.ResultCode;
+import org.miniteam.pms.project.IssueCalendar;
 import org.miniteam.pms.project.ProjectAccess;
 import org.miniteam.pms.project.ProjectContext;
 import org.miniteam.pms.project.ProjectPerm;
@@ -12,9 +16,11 @@ import org.miniteam.pms.project.dto.MemberAdd;
 import org.miniteam.pms.project.dto.MemberUpdate;
 import org.miniteam.pms.project.dto.MemberVO;
 import org.miniteam.pms.project.dto.PermissionsUpdate;
+import org.miniteam.pms.project.entity.Project;
 import org.miniteam.pms.project.entity.ProjectMember;
 import org.miniteam.pms.project.mapper.MemberMapper;
-import org.miniteam.pms.report.service.WorkloadService;
+import org.miniteam.pms.report.ReportCalculator;
+import org.miniteam.pms.report.dto.WorkloadVO;
 import org.miniteam.pms.system.service.OperationLogService;
 import org.miniteam.pms.task.mapper.TaskMapper;
 import org.miniteam.pms.user.entity.SysUser;
@@ -82,8 +88,8 @@ public class MemberService {
     }
 
     public List<MemberVO> list(Long projectId) {
-        access.require(projectId);
-        var load = WorkloadService.byUser(taskMapper, projectId);
+        ProjectContext ctx = access.require(projectId);
+        var load = weeklyLoad(ctx.project());
         return memberMapper.listByProject(projectId).stream()
                 .map(m -> MemberVO.of(m, load.get(m.getUserId())))
                 .toList();
@@ -138,7 +144,7 @@ public class MemberService {
                 user.getId(),
                 "INVITE",
                 ctx.user().realName() + " 邀请 " + user.getRealName() + " 加入项目");
-        return toVO(projectId, user.getId());
+        return toVO(ctx, user.getId());
     }
 
     @Transactional
@@ -190,7 +196,7 @@ public class MemberService {
                     ctx.user().realName() + " 把 " + target.getRealName() + " 的岗位改为"
                             + (target.getPosition() == null ? "空" : target.getPosition()));
         }
-        return toVO(projectId, userId);
+        return toVO(ctx, userId);
     }
 
     @Transactional
@@ -223,7 +229,7 @@ public class MemberService {
         logChange(ctx, target, ProjectPerm.EDIT_SCHEDULE, oldSchedule, target.isCanEditSchedule());
         logChange(ctx, target, ProjectPerm.EDIT_DOC, oldDoc, target.isCanEditDoc());
         logChange(ctx, target, ProjectPerm.MANAGE_MEMBER, oldManage, target.isCanManageMember());
-        return toVO(projectId, userId);
+        return toVO(ctx, userId);
     }
 
     private void logChange(ProjectContext ctx, ProjectMember target, ProjectPerm perm, boolean before, boolean after) {
@@ -265,10 +271,21 @@ public class MemberService {
                         + (tasks > 0 ? "，他负责的 " + tasks + " 个任务变成未指派" : ""));
     }
 
-    private MemberVO toVO(Long projectId, Long userId) {
+    private MemberVO toVO(ProjectContext ctx, Long userId) {
         return MemberVO.of(
-                memberMapper.find(projectId, userId),
-                WorkloadService.byUser(taskMapper, projectId).get(userId));
+                memberMapper.find(ctx.project().getId(), userId),
+                weeklyLoad(ctx.project()).get(userId));
+    }
+
+    /** 成员的本周工时与未完成任务数，与统计报表同一口径：按任务排期与本周的交集折算 */
+    private Map<Long, WorkloadVO.Member> weeklyLoad(Project project) {
+        LocalDate today =
+                IssueCalendar.effectiveDate(project.getStartDate(), project.getActualEnd(), IssueCalendar.today());
+        return ReportCalculator.workload(
+                        taskMapper.listByProject(project.getId()), today, memberMapper.listByProject(project.getId()))
+                .members()
+                .stream()
+                .collect(Collectors.toMap(w -> w.user().id(), w -> w));
     }
 
     private ProjectMember load(Long projectId, Long userId) {
