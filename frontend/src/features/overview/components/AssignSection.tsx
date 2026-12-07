@@ -30,52 +30,93 @@ interface RowProps {
   onOpenTask: (taskId: number) => void;
 }
 
-function AssignRow({
+/** 建议人 + 行内“采纳”；没有合适人选时只提示需人工指派 */
+function AssignTrailing({
   item,
   applying,
   canApply,
   onApply,
-  onOpenTask,
-}: RowProps) {
+}: Omit<RowProps, "onOpenTask">) {
   const { task, suggested, reason } = item;
+  if (!suggested) return <span className={styles.manual}>需人工指派</span>;
+  return (
+    <span className={styles.trailing}>
+      <span className={styles.who} title={reason}>
+        <span className={styles.arrow} aria-hidden="true">
+          →
+        </span>
+        <span className={styles.name}>{suggested.realName}</span>
+      </span>
+      {canApply && (
+        <Button
+          variant="link"
+          size="sm"
+          loading={applying}
+          aria-label={`采纳：把“${task.title}”指派给 ${suggested.realName}`}
+          onClick={() => onApply([{ taskId: task.id, userId: suggested.id }])}
+        >
+          采纳
+        </Button>
+      )}
+    </span>
+  );
+}
+
+function AssignRow({ item, onOpenTask, ...rest }: RowProps) {
   return (
     <ListRow
       density="compact"
+      className={styles.row}
       title={
         <button
           type="button"
           className={styles.titleLink}
-          title={reason}
-          onClick={() => onOpenTask(task.id)}
+          title={item.reason || item.task.title}
+          onClick={() => onOpenTask(item.task.id)}
         >
-          {task.title}
+          {item.task.title}
         </button>
       }
-      trailing={
-        <span className={styles.trailing}>
-          {suggested ? (
-            <>
-              <span className={styles.who} title={reason}>
-                → {suggested.realName}
-              </span>
-              {canApply && (
-                <Button
-                  size="sm"
-                  loading={applying}
-                  onClick={() =>
-                    onApply([{ taskId: task.id, userId: suggested.id }])
-                  }
-                >
-                  采纳
-                </Button>
-              )}
-            </>
-          ) : (
-            <span className={styles.manual}>需人工指派</span>
-          )}
-        </span>
-      }
+      trailing={<AssignTrailing item={item} {...rest} />}
     />
+  );
+}
+
+interface HeadProps {
+  count: number;
+  variance: string;
+  applyAll: ApplyItems;
+  applying: boolean;
+  canApply: boolean;
+  onApply: (items: ApplyItems) => void;
+}
+
+/** 小标题 + 负载方差变化，右侧“全部采纳” */
+function AssignHead({
+  count,
+  variance,
+  applyAll,
+  applying,
+  canApply,
+  onApply,
+}: HeadProps) {
+  return (
+    <div className={styles.head}>
+      <div className={styles.headText}>
+        <span className={styles.label}>待分配 · {count}</span>
+        <span className={styles.variance}>{variance}</span>
+      </div>
+      {canApply && applyAll.length > 1 && (
+        <Button
+          size="sm"
+          variant="primary"
+          loading={applying}
+          onClick={() => onApply(applyAll)}
+        >
+          全部采纳
+        </Button>
+      )}
+    </div>
   );
 }
 
@@ -98,20 +139,15 @@ export default function AssignSection({
   );
 
   return (
-    <>
-      <div className={styles.head}>
-        <span className={styles.label}>待分配 · {items.length}</span>
-        {canApply && all.length > 1 && (
-          <Button
-            size="sm"
-            variant="accent"
-            loading={applying}
-            onClick={() => onApply(all)}
-          >
-            全部采纳
-          </Button>
-        )}
-      </div>
+    <section className={styles.section} aria-label="待分配">
+      <AssignHead
+        count={items.length}
+        variance={`负载方差 ${result.varianceBefore} → ${result.varianceAfter}`}
+        applyAll={all}
+        applying={applying}
+        canApply={canApply}
+        onApply={onApply}
+      />
       {shown.map((item) => (
         <AssignRow
           key={item.task.id}
@@ -122,15 +158,7 @@ export default function AssignSection({
           onOpenTask={onOpenTask}
         />
       ))}
-      <ListRow
-        density="compact"
-        title={
-          <span className={styles.muted}>
-            {hidden > 0 ? `还有 ${hidden} 项 · ` : ""}负载方差{" "}
-            {result.varianceBefore} → {result.varianceAfter}
-          </span>
-        }
-      />
-    </>
+      {hidden > 0 && <p className={styles.note}>还有 {hidden} 项…</p>}
+    </section>
   );
 }

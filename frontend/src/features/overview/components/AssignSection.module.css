@@ -1,41 +1,53 @@
+.section {
+  display: flex;
+  flex-direction: column;
+}
+
+/* 与上面的待办列表用实线分开；本段排在最前（没有待办）时贴着面板标题线，不再重复画 */
 .head {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: var(--space-2);
-  padding: var(--space-1-5) var(--space-3) var(--space-1-5);
+  gap: var(--space-3);
+  min-height: 42px;
+  padding: var(--space-1-5) var(--space-4);
   border-top: var(--border-width-thin) solid var(--color-border-strong);
 }
 
-.label {
-  font-family: var(--font-mono);
-  font-size: var(--font-size-2xs);
-  font-weight: var(--font-weight-heavy);
+.section:first-child > .head {
+  border-top-width: 0;
 }
 
-.trailing {
+.headText {
   display: flex;
-  align-items: center;
-  gap: var(--space-2);
+  flex-direction: column;
+  gap: var(--space-0-5);
+  min-width: 0;
 }
 
-.who {
-  font-family: var(--font-mono);
-  font-size: var(--font-size-xs);
-  font-weight: var(--font-weight-semibold);
+.label {
+  overflow: hidden;
+  text-overflow: ellipsis;
   white-space: nowrap;
+  font-size: var(--font-size-md);
+  font-weight: var(--font-weight-black);
+  line-height: var(--line-height-tight);
 }
 
-.manual {
+.variance {
   font-family: var(--font-mono);
   font-size: var(--font-size-2xs);
-  font-weight: var(--font-weight-semibold);
+  line-height: var(--line-height-tight);
   color: var(--color-text-muted);
-  white-space: nowrap;
 }
 
-.muted {
-  color: var(--color-text-muted);
+/* 行的左右内边距与面板标题、本段小标题对齐（--space-4） */
+.section > .row[data-density] {
+  padding-inline: var(--space-4);
+}
+
+.section > .row:last-child {
+  border-bottom-color: transparent;
 }
 
 .titleLink {
@@ -52,7 +64,45 @@
   text-decoration: underline;
 }
 
+/* ListRow 标题会裁掉溢出，焦点环向内画才看得见 */
 .titleLink:focus-visible {
   outline: var(--focus-ring);
-  outline-offset: var(--focus-ring-offset);
+  outline-offset: var(--focus-ring-offset-inset);
+}
+
+.trailing {
+  display: inline-flex;
+  align-items: baseline;
+  gap: var(--space-3);
+}
+
+.who {
+  display: inline-flex;
+  align-items: baseline;
+  gap: var(--space-1);
+  min-width: 0;
+  max-width: 8em;
+}
+
+.arrow {
+  color: var(--color-text-muted);
+}
+
+.name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.manual {
+  font-weight: var(--font-weight-regular);
+  color: var(--color-text-muted);
+}
+
+.note {
+  margin: var(--space-0);
+  padding: var(--space-1-5) var(--space-4);
+  font-family: var(--font-mono);
+  font-size: var(--font-size-xs);
+  color: var(--color-text-muted);
 }

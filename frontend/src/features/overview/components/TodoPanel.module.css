@@ -5,63 +5,61 @@
 .count {
   font-family: var(--font-mono);
   font-size: var(--font-size-2xl);
-  font-weight: var(--font-weight-black);
-  line-height: var(--line-height-none);
+  font-weight: var(--font-weight-heavy);
+  line-height: var(--line-height-solid);
+  letter-spacing: var(--letter-spacing-snug);
   color: var(--color-text);
 }
 
+/* 内容按自然高度排，超出时由 Panel 主体滚动；内容少时撑满以便空态居中 */
 .list {
   display: flex;
   flex-direction: column;
-  flex: 1;
-  min-height: 0;
+  flex: 1 0 auto;
 }
 
+/* 行的左右内边距与面板标题对齐（--space-4），属性选择器用来压过 ListRow 自带的紧凑内边距 */
+.todos > .row[data-density] {
+  padding-inline: var(--space-4);
+}
+
+/* 末行不画虚线：下面要么是“待分配”的实线，要么是面板底边 */
+.todos > .row:last-child {
+  border-bottom-color: transparent;
+}
+
+/* 状态色块与“近期任务”图例同形：待开始描边、进行中实心、阻塞斜纹、已完成虚线 */
 .statusKey {
   display: block;
   width: 14px;
-  height: 14px;
+  height: 8px;
   border: var(--border-width-thin) solid var(--color-border-strong);
-  background-color: var(--color-surface);
-  box-sizing: border-box;
 }
 
 .statusKey[data-status="on"] {
-  background-color: var(--color-border-strong);
+  background-color: var(--color-surface-inverse);
 }
 
 .statusKey[data-status="stuck"] {
   background-image: var(--comp-pattern-warn);
 }
 
-.tag {
+.statusKey[data-status="done"] {
+  border-style: dashed;
+}
+
+.note {
+  margin: var(--space-0);
+  padding: var(--space-1-5) var(--space-4);
   font-family: var(--font-mono);
-  font-size: var(--font-size-2xs);
-  font-weight: var(--font-weight-semibold);
-  border: var(--border-width-thin) solid var(--color-border-strong);
-  padding: var(--space-0-5) var(--space-1-5);
-  white-space: nowrap;
-}
-
-.tag::before {
-  content: "[ ";
-}
-
-.tag::after {
-  content: " ]";
-}
-
-.tag[data-tone="late"] {
-  background-color: var(--color-accent);
-  border-color: var(--color-accent);
-  font-weight: var(--font-weight-heavy);
-}
-
-.tag[data-tone="now"] {
-  border-color: var(--color-accent);
-  font-weight: var(--font-weight-heavy);
-}
-
-.mutedText {
+  font-size: var(--font-size-xs);
   color: var(--color-text-muted);
+}
+
+.empty {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding-inline: var(--space-4);
 }
