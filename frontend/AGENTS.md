@@ -1,12 +1,12 @@
 # frontend 补充约定
 
-总约定见根目录 `AGENTS.md`，本文件只写前端补充，冲突时以根目录为准。设计系统与组件详细规范见 [`DESIGN.md`](./DESIGN.md)，历史基线审计见 [`audit.md`](./audit.md)，阶段 3.5 自定义组件盘点与差异分析见 [`custom-components.md`](./custom-components.md)。
+总约定见根目录 `AGENTS.md`，本文件只写前端补充，冲突时以根目录为准。设计系统与组件详细规范见 [`DESIGN.md`](./DESIGN.md)，重构过程的审计与组件盘点见 [`audit.md`](./audit.md)、[`custom-components.md`](./custom-components.md)，仅作历史参考。
 
 ---
 
-## 重构目录结构与单向分层规则
+## 目录结构与单向分层规则
 
-已完成设计系统与架构重构（阶段 0 审计、阶段 1 规范、阶段 2 基础设施、阶段 3 基础组件、阶段 3.5 自定义组件盘点与阶段 4 全量 11 个业务模块及收尾均已落位，旧目录 `api/`、`state/`、`pages/`、`overlays/`、`shared/components/` 及过渡旧样式已全部清零移除），新代码一律按目标结构落位：
+新代码一律按以下结构落位：
 
 ```text
 src/
@@ -50,45 +50,45 @@ src/
 
 ---
 
-## 组件清单登记表（当前：阶段 3 基础组件全部 19 项已实现）
+## 组件清单登记表
 
-> 阶段 3 实现与阶段 4 迁移时，每落地或变更一个组件须同步更新本表与 `DESIGN.md`；禁止不经登记私自造重复控件。明确**不封装** `Tooltip`（沿用原生 `title`）、`DatePicker`（复用 `Input[type="date"]`）、`Avatar`（保留在 `AccountMenu` 局部）与骨架屏。
+> 新增或变更组件时须同步更新本表与 `DESIGN.md`；禁止不经登记私自造重复控件。明确**不封装** `Tooltip`（沿用原生 `title`）、`DatePicker`（复用 `Input[type="date"]`）、`Avatar`（保留在 `AccountMenu` 局部）与骨架屏。
 
-### 基础组件（`src/components/ui/`，共 19 项，已全部实现）
-| 批次 | 组件 | 底层原语 | 状态 | 备注 |
+### 基础组件（`src/components/ui/`，共 19 项）
+| 类别 | 组件 | 底层原语 | 位置 | 说明 |
 |---|---|---|---|---|
-| 前置 | `Spinner` | 原生 `<span>` | **已实现**（`src/components/ui/Spinner/`） | `sm`/`md`/`lg`、`currentColor`、纯 CSS 环、`prefers-reduced-motion`、可选 `label` |
-| 前置 | `Button` | 原生 `<button>` | **已实现**（`src/components/ui/Button/`） | 变体：`default`/`primary`/`accent`/`danger`/`dashed`/`link`；尺寸：`sm`/`md`/`lg`/`icon`；统一中性灰禁用态（`dashed` 保留清晰虚线）、强对比 `accent` hover、复用 `Spinner` 无抖动 `loading`（不含 `selected`） |
-| 第 1 批（表单） | `Input` | 原生 `<input>` | **已实现**（`src/components/ui/Input/`） | `underline`（默认 `--color-border-strong` 墨色下划线，focus 切 2px 信号橙；透明点线禁用态）/`boxed`（浅灰底禁用态）、`sm`/`md`、`mono`、`invalid`、`readOnly`、`disabled`、完整对齐 `type="date"` 外观 |
-| 第 1 批（表单） | `Textarea` | 原生 `<textarea>` | **已实现**（`src/components/ui/Textarea/`） | `underline`（默认 `--color-border-strong` 墨色下划线，focus 切 2px 信号橙；透明点线禁用态）/`boxed`（浅灰底禁用态）、`invalid`、`readOnly`、`disabled` 全态 |
-| 第 1 批（表单） | `Checkbox` | `radix-ui` `Checkbox` | **已实现**（`src/components/ui/Checkbox/`） | 16×16 0 圆角方框、`checked`/`invalid`/关联 `label` 同步禁用弱化 |
-| 第 1 批（表单） | `Switch` | `radix-ui` `Switch` | **已实现**（`src/components/ui/Switch/`） | `track`（28×12 固定轨道 + 8×8 方形滑块 + 有/无）& `segmented`（启用/停用）双变体、复用 `Spinner` 锁定同宽零抖动 `loading` 与统一禁用态 |
-| 第 1 批（表单） | `Select` | `radix-ui` `Select` | **已实现**（`src/components/ui/Select/`） | `underline` 触发器（34px，透明点线禁用态）、展开箭头翻转、硬阴影暖纸面板、含 `invalid`/`disabled` |
-| 第 1 批（表单） | `ToggleGroup` | `radix-ui` `ToggleGroup` | **已实现**（`src/components/ui/ToggleGroup/`） | `segmented`/`chips`、`single`/`multiple`、统一中性灰禁用态，承接全站切换态 |
-| 第 1 批（表单） | `Field` | 原生语义容器 | **已实现**（`src/components/ui/Field/`） | `horizontal`（内容列左起点严格对齐）/`vertical`、墨色必填星号 `*`、`useId()` 自动打通 `htmlFor`/`id`/`aria-invalid`/`aria-describedby`（替代原 `FormField`） |
-| 第 2 批（浮层） | `Popover` | `radix-ui` `Popover` | **已实现**（`src/components/ui/Popover/`） | Portal 碰撞避让、硬阴影暖纸浮层、支持 `padding="default"\|"none"`、触发器 `open` 显式高亮；不含 `Tooltip` |
-| 第 2 批（浮层） | `DropdownMenu` | `radix-ui` `DropdownMenu` | **已实现**（`src/components/ui/DropdownMenu/`） | 常规/危险菜单项、分割线、分组标签、键盘漫游与 `disabled` |
-| 第 2 批（浮层） | `Drawer` | `radix-ui` `Dialog` | **已实现**（`src/components/ui/Drawer/`） | `md`(640px，44px 标题)/`lg`(880px，60px 标题)、6px 半色调点阵遮罩（4.5% 压暗）、`Separator(masthead)` 粗黑刊头双横线（5px+1.5px）、复用 `Button(default, size="icon")` 大号 `×` 关闭钮、焦点陷阱与 Esc |
-| 第 2 批（浮层） | `AlertDialog` | `radix-ui` `AlertDialog` | **已实现**（`src/components/ui/AlertDialog/`） | 6px 半色调点阵遮罩（4.5% 压暗）、硬阴影、默认焦点落“取消”、确认钮复用 `Button(danger)` 支持 `loading` |
-| 第 2 批（浮层） | `Toast` | `radix-ui` `Toast` | **已实现**（`src/components/ui/Toast/`） | `neutral`/`danger` 语气、`ToastProvider`/`ToastViewport`/`Toast`、多条队列右下角最新在上叠放与独立计时、手动关闭、替代 `window.alert` |
-| 第 3 批（展示） | `Badge` | 原生 `<span>` | **已实现**（`src/components/ui/Badge/`） | `solid`（墨底常态）/`outline`/`muted`/`accent`（橙色仅用于需注意状态），`sm`/`md` |
-| 第 3 批（展示） | `Alert` | 原生 `<div>` | **已实现**（`src/components/ui/Alert/`） | `inline`/`banner` × `info`（中性色）/`warning`（橙）/`danger`（橙），支持 `title` 与 `action` |
-| 第 3 批（展示） | `Tabs` | `radix-ui` `Tabs` | **已实现**（`src/components/ui/Tabs/`） | 平铺报刊风方角标签栏，`active` 墨底反白、方向键漫游与 `disabled` |
-| 第 3 批（展示） | `Progress` | `radix-ui` `Progress` | **已实现**（`src/components/ui/Progress/`） | `solid`（含超载斜纹与阈值线）/`dual`（单轨叠加时间斜纹+完成实心，支持 `surface="default"\|"inverse"`）/`segmented`（按周格子，当期空心信号橙粗框，支持 `segmentWidth`），完整 ARIA |
-| 第 3 批（展示） | `Separator` | `radix-ui` `Separator` | **已实现**（`src/components/ui/Separator/`） | `single`（单实线）/`double`（抽屉双线 2px+1.5px）/`masthead`（页头刊头双横线 5px+1.5px）/`dashed`（墨色虚线），支持 `horizontal`/`vertical` |
+| 基础 | `Spinner` | 原生 `<span>` | `src/components/ui/Spinner/` | `sm`/`md`/`lg`、`currentColor`、纯 CSS 环、`prefers-reduced-motion`、可选 `label` |
+| 基础 | `Button` | 原生 `<button>` | `src/components/ui/Button/` | 变体：`default`/`primary`/`accent`/`danger`/`dashed`/`link`；尺寸：`sm`/`md`/`lg`/`icon`；统一中性灰禁用态（`dashed` 保留清晰虚线）、强对比 `accent` hover、复用 `Spinner` 无抖动 `loading`（不含 `selected`） |
+| 表单 | `Input` | 原生 `<input>` | `src/components/ui/Input/` | `underline`（默认 `--color-border-strong` 墨色下划线，focus 切 2px 信号橙；透明点线禁用态）/`boxed`（浅灰底禁用态）、`sm`/`md`、`mono`、`invalid`、`readOnly`、`disabled`、完整对齐 `type="date"` 外观 |
+| 表单 | `Textarea` | 原生 `<textarea>` | `src/components/ui/Textarea/` | `underline`（默认 `--color-border-strong` 墨色下划线，focus 切 2px 信号橙；透明点线禁用态）/`boxed`（浅灰底禁用态）、`invalid`、`readOnly`、`disabled` 全态 |
+| 表单 | `Checkbox` | `radix-ui` `Checkbox` | `src/components/ui/Checkbox/` | 16×16 0 圆角方框、`checked`/`invalid`/关联 `label` 同步禁用弱化 |
+| 表单 | `Switch` | `radix-ui` `Switch` | `src/components/ui/Switch/` | `track`（28×12 固定轨道 + 8×8 方形滑块 + 有/无）& `segmented`（启用/停用）双变体、复用 `Spinner` 锁定同宽零抖动 `loading` 与统一禁用态 |
+| 表单 | `Select` | `radix-ui` `Select` | `src/components/ui/Select/` | `underline` 触发器（34px，透明点线禁用态）、展开箭头翻转、硬阴影暖纸面板、含 `invalid`/`disabled` |
+| 表单 | `ToggleGroup` | `radix-ui` `ToggleGroup` | `src/components/ui/ToggleGroup/` | `segmented`/`chips`、`single`/`multiple`、统一中性灰禁用态，承接全站切换态 |
+| 表单 | `Field` | 原生语义容器 | `src/components/ui/Field/` | `horizontal`（内容列左起点严格对齐）/`vertical`、墨色必填星号 `*`、`useId()` 自动打通 `htmlFor`/`id`/`aria-invalid`/`aria-describedby`（替代原 `FormField`） |
+| 浮层 | `Popover` | `radix-ui` `Popover` | `src/components/ui/Popover/` | Portal 碰撞避让、硬阴影暖纸浮层、支持 `padding="default"\|"none"`、触发器 `open` 显式高亮；不含 `Tooltip` |
+| 浮层 | `DropdownMenu` | `radix-ui` `DropdownMenu` | `src/components/ui/DropdownMenu/` | 常规/危险菜单项、分割线、分组标签、键盘漫游与 `disabled` |
+| 浮层 | `Drawer` | `radix-ui` `Dialog` | `src/components/ui/Drawer/` | `md`(640px，44px 标题)/`lg`(880px，60px 标题)、6px 半色调点阵遮罩（4.5% 压暗）、`Separator(masthead)` 粗黑刊头双横线（5px+1.5px）、复用 `Button(default, size="icon")` 大号 `×` 关闭钮、焦点陷阱与 Esc |
+| 浮层 | `AlertDialog` | `radix-ui` `AlertDialog` | `src/components/ui/AlertDialog/` | 6px 半色调点阵遮罩（4.5% 压暗）、硬阴影、默认焦点落“取消”、确认钮复用 `Button(danger)` 支持 `loading` |
+| 浮层 | `Toast` | `radix-ui` `Toast` | `src/components/ui/Toast/` | `neutral`/`danger` 语气、`ToastProvider`/`ToastViewport`/`Toast`、多条队列右下角最新在上叠放与独立计时、手动关闭、替代 `window.alert` |
+| 展示 | `Badge` | 原生 `<span>` | `src/components/ui/Badge/` | `solid`（墨底常态）/`outline`/`muted`/`accent`（橙色仅用于需注意状态），`sm`/`md` |
+| 展示 | `Alert` | 原生 `<div>` | `src/components/ui/Alert/` | `inline`/`banner` × `info`（中性色）/`warning`（橙）/`danger`（橙），支持 `title` 与 `action` |
+| 展示 | `Tabs` | `radix-ui` `Tabs` | `src/components/ui/Tabs/` | 平铺报刊风方角标签栏，`active` 墨底反白、方向键漫游与 `disabled` |
+| 展示 | `Progress` | `radix-ui` `Progress` | `src/components/ui/Progress/` | `solid`（含超载斜纹与阈值线）/`dual`（单轨叠加时间斜纹+完成实心，支持 `surface="default"\|"inverse"`）/`segmented`（按周格子，当期空心信号橙粗框，支持 `segmentWidth`），完整 ARIA |
+| 展示 | `Separator` | `radix-ui` `Separator` | `src/components/ui/Separator/` | `single`（单实线）/`double`（抽屉双线 2px+1.5px）/`masthead`（页头刊头双横线 5px+1.5px）/`dashed`（墨色虚线），支持 `horizontal`/`vertical` |
 
-### 业务范式组件（`src/components/patterns/`，共 16 项：16 项已全部实现；其余按阶段 4 迁移到首个用到它的模块时按需建立）
-> 完整归属判定、差异分析与 15 项单模块内部组件清单见 [`custom-components.md`](./custom-components.md)；仅被 1 个模块使用的自定义组件（如 `AppShell`、`AssigneePicker`、`MentionInput`、`FileDropzone`、各图表/拖拽看板）留在各自 `features/<域>/` 或 `layout/` 内部，不进入 `patterns/`。
+### 业务范式组件（`src/components/patterns/`，共 16 项）
+> 被 2 个及以上业务模块使用的才进入 `patterns/`；仅被 1 个模块使用的自定义组件（如 `AppShell`、`AssigneePicker`、`MentionInput`、`FileDropzone`、各图表/拖拽看板）留在各自 `features/<域>/` 或 `layout/` 内部，不进入 `patterns/`。
 
-| 范式组件 | 状态与建立时机 | 职责摘要 |
+| 范式组件 | 位置 | 职责 |
 |---|---|---|
-| `BrandMark` | **已实现** · 阶段 4 第 1 步（`src/components/patterns/BrandMark/`） | 双色品牌几何标识 + 可选 `MINITEAM PMS` 字标（`size="sm"\|"md"`、`tone="default"\|"inverse"`，供 `LoginHeader`、`ProjectSwitch`、`SettingDrawer` 复用） |
-| `PageHeader` / `Panel` / `FormDrawer` / `EmptyState` & `PageState` / `ActionPopover` | **已实现** · 阶段 4 第 2 步（`src/components/patterns/{PageHeader,Panel,FormDrawer,EmptyState,PageState,ActionPopover}/`） | 双线页头（`60px`/`44px` 切 Token，已由 `LoginHeader` 与 `NoProject` 复用）、三变体面板、表单抽屉壳、空态/页态、刊头列表浮层壳 |
-| `SearchDropdown` / `ConfirmDialog` / `ToastHost` | **已实现** · 阶段 4 第 3 步（`src/components/patterns/{SearchDropdown,ConfirmDialog,ToastHost}/`） | 公共下拉搜索（`Popover` + `Input` + `Spinner`，已替换 `PeoplePanel`/`InviteMemberDrawer`/`DocumentHeader`/`UploadDocDrawer`/`AssigneePicker` 全站 5 处调用，旧 `shared/components/SearchDropdown.*` 与 `useDismiss.ts` 已删）、破坏性操作二次确认（`AlertDialog`，全站 4 处已全部替换）、全局轻提示队列（`useToast()`，由 `Shell` 挂载） |
-| `Legend` / `HeroCard` / `LoadBar` | **已实现** · 阶段 4 第 4 步（`src/components/patterns/{Legend,HeroCard,LoadBar}/`） | 数据驱动图例（已替换 `BurndownPanel`/`DeviationPanel`/`DocumentRevising`/`GanttPanel`/`Overview`）、三态强调卡外壳（`alert`/`calm`/`surface`，已替换 `ForecastHero`/`DocumentDetailHero`/`HeadlinePanel`）、工时负载轨道（`detailed`/`compact`，`role="meter"`，已替换全站 4 处：`LoadRow`/`MemberLoad`/`SelfLoad`/`AssigneePicker`） |
-| `ListRow` / `ActivityFeed` | **已实现** · 阶段 4 第 5 步（`src/components/patterns/{ListRow,ActivityFeed}/`） | 原生语义跳转/选中列表行（已替换 `SelfTasks`/`TodoPanel`/`DependencyRow`/`LinkRow`/`BlockedBy`，`ThreadItem` 因两行换行与底部 meta 保留为独立 `<button>`）、浅/深面单双列时间线动态流（已替换 `PermLog`/`SelfLog`/`TaskLogPanel`/`ActivityFeedPanel`，`LogsPanel` 4 列按日表保持独立） |
-| `TaskBar` | **已实现** · 阶段 4 第 7 步（`src/components/patterns/TaskBar/`） | 受控任务生命周期时间条（剥离 `useIssue()`，必传 `today` prop，支持 `full`/`compact`/`gantt` 三变体及 `data-taskbar-hit`，已全部接入 `GanttRow`、`SchedulePanel` 与 `TaskCard`，第 9b 步已删除 `src/shared/components/TaskBar.tsx` 过渡封装） |
-| `MetricStrip` | **已实现** · 阶段 4 第 8 步（`src/components/patterns/MetricStrip/`） | 4 格 KPI 指标条（`--font-size-figure`，支持 `unit`/`sub`/`alert`，已替换 `overview/FigureStrip` 与 `task/TaskFigures` 全站 2 处） |
+| `BrandMark` | `src/components/patterns/BrandMark/` | 双色品牌几何标识 + 可选 `MINITEAM PMS` 字标（`size="sm"\|"md"`、`tone="default"\|"inverse"`） |
+| `PageHeader` / `Panel` / `FormDrawer` / `EmptyState` & `PageState` / `ActionPopover` | `src/components/patterns/{PageHeader,Panel,FormDrawer,EmptyState,PageState,ActionPopover}/` | 双线页头（`60px`/`44px`）、三变体面板、表单抽屉壳、空态与页态、刊头列表浮层壳 |
+| `SearchDropdown` / `ConfirmDialog` / `ToastHost` | `src/components/patterns/{SearchDropdown,ConfirmDialog,ToastHost}/` | 公共下拉搜索（`Popover` + `Input` + `Spinner`）、破坏性操作二次确认（`AlertDialog`）、全局轻提示队列（`useToast()`，由 `Shell` 挂载） |
+| `Legend` / `HeroCard` / `LoadBar` | `src/components/patterns/{Legend,HeroCard,LoadBar}/` | 数据驱动图例、三态强调卡外壳（`alert`/`calm`/`surface`）、工时负载轨道（`detailed`/`compact`，`role="meter"`） |
+| `ListRow` / `ActivityFeed` | `src/components/patterns/{ListRow,ActivityFeed}/` | 原生语义的跳转/选中列表行、浅/深面单双列时间线动态流 |
+| `TaskBar` | `src/components/patterns/TaskBar/` | 受控任务生命周期时间条（必传 `today`，`full`/`compact`/`gantt` 三变体，`data-taskbar-hit` 命中悬停） |
+| `MetricStrip` | `src/components/patterns/MetricStrip/` | 4 格 KPI 指标条（`--font-size-figure`，支持 `unit`/`sub`/`alert`） |
 
 ---
 
@@ -116,97 +116,28 @@ src/
 
 ---
 
-## Git 分支与阶段 4 协作规范
+## Git 分支
 
-阶段 4 重构采用**短分支、单模块交付、审完即合、合完即删**策略，避免分支堆积与重复开多工作目录产生漂移：
+在根目录 `AGENTS.md` 的协作流程上补充：
 
-1. **按模块切短分支**：阶段 4 每个模块开始前，先确保本地 `main` 已 `git pull` 到最新，再切出短分支 `refactor/migrate-<模块>`（例如 `refactor/migrate-auth`、`refactor/migrate-settings`；文档或小修同理走短分支）。
-2. **门禁验证与提 PR**：模块完成后，在 `frontend/` 运行 `pnpm check` 和 `pnpm build` 全部通过后推送该分支，并向 `main` 提交 PR。
-3. **审阅与 Merge Commit 合并**：经审阅确认后，采用 **merge commit** 方式合并回 `main`（不使用 squash，保留完整提交历史与标签对应关系）。
-4. **立即清理与同步**：合并后**立即删除该短分支（远程 + 本地）**，本地切回 `main` 并 `git pull origin main` 到最新。
-5. **本地分支上限**：**任何时候本地只保留 `main` 和当前正在做的 1 个短分支**，不保留已合并的历史分支。
-
----
-
-## 重构进度与接手指南
-
-### 当前进度与下一步顺序
-- **已完成**：
-  - 阶段 0（审计 `audit.md`）～ 阶段 3.5（自定义组件盘点 `custom-components.md`，19 项 `components/ui/` 全部就位）；
-  - 甘特阻塞修复（PR #40）；
-  - 阶段 4 第 1 步：`features/auth`（PR #42，提取 `BrandMark`）；
-  - 阶段 4 第 2 步：`layout + projects + notifications`（PR #43，新增 `PageHeader`/`Panel`/`EmptyState`/`PageState`/`FormDrawer`/`ActionPopover`，并完成 `LoginHeader` 复用 `PageHeader`）；
-  - 阶段 4 第 3 步：`features/settings`（PR #45，新增 `SearchDropdown`/`ConfirmDialog`/`ToastHost`，删除 `overlays/settings/` 与 `index.css` 中的设置样式，`api/system.ts` 移入 `services/system.ts`）；
-  - 阶段 4 第 4 步：`features/reports`（PR #46，新增 `Legend`/`HeroCard`/`LoadBar`，拆分 `burndownModel.ts` 与 `hooks/useReportsPage.ts`，删除 `pages/reports/` 与 `stylelint.config.mjs` 对应豁免，`api/report.ts` 移入 `services/report.ts`）；
-  - 阶段 4 第 5 步：`features/members`（PR #47，新增 `ListRow`/`ActivityFeed`，复用 `LoadBar`/`SearchDropdown`/`FormDrawer`/`Select`/`Switch`/`ToggleGroup`/`Checkbox`，删除 `pages/members/` 与 `stylelint.config.mjs` 对应豁免及 `index.css` 废弃 `.fr .pms` 规则）；
-  - 阶段 4 第 6 步：`features/documents`（PR #48，复用 `PageHeader`/`Panel`/`Legend`/`HeroCard`/`SearchDropdown`/`ConfirmDialog`/`FormDrawer`/`ToastHost`，内部落地 `FileDropzone` 与 `DocumentRevisingTimeline`，`api/document.ts` 移入 `services/document.ts`，删除 `pages/documents/`、`shared/constants/legends.ts`、`stylelint.config.mjs` 对应豁免及 `index.css` 中的 `.dsec-h > .legend` / `.dz*` 规则）；
-  - 阶段 4 第 7 步：`features/timeline`（PR #49，已合并；新增 `patterns/TaskBar` 剥离 `useIssue()` 并补齐 `scripts/test-taskbar-model.ts` 5 项场景测试，挂载 `/dev/ui` `TimelinePatternsShowcase`，抽共享 `shared/utils/forecast.ts`，`api/progress.ts` 移入 `services/progress.ts`，迁移 `TimelineHeader`/`GanttPanel`/`GanttBody`/`GanttAxis`/`GanttRow`/`GanttDeps`/`CriticalPanel` 至 `features/timeline/`，删除 `pages/timeline/`、`shared/components/TaskBar.css`、`taskBarModel.ts`、`stylelint.config.mjs` 对应豁免与 `index.css` 遗留 `.tbl` 规则）；
-  - 阶段 4 第 8 步：`features/overview`（PR #50，已合并；新增 `patterns/MetricStrip` 达成 `patterns/` 16/16 全部就位并挂载 `/dev/ui` `OverviewPatternsShowcase`，迁移 `OverviewHeader`/`FigureStrip`/`SchedulePanel`/`ScheduleRow`/`HeadlinePanel`/`TodoPanel`/`ProgressPanel`/`CriticalChainPanel`/`OverviewPage` 至 `features/overview/`，删除 `pages/overview/`、`stylelint.config.mjs` 对应豁免及 `index.css` 遗留 `.bar`/`.hero*`/`.ov1`/`.ov2`/`.dg`/`.tl` 规则）；
-  - 阶段 4 第 9a 步：`features/tasks`（PR #51，已合并；迁移 `TaskDrawer`、`AssigneePicker` 与 `TaskPage` 及其子面板至 `features/tasks/`，`api/task.ts` 移入 `services/task.ts`；全量复用 `PageHeader(compact)`、`Panel`、`FormDrawer`、`SearchDropdown`、`ConfirmDialog`、`MetricStrip`、`LoadBar(compact)`、`ListRow`、`ActivityFeed(dark)`、`TaskBar(today)`、`ToastHost` 与 `ToggleGroup`/`Field`/`Input`/`Textarea`/`Badge`/`Button`；删除 `pages/task/`、`overlays/task/`、旧 `shared/components/SearchDropdown.*`、`layout/useDismiss.ts`、`stylelint.config.mjs` 对应豁免及 `index.css` 遗留 `.figures`/`.figure`/`.ap-*` 规则）；
-  - 阶段 4 第 9b 步：`features/tasks-board`（PR #52，已合并；迁移 `BoardPage`、`BoardHeader`、`BoardColumn`、`TaskCard`、`BlockedBy`、`hooks/useBoardPage.ts` 与 `hooks/useCardDrag.ts` 至 `features/tasks/`，删除 `pages/board/`、`src/shared/components/TaskBar.tsx` 薄兼容层、`stylelint.config.mjs` 对应豁免及 `index.css` 中遗留 `.card` 规则；并按每处独立提交修复 `useCardDrag` 4 处缺陷：属性选择器、指针捕获防残留、`wasDragged` 定时复位及 `TaskCard` 键盘可达性）；
-  - 阶段 4 第 10 步：`features/collab`（PR #53，已合并；迁移 `CollabPage`、`CollabHeader`、`ThreadsPanel`/`ThreadItem`/`ThreadDetailPanel`/`ThreadTaskMeta`/`MessageItem`/`ReplyForm`/`MentionInput`/`ActivityFeedPanel`/`NewDiscussionDrawer` 及 `hooks/`/`utils/` 至 `features/collab/`，将 `api/collab.ts` 移入 `services/collab.ts`；全量复用 `PageHeader`、`Panel(flat/dark)`、`FormDrawer`、`ActivityFeed(dark)`、`PageState` 及 `Badge`/`Button`/`Field`/`Input`/`Textarea`/`ToggleGroup(chips)`/`Separator`/`Alert`；在 `useMentionInput` 中增加 `window` capture 阶段 `Escape` 拦截以防穿透关闭抽屉；删除 `pages/collab/`、`shared/components/Drawer.tsx`、`stylelint.config.mjs` 对应豁免与 `index.css` 遗留 `.chips`/`.ov*`/`.fx*`/`.fr*`/`.double`/`.inl`/`.in` 规则；全部 11 个业务模块迁移完成）；
-  - **阶段 4 收尾**（PR #54，已合并；将 `api/http.ts` 迁至 `services/http.ts`，将 `api/project.ts` 合并入 `services/projects.ts` 并删除 `src/api/`；将全部 `src/state/*` 迁入 `src/stores/*` 并删除 `src/state/`；抽取 `ProviderError.tsx` 以 `patterns/PageState` 替换 `ProjectProvider`/`TaskProvider` 遗留 `.msg.err`/`.btn` 全局错误兜底提示，同时拆分超 80 行 Provider/动作以通过 `eslint.config.js` 函数体量门禁；移除 `main.css` 旧样式导入，彻底删除 `src/styles/legacy.css`、`src/styles/index.css`、`src/styles/typography/roles.css` 并清空 `stylelint.config.mjs` 的 `ignoreFiles` 过渡豁免，仅保留 `["dist/**"]`）。
-- **当前状态**：**阶段 0 ～ 阶段 4 前端设计系统与架构重构已全量完成**，所有旧目录、`prototype/` 原型与过渡样式均已彻底清理（仅余跨后端边界待办 `TaskAutoStart.isAutoBlocked()` 留待后端分支处理）。
-- **完整执行轨迹**：
-  ~~`3. features/settings`~~ → ~~`4. features/reports`~~ → ~~`5. features/members`~~ → ~~`6. features/documents`~~ → ~~`7. features/timeline`~~ → ~~`8. features/overview`~~ → ~~`9a. features/tasks`~~ → ~~`9b. features/tasks-board`~~ → ~~`10. features/collab`~~ → ~~**阶段 4 收尾**~~（全部完成）。
-
-### 已登记待办与遗留状态
-- **`LoginHeader` 复用 `PageHeader`**：已在第 2 步完成并清理原 TODO。
-- ~~**`src/layout/useDismiss.ts` 与旧 `SearchDropdown.*` 暂留**~~：已在第 9a 步全部删除。
-- ~~**`src/shared/components/TaskBar.tsx` 过渡薄封装**~~：已在第 9b 步删除。
-- ~~**`src/shared/components/Drawer.tsx` 过渡抽屉壳**~~：已在第 10 步删除，`src/shared/components/` 与 `src/pages/` 均已清空移除。
-- **`ToastHost` / `ConfirmDialog` 复用**：全站 4 处 `ConfirmDialog` 替换与需 Toast 轻提示的交互均已按模块迁完（`collab` 表单/回复提交错误保留行内 `Field` 与 `Alert(danger)`，加载与 `ProjectProvider`/`TaskProvider` 失败统一使用 `PageState`）。
-- **PR #40 甘特待办核查状态（详见 `custom-components.md` 第七节）**：
-  1. ~~核对 `GanttPanel`/`GanttRow` 前置状态传入并补齐 5 项测试~~：第 7 步已完成（已新增 `scripts/test-taskbar-model.ts` 5 项测试并通过）；
-  2. 后端 `TaskAutoStart.isAutoBlocked()`（`backend/.../TaskAutoStart.java:73-79`）从 `detail.contains("阻塞")` 改为与 `DETAIL_AUTO_BLOCKED` / `DETAIL_AUTO_REBLOCKED` 精确比对——按职责边界红线留待后端分支处理。
-- ~~**`api/http.ts` 与 `state/*` 集中迁移**~~：已在**阶段 4 收尾**全部迁入 `services/` 与 `stores/`，`src/api/` 与 `src/state/` 已清空删除。
-- ~~**`src/styles/legacy.css`、`index.css`、`typography/roles.css`**~~：已在**阶段 4 收尾**全部清零并删除（当前剩余 **0 行**）。
-
-### 每一步的固定流程
-1. 从最新 `main` 切出短分支 `refactor/migrate-<模块>`（确认本地只保留 `main` 与当前 1 个短分支、工作区干净）；
-2. 先列出迁移计划写进汇报，不必等确认直接执行；
-3. 迁移要求：业务逻辑与接口行为不变；页面改用 `components/ui` 与 `patterns`；请求移入 `services/`；样式只用 Token；旧实现（含 `index.css` / `legacy.css` / `roles.css` 对应规则）在同一提交中删除；每个独立改动单独提交（Conventional Commits 中文描述）；
-4. 视觉忠实于原版：基础组件默认样式若导致变淡或偏样，在 `components/ui/` 层修正并同步 `/dev/ui` 与 `DESIGN.md`，禁止在页面用 `className` 覆盖（`className` 仅限布局）；
-5. 验证：`pnpm check` 与 `pnpm build` 全部通过；本步涉及的每个页面迁移前后各截对比图并实测主要交互；
-6. 推送分支并用 `gh pr create` 提 PR 到 `main`（不合并，等待审阅）；审阅通过后以 **merge commit** 合并、删除远程与本地短分支并拉取最新 `main`。
-
-### 已批准的视觉变更清单
-- **`AccountMenu`（阶段 4 第 2 步已批准）**：账号菜单采用 `ui/DropdownMenu` 简洁样式替代原 `.accts` 双列底栏浮层，危险项（退出登录）使用 `tone="danger"` 语气。
-- **`FormDrawer`（阶段 4 第 2 步已批准）**：5 个表单抽屉统一使用 `ui/Drawer(md)` `640px` 宽、头部 `Separator(masthead)` 5px+1.5px 粗黑双横线与 40×40 大号 `×` 关闭钮、提交/取消按钮统一置于抽屉底部 `footer`。
-- **`SettingsDrawer`（阶段 4 第 3 步已批准）**：设置抽屉改用 `ui/Drawer(lg)` + `ui/Tabs` + `Field` 表单行，原 `#shell.dim` 灰化压暗改为 Drawer 点阵遮罩，分区标签用 `ui/Tabs`（去掉按组分隔的竖线）；删除账号/归档项目改 `ConfirmDialog`；保存、新增、删除等反馈改 `Toast`；重置密码后的新密码保留为行内 `Alert`。
-- **`HeroCard` & `LoadBar`（阶段 4 第 4 步已批准）**：`ForecastHero` 改用 `patterns/HeroCard` + `ui/Badge(solid)`（`calm` 正常态由原橙底白字统一为反色墨底白字，风险标签统一为黑底白字；大号日期从 56px 对齐 `--font-size-figure` 60px）；`LoadRow` 改用 `patterns/LoadBar(detailed)`（轨道高度统一为 14px，内置 `role="meter"`）。
-- **`features/members` 视觉统一（阶段 4 第 5 步已批准）**：`MemberColumn` 角色下拉换 `ui/Select`（消除原生 `<select>` 双下拉箭头）、权限开关换 `ui/Switch(track)`、`InviteMemberDrawer` 换 `FormDrawer` + `SearchDropdown` + `ToggleGroup(chips)` + `Checkbox`、`MemberLoad`/`SelfLoad` 复用 `LoadBar(detailed)`、`PermLog`/`SelfLog` 复用 `ActivityFeed`、`SelfTasks` 复用 `ListRow`。
-- **`features/documents` 视觉统一（阶段 4 第 6 步已批准）**：`DocumentRevising`/`DocumentFinal` 复用 `Panel(variant="flat")`（原 `.dsec` 修订中黑底刊头统一为全站暖纸底刊头）、`DocumentRevising` 复用 `Legend` 与 `Badge(accent)`、`DocumentDetailHero` 改用独立 `HeroCard(alert/surface)` 置顶（与下方详情卡留 `--space-3` 间距避免双边框粘连，大号数字对齐 `--font-size-figure` 60px）、`DocumentDetail` 底部全宽操作钮居中对齐（不覆盖 `Button` 内部对齐）、定稿操作改 `ConfirmDialog` 替代 `window.confirm`、上传抽屉换 `FormDrawer` + `ToggleGroup(chips)` + `SearchDropdown` + `FileDropzone`、操作反馈接入 `ToastHost`。
-- **`features/timeline` 视觉统一（阶段 4 第 7 步已批准）**：`TimelineHeader` 换 `PageHeader` + `ToggleGroup(segmented)` + `Button(accent)`；`GanttPanel` 与 `CriticalPanel` 统一使用 `Panel(variant="flat")` 暖纸底刊头（原 `.cpmp .phd` 黑底刊头与全站面板对齐，`总工期 23 个工作日` 保留高对比橙色数字）；`GanttPanel` 接入 `Legend`、预测完成日期对齐 `--font-size-display-sm`（44px）；`TaskBar` 剥离 Store 支持 `full`/`compact`/`gantt` 三变体并通过 `data-taskbar-hit` 命中悬停，日号今天高亮改为 `--border-width-thick` 橙框，整体页面加载与空/报错态接入 `PageState`。
-- **`features/overview` 视觉统一（阶段 4 第 8 步，已合并）**：`FigureStrip` 改用 `patterns/MetricStrip`（4 格顶栏标签统一左对齐 `// {label}`，`tone="alert"` 采用 `::before` 5px 信号橙顶条 + `ui/Badge(solid)`）；`SchedulePanel` / `ProgressPanel` 复用 `Panel(default)` + `Legend`；`TodoPanel` 复用 `Panel(flat, scrollable)` + `ListRow(compact)`，下栏网格高度由 `178px` 调整为 `204px` 以完整容纳紧凑 `ListRow`（默认 `1440×900` 一屏零页面滚动）；`HeadlinePanel` 复用 `HeroCard(alert/calm)` + `Badge(solid)` 并将阻塞标签与底部操作条改为原生 `<button type="button">`；`CriticalChainPanel` 复用 `Panel(dark)` 并将节点方格间距对齐 4px 栅格（`--space-1`）。
-- **`features/tasks` 视觉统一（阶段 4 第 9a 步，已合并）**：`TaskDrawer` 统一收归 `patterns/FormDrawer(md)` `640px` 抽屉、表单行用 `ui/Field` + `Separator(dashed)`，前置任务用 `ToggleGroup(multiple, chips)`；`AssigneePicker` 切至 `patterns/SearchDropdown` + `patterns/LoadBar(compact)`（超载为信号橙单轨）+ `ui/Badge(accent)` 推荐标识，清除命中与未命中行间手写分割判断与全局 `.ap-*` 样式；`TaskHeader` 改用 `PageHeader(compact)` + `StatusChips`/`ToggleGroup(single, chips)`，删除任务由“双击确认”改为 `ConfirmDialog` 居中模态确认（默认聚焦“取消”），操作拦截提示改 `Toast` 轻提示；`TaskFigures` 复用 `patterns/MetricStrip`、`DependencyRow`/`LinkRow` 复用 `ListRow(compact)`、`TaskInfoPanel` 虚线操作钮改用 `Button(dashed, sm)`、`TaskLogPanel` 复用 `Panel(dark)` + `ActivityFeed(dark)`。
-- **`features/tasks-board` 视觉与交互统一（阶段 4 第 9b 步，PR #52 已合并）**：`BoardHeader` 改用 `PageHeader` + `ToggleGroup(segmented)` + `Button(accent)`；`BoardColumn` 列头计数统一 `--font-size-figure`（`60px`），`TODO` 列顶部虚线新增钮改用 `Button(dashed, fullWidth)`；`BlockedBy` 改用 `ListRow(compact)` 修复非语义 `<div onClick>`；`TaskCard` 直连 `patterns/TaskBar(compact, today)`、优先级/逾期接入 `Badge`、拖拽报错接入 `Toast`，并按计划分 4 笔独立提交修复 `useCardDrag` 选择器、指针捕获、`wasDragged` 复位与 `TaskCard` 键盘可达性（`role="button"` + `tabIndex={0}` + `Enter`/`Space` + `:focus-visible`）。
-- **`features/collab` 视觉与交互统一（阶段 4 第 10 步，PR #53 已合并）**：`CollabHeader` 改用 `PageHeader` + `Button(accent)`；`ThreadsPanel`/`ThreadDetailPanel`/`ActivityFeedPanel` 统一收归 `Panel(flat/dark)`，`ActivityFeedPanel` 接入 `patterns/ActivityFeed(surface="dark")` 与 `parseRichInline` 富文本片段；`ThreadItem` 保持两行标题 + 元信息布局并改用原生 `<button aria-current>` + `Badge(accent, sm)`；`ThreadTaskMeta` 任务跳转改为原生 `<button>`；`MessageItem` 闪动动画收敛为 `--color-flash-peak` + `calc(var(--duration-normal) * 5)`；`ReplyForm` 使用 `MentionInput(boxed)` + `Button(primary, loading)` + `Alert(danger)`；`NewDiscussionDrawer` 切至 `patterns/FormDrawer(md)` + `Field` + `Input(underline)` + `ToggleGroup(single, chips)` + `MentionInput(underline)`，并在 `window` capture 阶段拦截 `@` 弹层态的 `Escape` 以防关闭外层抽屉。
-- **阶段 4 收尾全局底座统一（PR #54 已合并）**：`ProjectProvider` 与 `TaskProvider` 数据加载失败的后备 UI（原 `<div className="msg err">` + `.btn`）已统一收归 `ProviderError`（`patterns/PageState(error)`），彻底移除旧全局样式依赖。
-
-### 下一步启动指令模板（直接复制使用）
-```text
-你在接手一个进行中的前端重构。阶段 0～3.5 与阶段 4 已完成部分见 frontend/AGENTS.md 的“重构进度与接手指南”。开始前先完整阅读 frontend/AGENTS.md、frontend/DESIGN.md、frontend/audit.md、frontend/custom-components.md，严格遵守其中所有规则（设计 token、分层依赖方向、单文件行数门禁、className 只能用于布局、Git 短分支流程、pnpm check）。
-
-本次任务：阶段 4 第 <X> 步——按 audit.md / custom-components.md 中的迁移顺序，迁移“<模块名>”这一步涉及的模块。只做这一步。
-1. 切到 main 并 pull 到最新，确认工作区干净且本地无残留已合并分支，从 main 切出 refactor/migrate-<模块名>。
-2. 先列出迁移计划：涉及哪些页面和组件；用到哪些 ui 组件；按 custom-components.md 登记应在本步建立的 patterns；要抽出的 services / hooks；要删除的旧样式与旧组件。全局搜索确认没有可复用的现有实现。计划写进汇报，不必等我确认，直接执行。
-3. 迁移要求：
-   - 业务逻辑与接口行为不变；页面改用 components/ui 与 patterns；请求移入 services；样式只用 token；旧实现（含 index.css / legacy.css / roles.css / stylelint.config.mjs ignoreFiles 中对应规则）在同一提交中删除；每个独立改动单独提交，Conventional Commits 中文描述。
-   - 视觉必须忠实于原版：线条粗细、颜色深浅、字号层级、间距与原页面一致。如果发现基础组件的默认样式会让页面变淡或变样，在 ui 组件层修正（并同步 /dev/ui 和 DESIGN.md），不要在页面里用 className 覆盖。
-4. 验证：pnpm check 与 pnpm build 通过；本步涉及的每个页面迁移前后各截一张对比图；手动走一遍这些页面的主要交互（以实际功能为准）。
-5. 完成后推送 refactor/migrate-<模块名> 并用 gh 提 PR 到 main，不要合并，等我审阅。
-6. 汇报：迁移计划、新建的 patterns 清单（附 /dev/ui 截图）、提交列表、PR 链接、前后对比图、legacy.css 剩余行数、发现的问题或需要我决定的事。最后一行单独写【等待审阅：阶段4-第<X>步<模块名>迁移完成】。
-```
+1. 开始前先把本地 `main` 拉到最新，再切短分支（`类型/描述`，如 `feat/board-batch-assign`、`fix/gantt-overflow`）。
+2. 在 `frontend/` 运行 `pnpm check` 和 `pnpm build`，全部通过后再推送并提 PR。
+3. 审阅后用 merge commit 合并（不用 squash）；合并后立即删除远程和本地分支，切回 `main` 拉取最新。
+4. 本地只保留 `main` 和当前正在做的一个分支。
 
 ---
 
-## 遗留文件与开发期辅助说明
+## 重构记录
 
-- **旧 CSS 过渡豁免已全部清零**：原 `stylelint.config.mjs` 的 `ignoreFiles` 中登记的所有业务模块 CSS 及 `index.css` / `legacy.css` / `typography/roles.css` 已于**阶段 4 收尾**全部移出并删除，当前 `ignoreFiles` 仅保留 `["dist/**"]`。
-- **过渡期公共下拉搜索组件（`SearchDropdown`）**：`src/shared/components/SearchDropdown.tsx` / `SearchDropdown.css` 原 5 处调用方（`PeoplePanel`、`InviteMemberDrawer`、`DocumentHeader`、`UploadDocDrawer`、`AssigneePicker`）已全部迁至 `components/patterns/SearchDropdown`，旧文件与 `layout/useDismiss.ts` 已在第 9a 步删除并移出 `ignoreFiles`。
+设计系统与架构重构（阶段 0～4，PR #40～#54）已全部完成，旧目录、静态原型和过渡样式均已删除。新页面直接按本文件和 `DESIGN.md` 写。
+
+遗留一项后端待办：`TaskAutoStart.isAutoBlocked()` 用 `detail.contains("阻塞")` 判断系统自动阻塞，应改为与 `DETAIL_AUTO_BLOCKED`、`DETAIL_AUTO_REBLOCKED` 精确比对。
+
+---
+
+## 开发期辅助
+
 - **组件样式手册 `/dev/ui`**：位于 `src/dev/UiShowcasePage.tsx`，通过 `import.meta.env.DEV` + 懒加载挂在免登录路由 `/dev/ui`，供本地 `pnpm dev` 验收基础组件视觉与交互态，生产构建自动排除。
-- ~~**`frontend/prototype/`**~~：原旧静态原型 `global.html` / `global.js`（拖拽上传等参考逻辑已全部迁入组件）以及 `tsconfig.app.json`、`knip.json` 中的对应配置已彻底移除删除。
 
 ---
 
