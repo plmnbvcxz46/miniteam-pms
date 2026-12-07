@@ -108,30 +108,52 @@ export interface TaskFormValues {
   title: string;
   description: string;
   assigneeId: number | null;
+  /** 重要度 1-5 */
+  importance: number;
+  /** 紧急度 1-5 */
+  urgency: number;
+  /** 预估工时（小时）；新建留空时由后端按 planDays * 8 计算 */
+  estHours?: number;
+  /** 所需技能标签 */
+  requiredSkills: string[];
   /** yyyy-MM-dd */
   planStart: string;
   planDays: number;
+  /** yyyy-MM-dd，空串表示清空或由后端按工作日重算 */
+  dueDate: string;
+  /** 是否在表单中手动修改过截止日期 */
+  dueDateDirty?: boolean;
   predecessorIds: number[];
 }
 
-/** 新建任务请求体（TaskCreate），只有标题必填；页面表单目前只填其中几项 */
+/** 新建任务请求体（TaskCreate），只有标题必填 */
 export interface TaskCreate {
   title: string;
   description?: string;
   assigneeId?: number | null;
+  importance?: number;
+  urgency?: number;
   planStart?: string;
   planDays?: number;
+  dueDate?: string;
+  estHours?: number;
+  requiredSkills?: string[];
   predecessorIds?: number[];
 }
 
 /**
  * 修改任务请求体（TaskUpdate），没传的字段不变；
- * assigneeId、planStart 传 null 表示清空。改了 planStart 或 planDays 后截止日期由后端按工作日重算
+ * assigneeId、planStart、dueDate 传 null 表示清空。改了 planStart 或 planDays 且未传 dueDate 时，截止日期由后端按工作日重算
  */
 export interface TaskUpdate {
   title?: string;
   description?: string;
   assigneeId?: number | null;
+  importance?: number;
+  urgency?: number;
   planStart?: string | null;
   planDays?: number;
+  dueDate?: string | null;
+  estHours?: number;
+  requiredSkills?: string[];
 }

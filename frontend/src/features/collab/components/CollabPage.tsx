@@ -28,7 +28,7 @@ function CollabColumns({
       <ThreadDetailPanel
         detail={page.currentDetail}
         isDraft={page.isDraftActive}
-        isPast={page.isPast}
+        readOnly={page.readOnly}
         ready={page.ready}
         mentionUsers={page.mentionUsers}
         taskDocuments={page.taskDocuments}
@@ -46,7 +46,7 @@ function CollabColumns({
         discussionList={page.discussionList}
         detailMap={page.detailMap}
         today={page.today}
-        isPast={page.isPast}
+        readOnly={page.readOnly}
         onSelectActivity={page.handleSelectActivity}
         className={styles.colActivity}
       />
@@ -68,7 +68,7 @@ export function CollabPage() {
         onRetry={
           page.error
             ? () => {
-                void page.refresh();
+                void page.retry();
               }
             : undefined
         }
@@ -80,17 +80,19 @@ export function CollabPage() {
     ? "正在加载…"
     : page.isPast
       ? "截至这一天还没有讨论"
-      : "还没有讨论，点右上角发起";
+      : page.isArchived
+        ? "项目已归档，暂无讨论"
+        : "还没有讨论，点右上角发起";
 
   return (
     <div className={styles.page}>
       <CollabHeader
         kicker={page.kicker}
-        isPast={page.isPast}
+        readOnly={page.readOnly}
         onOpenNew={() => page.setDrawer({ taskId: null, lockTask: false })}
       />
       <CollabColumns page={page} emptyHint={emptyHint} />
-      {page.drawer !== null && (
+      {!page.readOnly && page.drawer !== null && (
         <NewDiscussionDrawer
           open
           onOpenChange={(open) => {

@@ -3,18 +3,18 @@ import { Button } from "../../../components/ui/Button";
 
 interface CollabHeaderProps {
   kicker: string;
-  isPast: boolean;
+  readOnly: boolean;
   onOpenNew: () => void;
 }
 
-export function CollabHeader({ kicker, isPast, onOpenNew }: CollabHeaderProps) {
+export function CollabHeader({ kicker, readOnly, onOpenNew }: CollabHeaderProps) {
   return (
     <PageHeader
       kicker={kicker}
       title="团队"
       accentTitle="协作"
       actions={
-        !isPast ? (
+        !readOnly ? (
           <Button variant="accent" size="md" onClick={onOpenNew}>
             + 发起讨论
           </Button>

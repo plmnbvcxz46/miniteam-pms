@@ -21,12 +21,16 @@ export default function MemberAdminView() {
 
       <MemberCrew
         members={admin.filteredMembers}
+        pmCount={admin.pmCount}
         capacityText={admin.capacityText}
         loadScale={admin.loadScale}
         permDefs={admin.permDefs}
         searchKeyword={admin.searchKeyword}
         onSearchChange={admin.setSearchKeyword}
         canManageMember={admin.canManageMember}
+        canManagePm={admin.isPm}
+        pendingPerms={admin.pendingPerms}
+        pendingRoles={admin.pendingRoles}
         onTogglePerm={admin.handleTogglePerm}
         onChangeRole={admin.handleChangeRole}
       />
@@ -44,6 +48,7 @@ export default function MemberAdminView() {
         onClose={() => admin.setIsDrawerOpen(false)}
         memberIds={admin.memberIds}
         permDefs={admin.permDefs}
+        canAssignPm={admin.isPm}
         onSubmit={admin.handleInviteSubmit}
       />
     </section>

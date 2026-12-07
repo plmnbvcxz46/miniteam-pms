@@ -4,11 +4,11 @@ import { Field } from "../../../components/ui/Field";
 import { Input } from "../../../components/ui/Input";
 import { Separator } from "../../../components/ui/Separator";
 import { Textarea } from "../../../components/ui/Textarea";
-import { ToggleGroup, ToggleGroupItem } from "../../../components/ui/ToggleGroup";
 import type { TaskDetail, TaskFormValues } from "../../../shared/types/task";
 import { useTaskDrawer } from "../hooks/useTaskDrawer";
 import AssigneePicker from "./AssigneePicker";
-import styles from "./TaskDrawer.module.css";
+import TaskPriorityFields from "./TaskPriorityFields";
+import TaskScheduleFields from "./TaskScheduleFields";
 
 interface TaskDrawerProps {
   /** 为空是新建，否则编辑这个任务 */
@@ -19,73 +19,6 @@ interface TaskDrawerProps {
   onSubmit: (values: TaskFormValues) => Promise<void>;
 }
 
-function TaskScheduleAndDeps({
-  form,
-  planStartId,
-}: {
-  form: ReturnType<typeof useTaskDrawer>;
-  planStartId: string;
-}) {
-  return (
-    <>
-      <Field
-        label="排期"
-        required
-        htmlFor={planStartId}
-        error={form.scheduleError || undefined}
-      >
-        <div className={styles.scheduleRow}>
-          <span className={styles.scheduleText}>从</span>
-          <Input
-            id={planStartId}
-            variant="underline"
-            type="date"
-            aria-label="计划开始日期"
-            className={styles.dateInput}
-            value={form.planStart}
-            invalid={Boolean(form.scheduleError)}
-            onChange={(e) => form.handlePlanStartChange(e.target.value)}
-          />
-          <span className={styles.scheduleText}>开始，做</span>
-          <Input
-            variant="underline"
-            mono
-            inputMode="numeric"
-            aria-label="计划工作日"
-            className={styles.daysInput}
-            value={form.planDays}
-            invalid={Boolean(form.scheduleError)}
-            onChange={(e) => form.handlePlanDaysChange(e.target.value)}
-          />
-          <span className={styles.scheduleText}>个工作日</span>
-        </div>
-      </Field>
-
-      <Separator variant="dashed" />
-
-      <Field label="前置任务" align="top">
-        {form.predecessorOptions.length > 0 ? (
-          <ToggleGroup
-            type="multiple"
-            variant="chips"
-            aria-label="前置任务"
-            value={form.predecessorIds.map(String)}
-            onValueChange={(ids) => form.setPredecessorIds(ids.map(Number))}
-          >
-            {form.predecessorOptions.map((item) => (
-              <ToggleGroupItem key={item.id} value={String(item.id)}>
-                {item.title}
-              </ToggleGroupItem>
-            ))}
-          </ToggleGroup>
-        ) : (
-          <span className={styles.emptyText}>没有可选的前置任务</span>
-        )}
-      </Field>
-    </>
-  );
-}
-
 export default function TaskDrawer({
   taskId,
   tasks,
@@ -94,7 +27,6 @@ export default function TaskDrawer({
 }: TaskDrawerProps) {
   const assigneeLabelId = useId();
   const assigneeInputId = useId();
-  const planStartId = useId();
   const [assigneeQuery, setAssigneeQuery] = useState("");
   const form = useTaskDrawer({ taskId, tasks, onSubmit });
 
@@ -110,7 +42,7 @@ export default function TaskDrawer({
       submitError={form.submitError || undefined}
       onSubmit={form.handleSubmit}
     >
-      <Field label="任务名称" required error={form.titleError || undefined}>
+      <Field label="任务名称" required error={form.errors.title || undefined}>
         <Input
           variant="underline"
           autoFocus
@@ -139,16 +71,24 @@ export default function TaskDrawer({
 
       <Separator variant="dashed" />
 
-      <TaskScheduleAndDeps form={form} planStartId={planStartId} />
+      <TaskPriorityFields {...form.priorityProps} />
 
       <Separator variant="dashed" />
 
-      <Field label="说明" align="top">
+      <TaskScheduleFields {...form.scheduleProps} />
+
+      <Separator variant="dashed" />
+
+      <Field
+        label="说明"
+        align="top"
+        error={form.errors.description || undefined}
+      >
         <Textarea
           variant="underline"
           value={form.description}
           placeholder="验收标准、注意事项"
-          onChange={(e) => form.setDescription(e.target.value)}
+          onChange={(e) => form.handleDescriptionChange(e.target.value)}
         />
       </Field>
     </FormDrawer>

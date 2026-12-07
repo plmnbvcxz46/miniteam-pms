@@ -1,17 +1,16 @@
 package org.miniteam.pms.task;
 
 import java.time.LocalDate;
-import java.time.temporal.ChronoUnit;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
 /**
  * 任务优先级评分（开题报告 4. 算法设计，式 3.1 到 3.3），已完成的任务不参与：
- * 时间紧迫度 u = 预估工期 / 剩余天数，已到期或逾期取 1，没有截止日取 0，超过 1 按 1；
+ * 时间紧迫度 u = 剩余工期（工作日）/ 距截止日剩余工作日，已到期或逾期取 1，没有截止日取 0，结果截断到 [0, 1]；
  * 阻塞影响度 b = 被依赖的未完成任务数 + α × 关键路径指示，再除以所有未完成任务里最大的值；
- * 综合得分 S = (w1·重要度 + w2·紧急度 + w3·u + w4·b) / (w1+w2+w3+w4) × 100，重要度和紧急度 1 到 5 映射到 0 到 1。
- * 和前端 pages/board/priority.ts 的算法一致。
+ * 综合得分 S = (w1·重要度 + w2·紧急度 + w3·u + w4·b) / (w1+w2+w3+w4) × 100，重要度和紧急度 1 到 5 映射到 0 到 1；
+ * 当四项权重全为 0 或权重和为 0 时退化为等权（各占 1/4）。
  */
 public final class PriorityCalculator {
 
@@ -22,8 +21,11 @@ public final class PriorityCalculator {
 
         public static final Config DEFAULT = new Config(0.3, 0.3, 0.25, 0.15, 0.5);
 
-        /** 从系统参数（key → 字符串）读，缺了或不是数字时用种子里的默认值 */
+        /** 从系统参数（key → 字符串）读，缺了、不是数字或为负数时用默认值 */
         public static Config from(Map<String, String> values) {
+            if (values == null) {
+                return DEFAULT;
+            }
             return new Config(
                     read(values, "priority.weight.importance", DEFAULT.importance),
                     read(values, "priority.weight.urgency", DEFAULT.urgency),
@@ -39,14 +41,14 @@ public final class PriorityCalculator {
             }
             try {
                 double v = Double.parseDouble(raw.trim());
-                return Double.isFinite(v) ? v : fallback;
+                return Double.isFinite(v) && v >= 0 ? v : fallback;
             } catch (NumberFormatException e) {
                 return fallback;
             }
         }
     }
 
-    /** 一个任务参与评分的字段；openSuccessors 是未完成的后续任务数 */
+    /** 一个任务参与评分的字段；planDays 为剩余工期（工作日），openSuccessors 是未完成的后续任务数 */
     public record Input(
             long id,
             boolean done,
@@ -74,36 +76,58 @@ public final class PriorityCalculator {
         return Math.min(1, Math.max(0, n));
     }
 
+    private static double sanitizeNonNegative(double n) {
+        return Double.isFinite(n) && n >= 0 ? n : 0;
+    }
+
     /** 已完成的任务没有得分，也不出现在结果里 */
     public static Map<Long, Priority> calculate(List<Input> tasks, LocalDate today, Config config) {
+        if (tasks == null || tasks.isEmpty()) {
+            return Map.of();
+        }
+        Config cfg = config == null ? Config.DEFAULT : config;
+        double alpha = sanitizeNonNegative(cfg.alpha());
+        double wImp = sanitizeNonNegative(cfg.importance());
+        double wUrg = sanitizeNonNegative(cfg.urgency());
+        double wTime = sanitizeNonNegative(cfg.time());
+        double wBlock = sanitizeNonNegative(cfg.block());
+        double weightSum = wImp + wUrg + wTime + wBlock;
+        // 权重全为 0 或和为 0 时退化为等权
+        if (weightSum <= 0) {
+            wImp = 1;
+            wUrg = 1;
+            wTime = 1;
+            wBlock = 1;
+            weightSum = 4;
+        }
+
         List<Input> open = tasks.stream().filter(t -> !t.done()).toList();
         double maxBlock = 0;
         for (Input t : open) {
-            maxBlock = Math.max(maxBlock, rawBlock(t, config));
+            maxBlock = Math.max(maxBlock, rawBlock(t, alpha));
         }
-        double weightSum = config.importance() + config.urgency() + config.time() + config.block();
 
-        Map<Long, Priority> result = new HashMap<>();
+        Map<Long, Priority> result = new HashMap<>(open.size());
         for (Input t : open) {
             double u;
             if (t.dueDate() == null) {
                 u = 0;
             } else {
-                long remaining = ChronoUnit.DAYS.between(today, t.dueDate());
-                u = remaining <= 0 ? 1 : clamp01((double) t.planDays() / remaining);
+                int remainingWorkdays = WorkdayCalendar.remainingWorkdays(today, t.dueDate());
+                u = remainingWorkdays <= 0 ? 1 : clamp01((double) Math.max(0, t.planDays()) / remainingWorkdays);
             }
-            double b = maxBlock > 0 ? clamp01(rawBlock(t, config) / maxBlock) : 0;
-            double weighted = config.importance() * clamp01((t.importance() - 1) / 4.0)
-                    + config.urgency() * clamp01((t.urgency() - 1) / 4.0)
-                    + config.time() * u
-                    + config.block() * b;
-            int score = weightSum > 0 ? (int) Math.round(weighted / weightSum * 100) : 0;
+            double b = maxBlock > 0 ? clamp01(rawBlock(t, alpha) / maxBlock) : 0;
+            double weighted = wImp * clamp01((t.importance() - 1) / 4.0)
+                    + wUrg * clamp01((t.urgency() - 1) / 4.0)
+                    + wTime * u
+                    + wBlock * b;
+            int score = (int) Math.min(100L, Math.max(0L, Math.round(weighted / weightSum * 100)));
             result.put(t.id(), new Priority(label(score), score, u, b));
         }
         return result;
     }
 
-    private static double rawBlock(Input t, Config config) {
-        return t.openSuccessors() + (t.critical() ? config.alpha() : 0);
+    private static double rawBlock(Input t, double alpha) {
+        return Math.max(0, t.openSuccessors()) + (t.critical() ? alpha : 0);
     }
 }

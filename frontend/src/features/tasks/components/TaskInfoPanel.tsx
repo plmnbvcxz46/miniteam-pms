@@ -9,8 +9,8 @@ interface TaskInfoPanelProps {
   task: TaskDetail;
   onOpenDocument: (documentId: number) => void;
   onOpenDiscussion: (discussionId: number) => void;
-  onCreateDiscussion: () => void;
-  onUploadDocument: () => void;
+  onCreateDiscussion?: () => void;
+  onUploadDocument?: () => void;
 }
 
 export default function TaskInfoPanel({
@@ -24,7 +24,7 @@ export default function TaskInfoPanel({
 
   return (
     <Panel kicker="// NOTES" title="任务说明" scrollable>
-      <p className={styles.desc}>{task.description ?? "还没有说明。"}</p>
+      <p className={styles.desc}>{task.description || "还没有说明。"}</p>
 
       <div className={styles.linksHeader}>
         <span className={styles.linksKicker}>// LINKS</span>
@@ -56,24 +56,30 @@ export default function TaskInfoPanel({
           <div className={styles.empty}>还没有关联的文档或讨论</div>
         )}
 
-        <div className={styles.adds}>
-          <Button
-            variant="dashed"
-            size="sm"
-            className={styles.addBtn}
-            onClick={onUploadDocument}
-          >
-            + 上传文件
-          </Button>
-          <Button
-            variant="dashed"
-            size="sm"
-            className={styles.addBtn}
-            onClick={onCreateDiscussion}
-          >
-            + 发起讨论
-          </Button>
-        </div>
+        {(onUploadDocument || onCreateDiscussion) && (
+          <div className={styles.adds}>
+            {onUploadDocument && (
+              <Button
+                variant="dashed"
+                size="sm"
+                className={styles.addBtn}
+                onClick={onUploadDocument}
+              >
+                + 上传文件
+              </Button>
+            )}
+            {onCreateDiscussion && (
+              <Button
+                variant="dashed"
+                size="sm"
+                className={styles.addBtn}
+                onClick={onCreateDiscussion}
+              >
+                + 发起讨论
+              </Button>
+            )}
+          </div>
+        )}
       </div>
     </Panel>
   );

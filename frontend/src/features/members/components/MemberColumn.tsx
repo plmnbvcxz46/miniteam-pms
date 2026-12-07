@@ -17,7 +17,10 @@ interface MemberColumnProps {
   loadScale: number;
   permDefs: PermDef[];
   canManageMember: boolean;
+  canAssignPm: boolean;
   canChangeRole: boolean;
+  pendingPermKey: PermKey | null;
+  pendingRole: boolean;
   onTogglePerm: (key: PermKey) => void;
   onChangeRole: (role: ProjectRole) => void;
 }
@@ -52,12 +55,19 @@ export default function MemberColumn({
   loadScale,
   permDefs,
   canManageMember,
+  canAssignPm,
   canChangeRole,
+  pendingPermKey,
+  pendingRole,
   onTogglePerm,
   onChangeRole,
 }: MemberColumnProps) {
   const isPm = member.projectRole === "PM";
   const roleName = member.position || roleLabel[member.projectRole];
+  const roleOptions = (Object.keys(roleLabel) as ProjectRole[]).filter(
+    (role) => canAssignPm || role !== "PM",
+  );
+  const memberBusy = pendingPermKey !== null || pendingRole;
 
   return (
     <>
@@ -79,13 +89,14 @@ export default function MemberColumn({
         {canChangeRole ? (
           <Select
             value={member.projectRole}
+            disabled={memberBusy}
             onValueChange={(val) => onChangeRole(val as ProjectRole)}
           >
             <SelectTrigger aria-label={`${member.user.realName} 在本项目里的角色`}>
               <SelectValue />
             </SelectTrigger>
             <SelectContent>
-              {(Object.keys(roleLabel) as ProjectRole[]).map((role) => (
+              {roleOptions.map((role) => (
                 <SelectItem key={role} value={role}>
                   {roleLabel[role]}
                 </SelectItem>
@@ -111,7 +122,8 @@ export default function MemberColumn({
             <Switch
               variant="track"
               checked={hasPerm}
-              disabled={isDisabled}
+              loading={pendingPermKey === def.key}
+              disabled={isDisabled || memberBusy}
               aria-label={`${member.user.realName} ${def.label}：${hasPerm ? "有" : "无"}`}
               onCheckedChange={() => onTogglePerm(def.key)}
             />

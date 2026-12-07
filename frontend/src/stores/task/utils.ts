@@ -28,6 +28,7 @@ export function moveTaskTo(
   index: number,
   today: string,
 ): Record<number, TaskDetail> {
+  if (!tasks[taskId]) return tasks;
   const moved =
     tasks[taskId].status === status
       ? tasks
@@ -62,7 +63,7 @@ export function toFullIndex(
   return before ? column.findIndex((task) => task.id === before.id) : column.length;
 }
 
-/** 被阻塞任务拖住、还没完成的后续任务，去重 */
+/** 被阻塞任务拖住、还没完成的后续任务，去重并过滤掉当前用户不可见的任务 */
 export function getBlockedTasks(
   tasks: Record<number, TaskDetail>,
 ): TaskDetail[] {
@@ -71,7 +72,9 @@ export function getBlockedTasks(
       .filter((dep) => dep.status !== "DONE")
       .map((dep) => dep.task.id),
   );
-  return [...new Set(ids)].map((id) => tasks[id]);
+  return [...new Set(ids)]
+    .map((id) => tasks[id])
+    .filter((task): task is TaskDetail => Boolean(task));
 }
 
 /** 前置任务的可选项：未完成的任务加已选的，排除自身和下游任务以免成环 */
@@ -83,7 +86,7 @@ export function getPredecessorOptions(
   const collect = (id: number) => {
     if (excluded.has(id)) return;
     excluded.add(id);
-    tasks[id].successors.forEach((dep) => collect(dep.task.id));
+    tasks[id]?.successors.forEach((dep) => collect(dep.task.id));
   };
   if (task) collect(task.id);
 

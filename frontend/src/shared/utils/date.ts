@@ -66,11 +66,6 @@ export function weekStartTime(time: DayTime): DayTime {
   return day - ((weekday + 6) % 7);
 }
 
-/** yyyy-MM-dd 所在周的周一 */
-export function weekStartOf(date: string): string {
-  return toDateString(weekStartTime(toDay(date)));
-}
-
 /** 项目总周数：起止日期（含）跨几周，向上取整 */
 export function getTotalWeeks(startDate: string, planEnd: string): number {
   return Math.ceil((dayEnd(planEnd) - toDay(startDate)) / 7);
@@ -84,6 +79,13 @@ export function getWeekIndex(startDate: string, today: string): number {
 /** 周次文案，两位补零，例如 5, 10 -> "05/10" */
 export function formatWeekNo(week: number, totalWeeks: number): string {
   return `${pad2(week)}/${pad2(totalWeeks)}`;
+}
+
+/** 项目周次展示文案：未开始、周期内（第 XX/YY 周）与已过计划周期统一口径 */
+export function formatWeekRangeLabel(week: number, totalWeeks: number): string {
+  if (week < 1) return `未开始（共 ${totalWeeks} 周）`;
+  if (week > totalWeeks) return `已过计划周期（共 ${totalWeeks} 周）`;
+  return `第 ${formatWeekNo(week, totalWeeks)} 周`;
 }
 
 /** 两个 yyyy-MM-dd 之间相差的天数 */

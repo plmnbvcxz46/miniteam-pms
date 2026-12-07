@@ -2,21 +2,22 @@ package org.miniteam.pms.task;
 
 import java.util.ArrayList;
 import java.util.HashMap;
-import java.util.HashSet;
+import java.util.LinkedHashMap;
+import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
 
 /**
- * 关键路径法（CPM）：正推最早时间，倒推最迟时间，总时差 = 最迟开始 − 最早开始，时差为 0 即在关键路径上。
- * 工期取任务的计划工期（工作日），和前端 pages/timeline/utils.ts 的 computeCpm 一致。
- * 之后的甘特图、关键路径面板、预测完工复用这个类。
+ * 关键路径法（CPM）：基于 Kahn 拓扑排序（O(V + E)）正推最早时间、逆拓扑序倒推最迟时间，
+ * 总时差 = 最迟开始 − 最早开始，时差为 0 即在关键路径上。工期单位为工作日。
+ * 环上及受环阻塞节点不参与计算、不写入半成品结果，Result.hasCycle() 标识是否检测到环。
  */
 public final class CriticalPath {
 
     private CriticalPath() {}
 
-    /** 一个节点：任务 id、计划工期、前置任务 id */
+    /** 一个节点：任务 id、计划工期（工作日，非负）、前置任务 id */
     public record Node(long id, int duration, List<Long> predecessors) {}
 
     /** 一行结果，从项目第 0 天算起 */
@@ -26,85 +27,94 @@ public final class CriticalPath {
         }
     }
 
-    public record Result(Map<Long, Row> rows, int total) {}
+    public record Result(Map<Long, Row> rows, int total, boolean hasCycle) {
+        public Result(Map<Long, Row> rows, int total) {
+            this(rows, total, false);
+        }
+    }
 
     public static Result compute(List<Node> nodes) {
-        Map<Long, Node> byId = new HashMap<>();
-        nodes.forEach(n -> byId.put(n.id(), n));
-        // 只认还在这批任务里的前置，已删除或不在范围内的忽略
-        Map<Long, List<Long>> preds = new HashMap<>();
-        Map<Long, List<Long>> succs = new HashMap<>();
+        if (nodes == null || nodes.isEmpty()) {
+            return new Result(Map.of(), 0, false);
+        }
+        Map<Long, Node> byId = new LinkedHashMap<>(nodes.size());
         for (Node n : nodes) {
-            List<Long> kept =
-                    n.predecessors().stream().filter(byId::containsKey).toList();
-            preds.put(n.id(), kept);
-            kept.forEach(p -> succs.computeIfAbsent(p, k -> new ArrayList<>()).add(n.id()));
+            if (n.duration() < 0) {
+                throw new IllegalArgumentException("任务工期不能为负数: " + n.id());
+            }
+            byId.put(n.id(), n);
         }
 
-        Map<Long, Integer> es = new HashMap<>();
-        for (Node n : nodes) {
-            earliestStart(n.id(), byId, preds, es, new HashSet<>());
-        }
-        int total = 0;
-        for (Node n : nodes) {
-            total = Math.max(total, es.get(n.id()) + n.duration());
+        // 只认还在这批任务里的前置并去重，已删除或不在范围内的忽略
+        Map<Long, List<Long>> preds = new HashMap<>(byId.size());
+        for (Node n : byId.values()) {
+            Set<Long> kept = new LinkedHashSet<>();
+            if (n.predecessors() != null) {
+                for (Long p : n.predecessors()) {
+                    if (p != null && byId.containsKey(p)) {
+                        kept.add(p);
+                    }
+                }
+            }
+            preds.put(n.id(), List.copyOf(kept));
         }
 
-        Map<Long, Integer> lf = new HashMap<>();
-        Map<Long, Row> rows = new HashMap<>();
-        for (Node n : nodes) {
-            int start = es.get(n.id());
-            int finish = latestFinish(n.id(), total, byId, succs, lf, new HashSet<>());
+        DependencyGraph.TopoOrder topo = DependencyGraph.topologicalSort(byId.keySet(), preds);
+        List<Long> order = topo.order();
+        boolean hasCycle = topo.hasCycle();
+        if (order.isEmpty()) {
+            return new Result(Map.of(), 0, hasCycle);
+        }
+
+        // 按拓扑序正推 ES/EF（内部使用 long 防溢出）
+        Map<Long, Long> es = new HashMap<>(order.size());
+        Map<Long, Long> ef = new HashMap<>(order.size());
+        long totalLong = 0L;
+        for (long id : order) {
+            long start = 0L;
+            for (long p : preds.get(id)) {
+                start = Math.max(start, ef.get(p));
+            }
+            long finish = start + (long) byId.get(id).duration();
+            es.put(id, start);
+            ef.put(id, finish);
+            totalLong = Math.max(totalLong, finish);
+        }
+        int total = Math.toIntExact(totalLong);
+
+        // 仅在无环拓扑子图内构建后继，按逆拓扑序逆推 LS/LF
+        Map<Long, List<Long>> succs = new HashMap<>(order.size());
+        for (long id : order) {
+            for (long p : preds.get(id)) {
+                succs.computeIfAbsent(p, k -> new ArrayList<>()).add(id);
+            }
+        }
+        Map<Long, Long> ls = new HashMap<>(order.size());
+        for (int i = order.size() - 1; i >= 0; i--) {
+            long id = order.get(i);
+            long finish = totalLong;
+            for (long s : succs.getOrDefault(id, List.of())) {
+                finish = Math.min(finish, ls.get(s));
+            }
+            ls.put(id, finish - (long) byId.get(id).duration());
+        }
+
+        Map<Long, Row> rows = new LinkedHashMap<>(order.size());
+        for (long id : order) {
+            long start = es.get(id);
+            long earlyFinish = ef.get(id);
+            long lateStart = ls.get(id);
+            long lateFinish = lateStart + (long) byId.get(id).duration();
+            long slack = lateStart - start;
             rows.put(
-                    n.id(),
-                    new Row(start, start + n.duration(), finish - n.duration(), finish, finish - n.duration() - start));
+                    id,
+                    new Row(
+                            Math.toIntExact(start),
+                            Math.toIntExact(earlyFinish),
+                            Math.toIntExact(lateStart),
+                            Math.toIntExact(lateFinish),
+                            Math.toIntExact(slack)));
         }
-        return new Result(rows, total);
-    }
-
-    private static int earliestStart(
-            long id, Map<Long, Node> byId, Map<Long, List<Long>> preds, Map<Long, Integer> es, Set<Long> trail) {
-        Integer known = es.get(id);
-        if (known != null) {
-            return known;
-        }
-        // 依赖成环时不再往下走，避免死循环（写入时已经拒绝成环）
-        if (!trail.add(id)) {
-            return 0;
-        }
-        int start = 0;
-        for (long p : preds.get(id)) {
-            start = Math.max(
-                    start,
-                    earliestStart(p, byId, preds, es, trail) + byId.get(p).duration());
-        }
-        trail.remove(id);
-        es.put(id, start);
-        return start;
-    }
-
-    private static int latestFinish(
-            long id,
-            int total,
-            Map<Long, Node> byId,
-            Map<Long, List<Long>> succs,
-            Map<Long, Integer> lf,
-            Set<Long> trail) {
-        Integer known = lf.get(id);
-        if (known != null) {
-            return known;
-        }
-        if (!trail.add(id)) {
-            return total;
-        }
-        int finish = total;
-        for (long s : succs.getOrDefault(id, List.of())) {
-            finish = Math.min(
-                    finish,
-                    latestFinish(s, total, byId, succs, lf, trail) - byId.get(s).duration());
-        }
-        trail.remove(id);
-        lf.put(id, finish);
-        return finish;
+        return new Result(rows, total, hasCycle);
     }
 }

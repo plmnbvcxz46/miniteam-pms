@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { useProjectPeriod } from "../../../layout/useProjectPeriod";
 import { reportApi } from "../../../services/report";
 import { defaultRange, rangeOptions } from "../../../shared/constants/reports";
 import type { BurndownRange } from "../../../shared/types/reports";
@@ -14,7 +15,8 @@ export function useReportsPage() {
   const [exportError, setExportError] = useState("");
 
   const { version } = useTaskStore();
-  const { isPast } = useIssue();
+  const { isPast, today } = useIssue();
+  const period = useProjectPeriod();
   const { currentProject } = useProject();
 
   const {
@@ -50,6 +52,8 @@ export function useReportsPage() {
   return {
     report,
     currentBurndown,
+    period,
+    today,
     range,
     rangeOptions,
     onRangeChange: setRange,

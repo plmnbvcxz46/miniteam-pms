@@ -29,6 +29,7 @@ export function useBoardPage() {
   const batch = useBatchAssign();
 
   const handleDrop = async (taskId: number, target: DropTarget) => {
+    if (!taskMap[taskId]) return;
     const index = toFullIndex(taskMap, taskId, target, canViewTask);
     const blocked = await moveTask(taskId, target.status, index);
     if (blocked) toast(blocked, { tone: "danger" });
@@ -36,7 +37,10 @@ export function useBoardPage() {
 
   const { drag, handlePress, wasDragged } = useCardDrag(
     handleDrop,
-    (taskId, status) => canMoveStatus(taskMap[taskId].status, status),
+    (taskId, status) => {
+      const task = taskMap[taskId];
+      return task ? canMoveStatus(task.status, status) : false;
+    },
   );
 
   const allTasks = Object.values(taskMap).filter(canViewTask);

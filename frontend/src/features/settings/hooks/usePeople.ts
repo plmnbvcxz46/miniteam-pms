@@ -12,6 +12,7 @@ export function usePeople() {
   const selected =
     data.list.find((u) => u.id === data.selectedId) ?? data.list[0];
   const actions = usePersonActions({
+    selfUserId: me.user.id,
     list: data.list,
     setList: data.setList,
     selected,

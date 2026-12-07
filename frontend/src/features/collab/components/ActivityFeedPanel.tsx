@@ -6,8 +6,9 @@ import {
 import { Panel } from "../../../components/patterns/Panel";
 import type { DiscussionBrief, DiscussionDetail } from "../../../shared/types/collab";
 import type { Activity } from "../../../shared/types/global";
+import { parseRichInline } from "../../../shared/utils/richInline";
 import { findDiscussionIdByActivity } from "../utils/activityLink";
-import { formatMessageTime, parseRichInline } from "../utils/format";
+import { formatMessageTime } from "../utils/format";
 import styles from "./ActivityFeedPanel.module.css";
 
 interface ActivityFeedPanelProps {
@@ -16,7 +17,7 @@ interface ActivityFeedPanelProps {
   discussionList: DiscussionBrief[];
   detailMap: Record<number, DiscussionDetail>;
   today: string;
-  isPast: boolean;
+  readOnly: boolean;
   onSelectActivity: (activity: Activity) => void;
   className?: string;
 }
@@ -47,7 +48,7 @@ export function ActivityFeedPanel({
   discussionList,
   detailMap,
   today,
-  isPast,
+  readOnly,
   onSelectActivity,
   className,
 }: ActivityFeedPanelProps) {
@@ -68,12 +69,12 @@ export function ActivityFeedPanel({
           content: renderRichDetail(activity.detail),
           title: canSwitch
             ? "点击切换到对应讨论"
-            : isPast
+            : readOnly
               ? undefined
               : "点击发起相关讨论",
         };
       }),
-    [activities, detailMap, discussionList, isPast, today],
+    [activities, detailMap, discussionList, readOnly, today],
   );
 
   return (

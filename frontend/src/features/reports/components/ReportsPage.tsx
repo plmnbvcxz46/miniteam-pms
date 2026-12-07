@@ -13,6 +13,8 @@ export function ReportsPage() {
   const {
     report,
     currentBurndown,
+    period,
+    today,
     range,
     rangeOptions,
     onRangeChange,
@@ -34,7 +36,9 @@ export function ReportsPage() {
   if (error) {
     return <PageState status="error" description={error} />;
   }
-  if (!report || !currentBurndown) return null;
+  if (!report || !currentBurndown) {
+    return <PageState status="loading" description="正在加载统计报表…" />;
+  }
 
   const { summary, weeklyCompleted, deviations, forecast, workload } = report;
 
@@ -42,6 +46,8 @@ export function ReportsPage() {
     <section className={styles.view}>
       <ReportsHeader
         summary={summary}
+        period={period}
+        today={today}
         range={range}
         rangeOptions={rangeOptions}
         onRangeChange={onRangeChange}

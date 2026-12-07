@@ -1,5 +1,34 @@
+import {
+  logActionLabel,
+  logTargetLabel,
+} from "../../shared/constants/labels";
 import { weekdayOf } from "../../shared/utils/date";
 import type { LogItem } from "../../shared/types/settings";
+
+/** 补全操作日志 targetType 中文映射（在 shared/constants/labels 基础上扩展） */
+export const LOG_TARGET_LABEL: Record<string, string> = {
+  ...logTargetLabel,
+  PROJECT: "项目",
+  MEMBER: "成员",
+};
+
+/** 补全操作日志 action 中文映射（在 shared/constants/labels 基础上扩展） */
+export const LOG_ACTION_LABEL: Record<string, string> = {
+  ...logActionLabel,
+  STATUS: "变更状态",
+  UPDATE: "修改",
+  ARCHIVE: "归档项目",
+  RESTORE: "取消归档",
+  INVITE: "邀请成员",
+  ROLE: "修改角色",
+  POSITION: "修改岗位",
+  GRANT: "授予权限",
+  REVOKE: "收回权限",
+  REMOVE: "移出成员",
+  VERSION: "上传新版本",
+  FINALIZE: "文档定稿",
+  DELETE_COMMENT: "删除回复",
+};
 
 const WEEKDAY_LABELS = ["日", "一", "二", "三", "四", "五", "六"];
 

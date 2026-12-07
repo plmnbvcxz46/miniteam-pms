@@ -1,6 +1,7 @@
 import { PageHeader } from "../../../components/patterns/PageHeader";
 import { Button } from "../../../components/ui/Button";
 import { ToggleGroup, ToggleGroupItem } from "../../../components/ui/ToggleGroup";
+import type { ProjectPeriod } from "../../../shared/types/global";
 import type {
   BurndownRange,
   RangeOption,
@@ -10,6 +11,8 @@ import { formatKicker } from "../utils";
 
 interface ReportsHeaderProps {
   summary: ReportSummary;
+  period: ProjectPeriod;
+  today: string;
   range: BurndownRange;
   rangeOptions: RangeOption[];
   onRangeChange: (range: BurndownRange) => void;
@@ -20,6 +23,8 @@ interface ReportsHeaderProps {
 
 export default function ReportsHeader({
   summary,
+  period,
+  today,
   range,
   rangeOptions,
   onRangeChange,
@@ -28,7 +33,7 @@ export default function ReportsHeader({
 }: ReportsHeaderProps) {
   return (
     <PageHeader
-      kicker={formatKicker(summary)}
+      kicker={formatKicker(summary, period, today)}
       title="统计"
       accentTitle="报表"
       actions={

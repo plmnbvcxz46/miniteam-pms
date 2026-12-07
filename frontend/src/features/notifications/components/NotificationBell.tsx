@@ -4,6 +4,7 @@ import {
   ActionPopover,
   ActionPopoverFooterButton,
 } from "../../../components/patterns/ActionPopover";
+import { useToast } from "../../../components/patterns/ToastHost";
 import { Button } from "../../../components/ui/Button";
 import { notificationTypeLabel } from "../../../shared/constants/labels";
 import type { Notification } from "../../../shared/types/global";
@@ -18,7 +19,7 @@ interface NotificationBellProps {
   /** 当前项目，通知属于别的项目时先切过去再跳转 */
   currentProjectId: number | null;
   /** 打开铃铛时通知外面重新取一次 */
-  onOpenBell: () => void;
+  onOpenBell: () => Promise<void> | void;
   onRead: (id: number) => Promise<void>;
   onReadAll: () => Promise<void>;
   onSwitchProject: (projectId: number) => void;
@@ -120,6 +121,15 @@ function NotificationRow({
   );
 }
 
+function useNotifyError() {
+  const toast = useToast();
+  return (title: string, err: unknown) =>
+    toast(title, {
+      tone: "danger",
+      description: err instanceof Error ? err.message : "请稍后再试",
+    });
+}
+
 /** 黑色空心铃铛，有未读通知时右上角多一个橙色方块，铃铛在方块周围留出缺口 */
 export function NotificationBell({
   notifications,
@@ -131,18 +141,25 @@ export function NotificationBell({
   onSwitchProject,
 }: NotificationBellProps) {
   const navigate = useNavigate();
+  const notifyError = useNotifyError();
   const [open, setOpen] = useState(false);
   const hasUnread = unreadCount > 0;
   const today = getLocalToday();
 
   const handleOpenChange = (next: boolean) => {
-    if (next) onOpenBell();
+    if (next) {
+      Promise.resolve(onOpenBell()).catch((e) =>
+        notifyError("通知刷新失败", e),
+      );
+    }
     setOpen(next);
   };
 
   // 点通知：标为已读，有链接就跳过去（@ 通知会落到讨论里的那条消息）
   const handleOpenItem = (notification: Notification) => {
-    if (!notification.isRead) onRead(notification.id).catch(() => undefined);
+    if (!notification.isRead) {
+      onRead(notification.id).catch((e) => notifyError("标记已读失败", e));
+    }
     setOpen(false);
     if (
       notification.projectId !== null &&
@@ -175,7 +192,9 @@ export function NotificationBell({
       footer={
         hasUnread ? (
           <ActionPopoverFooterButton
-            onClick={() => void onReadAll().catch(() => undefined)}
+            onClick={() => {
+              void onReadAll().catch((e) => notifyError("全部标为已读失败", e));
+            }}
           >
             全部标为已读
           </ActionPopoverFooterButton>

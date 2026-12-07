@@ -60,6 +60,11 @@ import org.springframework.transaction.annotation.Transactional;
 public class TaskService {
 
     private static final String TARGET_TASK = "TASK";
+    /** 任务排期跨度上限，防止误填年份让工作日推算失真 */
+    private static final int MAX_SPAN_YEARS = 3;
+    /** 父任务链的最大深度，正常数据远达不到 */
+    private static final int MAX_PARENT_DEPTH = 1000;
+
     private static final Map<TaskStatus, String> STATUS_LABEL = Map.of(
             TaskStatus.TODO, "待开始",
             TaskStatus.DOING, "进行中",
@@ -210,6 +215,12 @@ public class TaskService {
     public TaskDetailVO create(Long projectId, TaskCreate req) {
         ProjectContext ctx = access.require(projectId);
         ctx.requirePermission(ProjectPerm.EDIT_TASK);
+        // 计划开始、截止日期和前置任务属于排期，需要“调整排期”权限；不带这些字段建出的是未排期任务
+        if (req.planStart() != null
+                || req.dueDate() != null
+                || (req.predecessorIds() != null && !req.predecessorIds().isEmpty())) {
+            ctx.requirePermission(ProjectPerm.EDIT_SCHEDULE);
+        }
         ctx.requireWritable();
         taskMapper.lockProject(projectId);
 
@@ -272,9 +283,10 @@ public class TaskService {
 
         List<String> changes = new ArrayList<>();
         boolean assigneeChanged = false;
-        if (req.getTitle() != null
-                && !req.getTitle().isBlank()
-                && !req.getTitle().trim().equals(task.getTitle())) {
+        if (req.getTitle() != null && req.getTitle().isBlank()) {
+            throw new BusinessException(ResultCode.BAD_REQUEST, "任务标题不能为空");
+        }
+        if (req.getTitle() != null && !req.getTitle().trim().equals(task.getTitle())) {
             task.setTitle(req.getTitle().trim());
             changes.add("标题");
         }
@@ -324,6 +336,7 @@ public class TaskService {
             if (!Objects.equals(req.getDueDate(), task.getDueDate())) {
                 task.setDueDate(req.getDueDate());
                 changes.add("截止日期");
+                planChanged = true;
             }
         } else if (planChanged && task.getPlanStart() != null) {
             LocalDate due = WorkdayCalendar.dueDate(task.getPlanStart(), task.getPlanDays());
@@ -331,6 +344,10 @@ public class TaskService {
                 task.setDueDate(due);
                 changes.add("截止日期");
             }
+        }
+        // 工期、计划开始、截止日期属于排期，需要“调整排期”权限
+        if (planChanged) {
+            ctx.requirePermission(ProjectPerm.EDIT_SCHEDULE);
         }
         checkDates(task.getPlanStart(), task.getDueDate());
         if (!changes.isEmpty()) {
@@ -477,6 +494,7 @@ public class TaskService {
         Task task = load(taskId);
         ProjectContext ctx = access.require(task.getProjectId());
         ctx.requirePermission(ProjectPerm.EDIT_TASK);
+        ctx.requirePermission(ProjectPerm.EDIT_SCHEDULE);
         ctx.requireWritable();
         taskMapper.lockProject(task.getProjectId());
         replacePredecessors(ctx, task, preTaskIds);
@@ -700,14 +718,25 @@ public class TaskService {
         if (parent == null || !parent.getProjectId().equals(projectId)) {
             throw new BusinessException(ResultCode.BAD_REQUEST, "父任务不存在，或不在这个项目里");
         }
-        if (parentId.equals(selfId)) {
-            throw new BusinessException(ResultCode.BAD_REQUEST, "任务不能是自己的子任务");
+        if (selfId == null) {
+            return;
+        }
+        // 沿父任务链向上找，链上出现自己就会成环；限定深度，防御已有的脏数据
+        Task cursor = parent;
+        for (int depth = 0; cursor != null && depth < MAX_PARENT_DEPTH; depth++) {
+            if (selfId.equals(cursor.getId())) {
+                throw new BusinessException(ResultCode.BAD_REQUEST, "不能把任务挂到它自己或它的子任务下面");
+            }
+            cursor = cursor.getParentId() == null ? null : taskMapper.findById(cursor.getParentId());
         }
     }
 
     private static void checkDates(LocalDate planStart, LocalDate dueDate) {
         if (planStart != null && dueDate != null && dueDate.isBefore(planStart)) {
             throw new BusinessException(ResultCode.BAD_REQUEST, "截止日期不能早于计划开始");
+        }
+        if (planStart != null && dueDate != null && dueDate.isAfter(planStart.plusYears(MAX_SPAN_YEARS))) {
+            throw new BusinessException(ResultCode.BAD_REQUEST, "任务跨度不能超过 " + MAX_SPAN_YEARS + " 年");
         }
     }
 

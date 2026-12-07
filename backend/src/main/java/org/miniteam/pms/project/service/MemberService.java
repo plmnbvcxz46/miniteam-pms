@@ -57,6 +57,30 @@ public class MemberService {
         m.setCanManageMember(pm);
     }
 
+    /**
+     * 非项目经理用“管理成员”权限改权限时：不能改自己的，也不能授出自己没有的权限。
+     * 参数只传本次新授予的开关，原本就有的不受影响。
+     */
+    private static void requireGrantable(
+            ProjectContext ctx, Long targetUserId, boolean task, boolean schedule, boolean doc, boolean manage) {
+        if (ctx.isPm()) {
+            return;
+        }
+        if (targetUserId.equals(ctx.user().id())) {
+            throw new BusinessException(ResultCode.FORBIDDEN, "不能修改自己的项目权限");
+        }
+        requireOwned(ctx, task, ProjectPerm.EDIT_TASK);
+        requireOwned(ctx, schedule, ProjectPerm.EDIT_SCHEDULE);
+        requireOwned(ctx, doc, ProjectPerm.EDIT_DOC);
+        requireOwned(ctx, manage, ProjectPerm.MANAGE_MEMBER);
+    }
+
+    private static void requireOwned(ProjectContext ctx, boolean granting, ProjectPerm perm) {
+        if (granting && !ctx.can(perm)) {
+            throw new BusinessException(ResultCode.FORBIDDEN, "不能授予自己没有的「" + perm.label() + "」权限");
+        }
+    }
+
     public List<MemberVO> list(Long projectId) {
         access.require(projectId);
         var load = WorkloadService.byUser(taskMapper, projectId);
@@ -90,6 +114,13 @@ public class MemberService {
         member.setPosition(blankToNull(request.position()));
         applyDefaultPermissions(member, role);
         if (role != ProjectRole.PM) {
+            requireGrantable(
+                    ctx,
+                    user.getId(),
+                    Boolean.TRUE.equals(request.canEditTask()),
+                    Boolean.TRUE.equals(request.canEditSchedule()),
+                    Boolean.TRUE.equals(request.canEditDoc()),
+                    Boolean.TRUE.equals(request.canManageMember()));
             if (request.canEditTask() != null) member.setCanEditTask(request.canEditTask());
             if (request.canEditSchedule() != null) member.setCanEditSchedule(request.canEditSchedule());
             if (request.canEditDoc() != null) member.setCanEditDoc(request.canEditDoc());
@@ -115,6 +146,8 @@ public class MemberService {
         ProjectContext ctx = access.require(projectId);
         ctx.requirePermission(ProjectPerm.MANAGE_MEMBER);
         ctx.requireWritable();
+        // 与其他成员变更串行，避免并发降级把项目经理减到 0 位
+        taskMapper.lockProject(projectId);
         ProjectMember target = load(projectId, userId);
         ProjectRole oldRole = ProjectRole.parse(target.getProjectRole());
         ProjectRole newRole = request.projectRole() == null ? oldRole : ProjectRole.parse(request.projectRole());
@@ -173,6 +206,13 @@ public class MemberService {
         boolean oldSchedule = target.isCanEditSchedule();
         boolean oldDoc = target.isCanEditDoc();
         boolean oldManage = target.isCanManageMember();
+        requireGrantable(
+                ctx,
+                userId,
+                request.canEditTask() && !oldTask,
+                request.canEditSchedule() && !oldSchedule,
+                request.canEditDoc() && !oldDoc,
+                request.canManageMember() && !oldManage);
         target.setCanEditTask(request.canEditTask());
         target.setCanEditSchedule(request.canEditSchedule());
         target.setCanEditDoc(request.canEditDoc());
@@ -205,6 +245,7 @@ public class MemberService {
         ProjectContext ctx = access.require(projectId);
         ctx.requirePermission(ProjectPerm.MANAGE_MEMBER);
         ctx.requireWritable();
+        taskMapper.lockProject(projectId);
         ProjectMember target = load(projectId, userId);
         if (ProjectRole.PM.name().equals(target.getProjectRole())) {
             ctx.requirePm();

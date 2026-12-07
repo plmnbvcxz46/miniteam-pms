@@ -150,7 +150,10 @@ export function useDocumentsPage() {
     setPickedId: selection.setPickedId,
   });
   const taskList = useMemo(
-    () => Object.values(taskMap).sort((a, b) => a.taskNo - b.taskNo),
+    () =>
+      Object.values(taskMap)
+        .filter((t) => t.status !== "DONE")
+        .sort((a, b) => a.taskNo - b.taskNo),
     [taskMap],
   );
 
@@ -189,6 +192,6 @@ export function useDocumentsPage() {
     ...actions,
     handleSelectDoc,
     openUploadDrawer,
-    handleNavigateTask: (taskId: number) => navigate(`/tasks?open=${taskId}`),
+    handleNavigateTask: (taskId: number) => navigate(`/board/task?id=${taskId}`),
   };
 }

@@ -11,11 +11,14 @@ import styles from "./People.module.css";
 interface PersonDetailProps {
   user: SystemUser;
   roles: Role[];
-  /** 当前登录的就是这个人：不能改自己的类型、不能删自己 */
+  /** 当前登录的就是这个人：不能改自己的类型、不能停用/删自己 */
   isSelf: boolean;
   resetNotice: string;
   confirmDelete: boolean;
   removing: boolean;
+  updatingRole?: boolean;
+  updatingStatus?: boolean;
+  resetting?: boolean;
   onChangeRole: (roleId: number) => void;
   onChangeStatus: (enabled: boolean) => void;
   onResetPassword: () => void;
@@ -38,7 +41,7 @@ export function PersonDetail(props: PersonDetailProps) {
           <RoleToggle
             roles={props.roles}
             roleId={user.roleId}
-            disabled={isSelf}
+            disabled={isSelf || props.updatingRole}
             onChange={props.onChangeRole}
           />
         </Field>
@@ -48,12 +51,16 @@ export function PersonDetail(props: PersonDetailProps) {
             id="person-status"
             variant="segmented"
             checked={user.status === 1}
+            disabled={isSelf}
+            loading={props.updatingStatus}
             onCheckedChange={props.onChangeStatus}
           />
         </Field>
       </div>
       <div className={styles.actions}>
-        <Button onClick={props.onResetPassword}>重置密码</Button>
+        <Button loading={props.resetting} onClick={props.onResetPassword}>
+          重置密码
+        </Button>
         <Button
           variant="danger"
           disabled={isSelf}

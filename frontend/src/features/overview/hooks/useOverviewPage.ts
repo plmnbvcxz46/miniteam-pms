@@ -19,7 +19,7 @@ export function useOverviewPage() {
   const { canEditTask } = useAccess();
   const period = useProjectPeriod();
   const { taskMap, activityMap, openTaskForm, version } = useTaskStore();
-  const assign = useAssignSuggestions();
+  const assign = useAssignSuggestions(canEditTask);
   const { today } = useIssue();
 
   const {

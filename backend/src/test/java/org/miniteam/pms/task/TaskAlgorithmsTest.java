@@ -2,6 +2,7 @@ package org.miniteam.pms.task;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import java.time.LocalDate;
@@ -12,6 +13,8 @@ import org.miniteam.pms.system.entity.LogRow;
 import org.miniteam.pms.task.CriticalPath.Node;
 import org.miniteam.pms.task.PriorityCalculator.Config;
 import org.miniteam.pms.task.PriorityCalculator.Input;
+import org.miniteam.pms.task.entity.Task;
+import org.miniteam.pms.task.entity.TaskDependency;
 
 class TaskAlgorithmsTest {
 
@@ -39,6 +42,24 @@ class TaskAlgorithmsTest {
     }
 
     @Test
+    void workdayCalendarRemainingAndMultiYearSpan() {
+        // 手算 1：2026-10-19(周一) 到 10-23(周五)，次日起剩余周二~周五共 4 个工作日
+        assertEquals(4, WorkdayCalendar.remainingWorkdays(MON, LocalDate.of(2026, 10, 23)));
+        // 手算 2：2026-10-23(周五) 到下周五 10-30，跳过周六日共 5 个工作日
+        assertEquals(5, WorkdayCalendar.remainingWorkdays(LocalDate.of(2026, 10, 23), LocalDate.of(2026, 10, 30)));
+        // 手算 3：到期当日、已逾期、周六到周日，剩余工作日均为 0
+        assertEquals(0, WorkdayCalendar.remainingWorkdays(MON, MON));
+        assertEquals(0, WorkdayCalendar.remainingWorkdays(MON.plusDays(1), MON));
+        assertEquals(0, WorkdayCalendar.remainingWorkdays(LocalDate.of(2026, 10, 24), LocalDate.of(2026, 10, 25)));
+        // 手算 4：周六到下周二 10-27，剩余周一、周二共 2 个工作日
+        assertEquals(2, WorkdayCalendar.remainingWorkdays(LocalDate.of(2026, 10, 24), LocalDate.of(2026, 10, 27)));
+        // 手算 5：2020-01-01(周三) ~ 2029-12-31(周一)，10 年含 3 个闰年共 3653 天 = 521*7 + 6，
+        // 工作日 = 521*5 + 4（周三、四、五、一）= 2609
+        assertEquals(2609, WorkdayCalendar.countWorkdays(LocalDate.of(2020, 1, 1), LocalDate.of(2029, 12, 31)));
+        assertEquals(LocalDate.of(2029, 12, 31), WorkdayCalendar.plusWorkdays(LocalDate.of(2019, 12, 31), 2609));
+    }
+
+    @Test
     void criticalPathFindsLongestChain() {
         // 1(3) -> 2(2) -> 4(1) 总工期 6；3(1) -> 4 有 4 天富余
         CriticalPath.Result r = CriticalPath.compute(List.of(
@@ -46,6 +67,7 @@ class TaskAlgorithmsTest {
                 new Node(2, 2, List.of(1L)),
                 new Node(3, 1, List.of()),
                 new Node(4, 1, List.of(2L, 3L))));
+        assertFalse(r.hasCycle());
         assertEquals(6, r.total());
         assertTrue(r.rows().get(1L).critical());
         assertTrue(r.rows().get(2L).critical());
@@ -57,20 +79,147 @@ class TaskAlgorithmsTest {
     }
 
     @Test
-    void criticalPathIgnoresUnknownPredecessorsAndCycles() {
-        CriticalPath.Result r = CriticalPath.compute(List.of(new Node(1, 2, List.of(99L))));
-        assertEquals(2, r.total());
-        assertTrue(r.rows().get(1L).critical());
-        // 成环不能死循环
-        CriticalPath.compute(List.of(new Node(1, 1, List.of(2L)), new Node(2, 1, List.of(1L))));
+    void criticalPathDiamondAndJoinNetworkWithKahn() {
+        // 分叉汇合 DAG 手算：
+        // 节点：1(3), 2(4, pred=[1]), 3(2, pred=[1]), 4(3, pred=[2]), 5(1, pred=[3]), 6(2, pred=[4,5])
+        // Kahn 拓扑序：[1, 2, 3, 4, 5, 6]
+        // 正推：1[0,3], 2[3,7], 3[3,5], 4[7,10], 5[5,6], 6[max(10,6)=10, 12]，总工期 total = 12
+        // 逆推：6[10,12,TF=0], 5[9,10,TF=4], 4[7,10,TF=0], 3[7,9,TF=4], 2[3,7,TF=0], 1[0,3,TF=0]
+        // 关键路径：1 -> 2 -> 4 -> 6
+        CriticalPath.Result r = CriticalPath.compute(List.of(
+                new Node(6, 2, List.of(4L, 5L)),
+                new Node(4, 3, List.of(2L)),
+                new Node(5, 1, List.of(3L)),
+                new Node(2, 4, List.of(1L)),
+                new Node(3, 2, List.of(1L)),
+                new Node(1, 3, List.of())));
+        assertFalse(r.hasCycle());
+        assertEquals(12, r.total());
+        assertEquals(new CriticalPath.Row(0, 3, 0, 3, 0), r.rows().get(1L));
+        assertEquals(new CriticalPath.Row(3, 7, 3, 7, 0), r.rows().get(2L));
+        assertEquals(new CriticalPath.Row(3, 5, 7, 9, 4), r.rows().get(3L));
+        assertEquals(new CriticalPath.Row(7, 10, 7, 10, 0), r.rows().get(4L));
+        assertEquals(new CriticalPath.Row(5, 6, 9, 10, 4), r.rows().get(5L));
+        assertEquals(new CriticalPath.Row(10, 12, 10, 12, 0), r.rows().get(6L));
     }
 
     @Test
-    void graphReaches() {
+    void criticalPathIgnoresUnknownPredecessorsAndHandlesCyclesDeterministically() {
+        // 忽略不存在的前驱 99
+        CriticalPath.Result r = CriticalPath.compute(List.of(new Node(1, 2, List.of(99L))));
+        assertFalse(r.hasCycle());
+        assertEquals(2, r.total());
+        assertTrue(r.rows().get(1L).critical());
+
+        // 纯环 1(5)<->2(5)：无论输入顺序如何，都标记 hasCycle=true，环上节点不参与计算
+        CriticalPath.Result c1 =
+                CriticalPath.compute(List.of(new Node(1, 5, List.of(2L)), new Node(2, 5, List.of(1L))));
+        CriticalPath.Result c2 =
+                CriticalPath.compute(List.of(new Node(2, 5, List.of(1L)), new Node(1, 5, List.of(2L))));
+        assertTrue(c1.hasCycle());
+        assertTrue(c2.hasCycle());
+        assertTrue(c1.rows().isEmpty());
+        assertTrue(c2.rows().isEmpty());
+        assertEquals(0, c1.total());
+        assertEquals(0, c2.total());
+
+        // 混合图：节点 1(4) 独立无环，2(3)<->3(5) 成环且阻塞 4(2)
+        // Kahn 仅输出 [1]，2/3/4 均不写入 rows，与输入顺序无关
+        CriticalPath.Result mixed = CriticalPath.compute(List.of(
+                new Node(4, 2, List.of(3L)),
+                new Node(3, 5, List.of(2L)),
+                new Node(2, 3, List.of(3L)),
+                new Node(1, 4, List.of())));
+        assertTrue(mixed.hasCycle());
+        assertEquals(4, mixed.total());
+        assertEquals(1, mixed.rows().size());
+        assertEquals(new CriticalPath.Row(0, 4, 0, 4, 0), mixed.rows().get(1L));
+        assertFalse(mixed.rows().containsKey(2L));
+        assertFalse(mixed.rows().containsKey(3L));
+        assertFalse(mixed.rows().containsKey(4L));
+    }
+
+    @Test
+    void criticalPathGuardsAgainstIntOverflowAndNegativeDuration() {
+        // 两段 20 亿工期相加超过 Integer.MAX_VALUE，应抛出 ArithmeticException 而非静默溢出成负数
+        assertThrows(
+                ArithmeticException.class,
+                () -> CriticalPath.compute(
+                        List.of(new Node(1, 2_000_000_000, List.of()), new Node(2, 2_000_000_000, List.of(1L)))));
+        // 负工期应被拒绝
+        assertThrows(IllegalArgumentException.class, () -> CriticalPath.compute(List.of(new Node(1, -1, List.of()))));
+        // 未溢出但贴近上限时正常计算
+        CriticalPath.Result maxRes =
+                CriticalPath.compute(List.of(new Node(1, Integer.MAX_VALUE, List.of()), new Node(2, 1, List.of())));
+        assertEquals(Integer.MAX_VALUE, maxRes.total());
+        assertEquals(Integer.MAX_VALUE - 1, maxRes.rows().get(2L).slack());
+    }
+
+    @Test
+    void graphReachesAndTopologicalSort() {
         Map<Long, List<Long>> next = Map.of(1L, List.of(2L), 2L, List.of(3L));
         assertTrue(DependencyGraph.reaches(next, 1, 3));
         assertTrue(DependencyGraph.reaches(next, 2, 2));
         assertFalse(DependencyGraph.reaches(next, 3, 1));
+
+        // 重复前驱去重后正确输出拓扑序
+        DependencyGraph.TopoOrder ok =
+                DependencyGraph.topologicalSort(List.of(1L, 2L, 3L), Map.of(2L, List.of(1L, 1L), 3L, List.of(2L)));
+        assertFalse(ok.hasCycle());
+        assertEquals(List.of(1L, 2L, 3L), ok.order());
+
+        // 自环检测
+        DependencyGraph.TopoOrder selfLoop =
+                DependencyGraph.topologicalSort(List.of(1L, 2L), Map.of(1L, List.of(1L), 2L, List.of(1L)));
+        assertTrue(selfLoop.hasCycle());
+        assertTrue(selfLoop.order().isEmpty());
+    }
+
+    @Test
+    void unscheduledTasksAreExcludedFromCpm() {
+        // 手算：T1 未排期（planStart=null, planDays=20），T2(5天) -> T3(10天) 已排期
+        // T1 不参与 CPM，不抢占总工期；CPM 总工期 = 5 + 10 = 15，T1.onCriticalPath = false
+        Task t1 = new Task();
+        t1.setId(1L);
+        t1.setTaskNo(1);
+        t1.setTitle("未排期任务");
+        t1.setStatus(TaskStatus.TODO.name());
+        t1.setPlanDays(20);
+
+        Task t2 = new Task();
+        t2.setId(2L);
+        t2.setTaskNo(2);
+        t2.setTitle("前置排期任务");
+        t2.setStatus(TaskStatus.TODO.name());
+        t2.setPlanStart(MON);
+        t2.setPlanDays(5);
+        t2.setDueDate(LocalDate.of(2026, 10, 23));
+
+        Task t3 = new Task();
+        t3.setId(3L);
+        t3.setTaskNo(3);
+        t3.setTitle("后续排期任务");
+        t3.setStatus(TaskStatus.TODO.name());
+        t3.setPlanStart(LocalDate.of(2026, 10, 26));
+        t3.setPlanDays(10);
+        t3.setDueDate(LocalDate.of(2026, 11, 6));
+
+        TaskDependency d13 = new TaskDependency();
+        d13.setId(1L);
+        d13.setPreTaskId(1L);
+        d13.setNextTaskId(3L);
+        TaskDependency d23 = new TaskDependency();
+        d23.setId(2L);
+        d23.setPreTaskId(2L);
+        d23.setNextTaskId(3L);
+
+        ProjectTaskSnapshot snap = new ProjectTaskSnapshot(MON, List.of(t1, t2, t3), List.of(d13, d23), Map.of());
+        assertEquals(15, snap.cpm.total());
+        assertFalse(snap.cpm.rows().containsKey(1L));
+        assertFalse(snap.onCriticalPath(1L));
+        assertFalse(snap.critical.get(1L));
+        assertTrue(snap.onCriticalPath(2L));
+        assertTrue(snap.onCriticalPath(3L));
     }
 
     @Test
@@ -101,6 +250,70 @@ class TaskAlgorithmsTest {
                 List.of(new Input(1, false, 3, 3, 2, MON.plusDays(4), 0, false)), MON, Config.DEFAULT);
         assertEquals(43, r.get(1L).score());
         assertEquals("中", r.get(1L).label());
+    }
+
+    @Test
+    void priorityTimeUrgencyUsesWorkdaysAcrossWeekend() {
+        // 手算 1（跨周末）：today = 2026-10-23(周五)，dueDate = 2026-10-30(下周五)，planDays = 5。
+        // 距截止日剩余工作日 = 下周一~周五共 5 天（自然日 7 天）；
+        // u = 5 / 5 = 1.0；imp=0.5, urg=0.5, b=0；
+        // S = round((0.3*0.5 + 0.3*0.5 + 0.25*1.0 + 0) * 100) = 55（中）。
+        LocalDate fri = LocalDate.of(2026, 10, 23);
+        Map<Long, PriorityCalculator.Priority> r1 = PriorityCalculator.calculate(
+                List.of(new Input(1, false, 3, 3, 5, LocalDate.of(2026, 10, 30), 0, false)), fri, Config.DEFAULT);
+        assertEquals(1.0, r1.get(1L).timeUrgency(), 1e-9);
+        assertEquals(55, r1.get(1L).score());
+
+        // 手算 2（跨两个周末）：today = 2026-10-23(周五)，dueDate = 2026-11-02(下下周一)，planDays = 3。
+        // 剩余工作日 = 10-26~10-30(5 天) + 11-02(1 天) = 6 天；
+        // u = 3 / 6 = 0.5；S = round((0.3*0.5 + 0.3*0.5 + 0.25*0.5) * 100) = round(42.5) = 43。
+        Map<Long, PriorityCalculator.Priority> r2 = PriorityCalculator.calculate(
+                List.of(new Input(1, false, 3, 3, 3, LocalDate.of(2026, 11, 2), 0, false)), fri, Config.DEFAULT);
+        assertEquals(0.5, r2.get(1L).timeUrgency(), 1e-9);
+        assertEquals(43, r2.get(1L).score());
+
+        // 手算 3（周末无剩余工作日 & 到期日当天）：today = 2026-10-24(周六)，dueDate = 2026-10-25(周日)，
+        // 剩余工作日 = 0 -> u = 1.0；today = 周六，dueDate = 周二 10-27，剩余工作日 = 2 -> u = 1/2 = 0.5
+        Map<Long, PriorityCalculator.Priority> r3 = PriorityCalculator.calculate(
+                List.of(
+                        new Input(1, false, 3, 3, 1, LocalDate.of(2026, 10, 25), 0, false),
+                        new Input(2, false, 3, 3, 1, LocalDate.of(2026, 10, 27), 0, false)),
+                LocalDate.of(2026, 10, 24),
+                Config.DEFAULT);
+        assertEquals(1.0, r3.get(1L).timeUrgency(), 1e-9);
+        assertEquals(0.5, r3.get(2L).timeUrgency(), 1e-9);
+    }
+
+    @Test
+    void priorityZeroWeightsFallbackToEqualWeights() {
+        // 手算：四项权重全为 0 时退化为等权 (0.25, 0.25, 0.25, 0.25)，不除零且不返回全 0：
+        // 任务 1：imp=5(1.0), urg=1(0.0), dueDate=null(u=0.0), openSuccessors=0, critical=false(b=0.0)
+        //   -> (1.0 + 0 + 0 + 0) / 4 * 100 = 25（低）
+        // 任务 2：imp=5(1.0), urg=5(1.0), dueDate=MON(u=1.0), openSuccessors=1, critical=true(b=1.0)
+        //   -> (1.0 + 1.0 + 1.0 + 1.0) / 4 * 100 = 100（高）
+        Config zero = Config.from(Map.of(
+                "priority.weight.importance", "0",
+                "priority.weight.urgency", "0",
+                "priority.weight.time", "0",
+                "priority.weight.block", "0"));
+        assertEquals(0.0, zero.importance(), 1e-9);
+        Map<Long, PriorityCalculator.Priority> r = PriorityCalculator.calculate(
+                List.of(new Input(1, false, 5, 1, 1, null, 0, false), new Input(2, false, 5, 5, 2, MON, 1, true)),
+                MON,
+                zero);
+        assertEquals(25, r.get(1L).score());
+        assertEquals("低", r.get(1L).label());
+        assertEquals(100, r.get(2L).score());
+        assertEquals("高", r.get(2L).label());
+
+        // 负数配置在 Config.from 时回退默认；直接传入负数权重在 calculate 中截断为 0 后退化等权且不越界
+        Config sanitized = Config.from(Map.of("priority.weight.importance", "-0.5", "priority.alpha", "-1"));
+        assertEquals(0.3, sanitized.importance(), 1e-9);
+        assertEquals(0.5, sanitized.alpha(), 1e-9);
+
+        Map<Long, PriorityCalculator.Priority> negDirect = PriorityCalculator.calculate(
+                List.of(new Input(1, false, 5, 1, 1, null, 0, false)), MON, new Config(-1, -2, 0, 0, -1));
+        assertEquals(25, negDirect.get(1L).score());
     }
 
     @Test

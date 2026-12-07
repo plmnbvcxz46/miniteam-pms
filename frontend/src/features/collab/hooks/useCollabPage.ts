@@ -68,6 +68,7 @@ function useCollabDerived(
 
 function useCollabSelection(
   ready: boolean,
+  readOnly: boolean,
   detailMap: Record<number, DiscussionDetail>,
 ) {
   const [selectedId, setSelectedId] = useState(0);
@@ -80,6 +81,7 @@ function useCollabSelection(
 
   const initialDrawer = useCollabJump({
     ready,
+    readOnly,
     detailMap,
     onResolveJump: (discussionId, commentId) => {
       const nextCount = jumpCount + 1;
@@ -116,9 +118,10 @@ export function useCollabPage() {
   const { taskMap, reload: reloadTasks } = useTaskStore();
   const { docs } = useDocumentStore();
   const { user: currentUser } = useMe();
-  const { members } = useAccess();
+  const { members, isArchived } = useAccess();
   const { currentProject } = useProject();
   const { isPast, today } = useIssue();
+  const readOnly = isPast || isArchived;
   const data = useCollabData();
   const derived = useCollabDerived(
     data,
@@ -127,7 +130,7 @@ export function useCollabPage() {
     isPast,
     today,
   );
-  const selection = useCollabSelection(data.ready, derived.detailMap);
+  const selection = useCollabSelection(data.ready, readOnly, derived.detailMap);
 
   const currentDetail =
     selection.draftDiscussion ??
@@ -141,7 +144,7 @@ export function useCollabPage() {
 
   const actions = useCollabActions({
     projectId: currentProject?.id ?? null,
-    isPast,
+    readOnly,
     currentUser,
     taskMap,
     docs,
@@ -157,8 +160,10 @@ export function useCollabPage() {
     ready: data.ready,
     error: data.error,
     missing: data.missing,
-    refresh: data.refresh,
+    retry: data.retry,
     isPast,
+    isArchived,
+    readOnly,
     today,
     kicker: derived.kicker,
     taskMap,

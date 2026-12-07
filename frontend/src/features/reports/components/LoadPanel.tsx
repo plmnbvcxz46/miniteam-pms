@@ -1,3 +1,4 @@
+import { EmptyState } from "../../../components/patterns/EmptyState";
 import { Panel } from "../../../components/patterns/Panel";
 import type { Workload } from "../../../shared/types/reports";
 import { getLoadScale } from "../../../shared/utils/load";
@@ -27,15 +28,21 @@ export default function LoadPanel({ workload }: LoadPanelProps) {
       title="成员工时"
       headerRight={<span className={styles.unit}>{unitText}</span>}
     >
-      <div className={styles.load}>
-        {members.map((member) => (
-          <LoadRow key={member.user.id} member={member} maxScale={scale} />
-        ))}
-        <LoadAxis
-          capacity={sharedCapacity}
-          capPercent={sharedCapacity === null ? null : (sharedCapacity / scale) * 100}
-        />
-      </div>
+      {members.length === 0 ? (
+        <EmptyState variant="compact" description="暂无成员工时数据" />
+      ) : (
+        <div className={styles.load}>
+          {members.map((member) => (
+            <LoadRow key={member.user.id} member={member} maxScale={scale} />
+          ))}
+          <LoadAxis
+            capacity={sharedCapacity}
+            capPercent={
+              sharedCapacity === null ? null : (sharedCapacity / scale) * 100
+            }
+          />
+        </div>
+      )}
     </Panel>
   );
 }
