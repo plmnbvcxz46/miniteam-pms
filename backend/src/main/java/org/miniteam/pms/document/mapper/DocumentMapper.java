@@ -27,6 +27,12 @@ public interface DocumentMapper {
 
     void finalizeDocument(@Param("id") Long id);
 
+    /** 改名称、分类、关联任务、负责人、截止日期 */
+    void updateInfo(Document document);
+
+    /** 删文档，版本记录随外键级联删除 */
+    void delete(@Param("id") Long id);
+
     DocumentVersion findVersion(@Param("id") Long id);
 
     /** 某份文档的全部版本，新的在前 */

@@ -7,6 +7,7 @@ import org.miniteam.pms.auth.AuthContext;
 import org.miniteam.pms.auth.LoginUser;
 import org.miniteam.pms.common.exception.BusinessException;
 import org.miniteam.pms.common.result.ResultCode;
+import org.miniteam.pms.document.mapper.DocumentMapper;
 import org.miniteam.pms.project.IssueCalendar;
 import org.miniteam.pms.project.ProjectAccess;
 import org.miniteam.pms.project.ProjectContext;
@@ -21,6 +22,7 @@ import org.miniteam.pms.project.entity.ProjectMember;
 import org.miniteam.pms.project.mapper.MemberMapper;
 import org.miniteam.pms.project.mapper.ProjectMapper;
 import org.miniteam.pms.system.service.OperationLogService;
+import org.miniteam.pms.task.mapper.TaskMapper;
 import org.miniteam.pms.user.dto.UserBriefVO;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -34,16 +36,22 @@ public class ProjectService {
 
     private final ProjectMapper projectMapper;
     private final MemberMapper memberMapper;
+    private final TaskMapper taskMapper;
+    private final DocumentMapper documentMapper;
     private final ProjectAccess access;
     private final OperationLogService logService;
 
     public ProjectService(
             ProjectMapper projectMapper,
             MemberMapper memberMapper,
+            TaskMapper taskMapper,
+            DocumentMapper documentMapper,
             ProjectAccess access,
             OperationLogService logService) {
         this.projectMapper = projectMapper;
         this.memberMapper = memberMapper;
+        this.taskMapper = taskMapper;
+        this.documentMapper = documentMapper;
         this.access = access;
         this.logService = logService;
     }
@@ -125,6 +133,46 @@ public class ProjectService {
                 projectId,
                 "ARCHIVE",
                 ctx.user().realName() + " 归档了项目");
+    }
+
+    @Transactional
+    public void restore(Long projectId) {
+        ProjectContext ctx = access.require(projectId);
+        ctx.requirePm();
+        if (!ctx.isArchived()) {
+            throw new BusinessException(ResultCode.CONFLICT, "项目没有归档");
+        }
+        projectMapper.restore(projectId);
+        logService.record(
+                ctx.user().id(),
+                projectId,
+                TARGET_PROJECT,
+                projectId,
+                "RESTORE",
+                ctx.user().realName() + " 取消了项目归档");
+    }
+
+    /** 项目里还有任务或文档时不让删（文档的文件在对象存储里，要先在文档页删掉） */
+    @Transactional
+    public void delete(Long projectId) {
+        ProjectContext ctx = access.require(projectId);
+        ctx.requirePm();
+        int tasks = taskMapper.listByProject(projectId).size();
+        if (tasks > 0) {
+            throw new BusinessException(ResultCode.CONFLICT, "项目里还有 " + tasks + " 个任务，先删除任务再删项目");
+        }
+        int documents = documentMapper.listByProject(projectId).size();
+        if (documents > 0) {
+            throw new BusinessException(ResultCode.CONFLICT, "项目里还有 " + documents + " 份文档，先删除文档再删项目");
+        }
+        logService.record(
+                ctx.user().id(),
+                null,
+                TARGET_PROJECT,
+                projectId,
+                "DELETE",
+                ctx.user().realName() + " 删除了项目「" + ctx.project().getName() + "」");
+        projectMapper.delete(projectId);
     }
 
     private ProjectSummaryVO toSummary(Project p, LocalDate today) {

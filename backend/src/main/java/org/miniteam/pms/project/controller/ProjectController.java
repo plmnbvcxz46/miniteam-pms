@@ -7,6 +7,7 @@ import org.miniteam.pms.project.dto.ProjectSave;
 import org.miniteam.pms.project.dto.ProjectSummaryVO;
 import org.miniteam.pms.project.dto.ProjectVO;
 import org.miniteam.pms.project.service.ProjectService;
+import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
@@ -44,6 +45,18 @@ public class ProjectController {
     @PutMapping("/{projectId}")
     public Result<ProjectVO> update(@PathVariable Long projectId, @Valid @RequestBody ProjectSave request) {
         return Result.ok(projectService.update(projectId, request));
+    }
+
+    @DeleteMapping("/{projectId}")
+    public Result<Void> delete(@PathVariable Long projectId) {
+        projectService.delete(projectId);
+        return Result.ok();
+    }
+
+    @PostMapping("/{projectId}/restore")
+    public Result<Void> restore(@PathVariable Long projectId) {
+        projectService.restore(projectId);
+        return Result.ok();
     }
 
     @PostMapping("/{projectId}/archive")

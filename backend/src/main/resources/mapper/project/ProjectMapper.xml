@@ -47,4 +47,12 @@
     <update id="archive">
         UPDATE project SET status = 'ARCHIVED', actual_end = #{actualEnd} WHERE id = #{id}
     </update>
+
+    <update id="restore">
+        UPDATE project SET status = 'ACTIVE', actual_end = NULL WHERE id = #{id}
+    </update>
+
+    <delete id="delete">
+        DELETE FROM project WHERE id = #{id}
+    </delete>
 </mapper>

@@ -1,13 +1,13 @@
 import { PageState } from "../../../components/patterns/PageState";
 import { useOverviewPage } from "../hooks/useOverviewPage";
+import AssignPanel from "./AssignPanel";
 import CriticalChainPanel from "./CriticalChainPanel";
 import FigureStrip from "./FigureStrip";
 import HeadlinePanel from "./HeadlinePanel";
 import OverviewHeader from "./OverviewHeader";
 import styles from "./OverviewPage.module.css";
+import TaskTimelinePanel from "./TaskTimelinePanel";
 import ProgressPanel from "./ProgressPanel";
-import SchedulePanel from "./SchedulePanel";
-import TodoPanel from "./TodoPanel";
 
 export function OverviewPage() {
   const page = useOverviewPage();
@@ -31,16 +31,12 @@ export function OverviewPage() {
 
   return (
     <section className={styles.page}>
-      <OverviewHeader
-        kicker={page.kicker}
-        onCreateTask={page.onCreateTask}
-      />
+      <OverviewHeader kicker={page.kicker} onCreateTask={page.onCreateTask} />
       <FigureStrip stats={overview.stats} />
 
       <div className={styles.rowTop}>
-        <SchedulePanel
-          week={page.week}
-          rows={page.schedule}
+        <TaskTimelinePanel
+          timeline={page.timeline}
           dayProgress={page.dayProgress}
           onOpenTask={page.openTask}
         />
@@ -52,9 +48,13 @@ export function OverviewPage() {
       </div>
 
       <div className={styles.rowBottom}>
-        <TodoPanel
-          items={page.todos}
-          total={overview.todoTotal}
+        <AssignPanel
+          past={page.assign.isPast}
+          result={page.assign.result}
+          error={page.assign.error}
+          applying={page.assign.applying}
+          canApply={page.canAssign}
+          onApply={page.assign.apply}
           onOpenTask={page.openTask}
         />
         <ProgressPanel

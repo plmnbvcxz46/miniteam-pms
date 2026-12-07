@@ -53,6 +53,11 @@ public class UserController {
         return Result.ok(userService.search(keyword, limit));
     }
 
+    @GetMapping("/{userId}")
+    public Result<UserVO> get(@PathVariable Long userId) {
+        return Result.ok(userService.get(userId));
+    }
+
     @PutMapping("/{userId}")
     public Result<UserVO> update(@PathVariable Long userId, @Valid @RequestBody UserUpdate request) {
         return Result.ok(userService.update(userId, request));

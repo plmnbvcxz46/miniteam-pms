@@ -42,9 +42,9 @@
 
 已定：系统角色只有 `ADMIN` 系统管理员和 `USER` 普通用户，`V2__system_roles.sql` 已把种子改成这两个。项目经理、普通成员、测试人员是项目内的角色，存在 `project_member.project_role`，不属于系统角色。注册的账号默认是 `USER`。
 
-### 里程碑
+### 缺陷、里程碑、数据字典
 
-前端已移除“所属阶段”。接口已用注释标“暂不实现”，但 `TaskCard`、`TaskDetail` 的 schema 里还留着 `milestoneId`、`milestone`（`required` 里也有 `milestoneId`）。先一直返回 null；是否从 schema 里删掉之后再定。
+这三块不做了：接口、schema、表（`V4__drop_unused_modules.sql`）、`task.milestone_id`、`TaskCard`/`TaskDetail` 里的 `milestoneId`/`milestone` 都已删除，通知类型里也去掉了 `DEFECT`。角色只保留 `GET /roles`，不做新建、修改、删除和 `GET /permissions`。
 
 ## 五、暂不实现的接口
 
@@ -221,7 +221,7 @@
 - **往期**：`snapshot.discussions` 是 `DiscussionDetail` 数组（含评论），只留那天以前发起的讨论和写下的评论；关联任务的状态、逾期天数按那一天的任务算。动态（`/activities`）只增不改，前端过去的期按日期筛，不放进快照。
 - **任务详情**：`TaskDetail.discussions` 是挂在任务上的讨论简要信息（最近有回复的在前）。`TaskService.Links` 把文档和讨论的简要信息一起带进 `detail(...)`，往期快照用同一个。
 - **通知跨项目**：铃铛显示所有项目的通知，点进别的项目的通知时前端先切项目再跳转。
-- 没有通知的缺陷类型（`DEFECT`）和系统类型（`SYSTEM`）的生成点：缺陷模块还没做，系统通知暂时没人发。
+- 没有通知的系统类型（`SYSTEM`）的生成点：系统通知暂时没人发。
 
 ### 前端
 

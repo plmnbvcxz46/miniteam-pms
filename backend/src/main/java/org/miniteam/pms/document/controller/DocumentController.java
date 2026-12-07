@@ -8,6 +8,7 @@ import org.miniteam.pms.common.result.Result;
 import org.miniteam.pms.document.dto.DocumentDetailVO;
 import org.miniteam.pms.document.dto.DocumentItemVO;
 import org.miniteam.pms.document.dto.DocumentStatusChange;
+import org.miniteam.pms.document.dto.DocumentUpdate;
 import org.miniteam.pms.document.dto.DocumentVersionVO;
 import org.miniteam.pms.document.service.DocumentService;
 import org.springframework.core.io.InputStreamResource;
@@ -16,6 +17,7 @@ import org.springframework.http.ContentDisposition;
 import org.springframework.http.HttpHeaders;
 import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
@@ -63,6 +65,17 @@ public class DocumentController {
     @GetMapping("/documents/{documentId}")
     public Result<DocumentDetailVO> get(@PathVariable Long documentId) {
         return Result.ok(documentService.get(documentId));
+    }
+
+    @PutMapping("/documents/{documentId}")
+    public Result<DocumentDetailVO> update(@PathVariable Long documentId, @Valid @RequestBody DocumentUpdate request) {
+        return Result.ok(documentService.update(documentId, request));
+    }
+
+    @DeleteMapping("/documents/{documentId}")
+    public Result<Void> delete(@PathVariable Long documentId) {
+        documentService.delete(documentId);
+        return Result.ok();
     }
 
     @PutMapping("/documents/{documentId}/status")

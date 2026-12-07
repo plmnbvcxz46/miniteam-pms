@@ -5,7 +5,6 @@ export const notificationTypeLabel: Record<NotificationType, string> = {
   ASSIGN: "指派",
   MENTION: "被 @",
   DELAY: "延期",
-  DEFECT: "缺陷",
   SYSTEM: "系统",
 };
 

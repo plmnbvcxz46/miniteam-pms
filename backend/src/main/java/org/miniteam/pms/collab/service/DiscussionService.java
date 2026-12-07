@@ -170,6 +170,49 @@ public class DiscussionService {
                 discussionMapper.findComment(saved.getId()), users(mentionIds), docNames(d.getProjectId()));
     }
 
+    /** 删讨论和它的全部评论：发起人或项目经理 */
+    @Transactional
+    public void delete(Long discussionId) {
+        Discussion d = load(discussionId);
+        ProjectContext ctx = access.require(d.getProjectId());
+        ctx.requireWritable();
+        if (!ctx.user().id().equals(d.getCreatorId())) {
+            ctx.requirePm();
+        }
+        discussionMapper.delete(discussionId);
+        logService.record(
+                ctx.user().id(),
+                d.getProjectId(),
+                TARGET,
+                discussionId,
+                "DELETE",
+                ctx.user().realName() + " 删除了讨论 <b>" + d.getTitle() + "</b>");
+    }
+
+    /** 删评论：写评论的人或项目经理 */
+    @Transactional
+    public void deleteComment(Long commentId) {
+        Comment c = discussionMapper.findComment(commentId);
+        if (c == null) {
+            throw new BusinessException(ResultCode.NOT_FOUND, "评论不存在");
+        }
+        Discussion d = load(c.getDiscussionId());
+        ProjectContext ctx = access.require(d.getProjectId());
+        ctx.requireWritable();
+        if (!ctx.user().id().equals(c.getUserId())) {
+            ctx.requirePm();
+        }
+        discussionMapper.deleteComment(commentId);
+        discussionMapper.refresh(d.getId());
+        logService.record(
+                ctx.user().id(),
+                d.getProjectId(),
+                TARGET,
+                d.getId(),
+                "DELETE_COMMENT",
+                ctx.user().realName() + " 删除了 <b>" + d.getTitle() + "</b> 里的一条评论");
+    }
+
     // ---------- 内部 ----------
 
     private Comment insertComment(

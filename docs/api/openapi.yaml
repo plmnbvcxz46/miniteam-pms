@@ -44,13 +44,11 @@ tags:
 - name: 角色权限
 - name: 项目
 - name: 成员
-- name: 里程碑
 - name: 任务
 - name: 依赖
 - name: 进度
 - name: 统计报表
 - name: 团队协作
-- name: 缺陷
 - name: 文档
 - name: 通知
 - name: 往期日报
@@ -342,7 +340,6 @@ paths:
         default:
           $ref: '#/components/responses/Error'
   /users/{userId}:
-    # 暂不实现：前端没有对应功能，之后按需补充
     get:
       tags:
       - 用户管理
@@ -514,118 +511,6 @@ paths:
                   - data
         default:
           $ref: '#/components/responses/Error'
-    # 暂不实现：前端没有对应功能，之后按需补充
-    post:
-      tags:
-      - 角色权限
-      summary: 新增角色
-      operationId: createRole
-      requestBody:
-        required: true
-        content:
-          application/json:
-            schema:
-              $ref: '#/components/schemas/RoleSave'
-      responses:
-        '200':
-          description: 成功
-          content:
-            application/json:
-              schema:
-                allOf:
-                - $ref: '#/components/schemas/Result'
-                - type: object
-                  properties:
-                    data:
-                      $ref: '#/components/schemas/Role'
-                  required:
-                  - data
-        default:
-          $ref: '#/components/responses/Error'
-  /roles/{roleId}:
-    # 暂不实现：前端没有对应功能，之后按需补充
-    put:
-      tags:
-      - 角色权限
-      summary: 修改角色
-      operationId: updateRole
-      parameters:
-      - name: roleId
-        in: path
-        required: true
-        schema:
-          type: integer
-          format: int64
-      requestBody:
-        required: true
-        content:
-          application/json:
-            schema:
-              $ref: '#/components/schemas/RoleSave'
-      responses:
-        '200':
-          description: 成功
-          content:
-            application/json:
-              schema:
-                allOf:
-                - $ref: '#/components/schemas/Result'
-                - type: object
-                  properties:
-                    data:
-                      $ref: '#/components/schemas/Role'
-                  required:
-                  - data
-        default:
-          $ref: '#/components/responses/Error'
-    # 暂不实现：前端没有对应功能，之后按需补充
-    delete:
-      tags:
-      - 角色权限
-      summary: 删除角色
-      operationId: deleteRole
-      description: 仍有用户时返回 409。
-      parameters:
-      - name: roleId
-        in: path
-        required: true
-        schema:
-          type: integer
-          format: int64
-      responses:
-        '200':
-          description: 成功
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/Result'
-        default:
-          $ref: '#/components/responses/Error'
-  /permissions:
-    # 暂不实现：前端没有对应功能，之后按需补充
-    get:
-      tags:
-      - 角色权限
-      summary: 全部权限项
-      operationId: listPermissions
-      responses:
-        '200':
-          description: 成功
-          content:
-            application/json:
-              schema:
-                allOf:
-                - $ref: '#/components/schemas/Result'
-                - type: object
-                  properties:
-                    data:
-                      type: array
-                      items:
-                        $ref: '#/components/schemas/Permission'
-                  required:
-                  - data
-        default:
-          $ref: '#/components/responses/Error'
   /projects:
     get:
       tags:
@@ -748,13 +633,12 @@ paths:
                   - data
         default:
           $ref: '#/components/responses/Error'
-    # 暂不实现：前端没有对应功能，之后按需补充
     delete:
       tags:
       - 项目
       summary: 删除项目
       operationId: deleteProject
-      description: 项目仍有任务时返回 409。
+      description: 只有项目经理和系统管理员能删。项目里仍有任务或文档时返回 409，要先删掉。
       parameters:
       - name: projectId
         in: path
@@ -795,7 +679,6 @@ paths:
         default:
           $ref: '#/components/responses/Error'
   /projects/{projectId}/restore:
-    # 暂不实现：前端没有对应功能，之后按需补充
     post:
       tags:
       - 项目
@@ -956,12 +839,12 @@ paths:
                   - data
         default:
           $ref: '#/components/responses/Error'
-    # 暂不实现：前端没有对应功能，之后按需补充
     delete:
       tags:
       - 成员
       summary: 移出项目
       operationId: removeMember
+      description: 需要“管理成员”权限；移除项目经理要求调用人是项目经理，且项目至少留一位项目经理（否则 409）。他负责的任务变成未指派。
       parameters:
       - name: projectId
         in: path
@@ -1026,139 +909,13 @@ paths:
                   - data
         default:
           $ref: '#/components/responses/Error'
-  /projects/{projectId}/milestones:
-    # 暂不实现：前端没有对应功能，之后按需补充
-    get:
-      tags:
-      - 里程碑
-      summary: 里程碑列表
-      operationId: listMilestones
-      parameters:
-      - name: projectId
-        in: path
-        required: true
-        schema:
-          type: integer
-          format: int64
-      responses:
-        '200':
-          description: 成功
-          content:
-            application/json:
-              schema:
-                allOf:
-                - $ref: '#/components/schemas/Result'
-                - type: object
-                  properties:
-                    data:
-                      type: array
-                      items:
-                        $ref: '#/components/schemas/Milestone'
-                  required:
-                  - data
-        default:
-          $ref: '#/components/responses/Error'
-    # 暂不实现：前端没有对应功能，之后按需补充
-    post:
-      tags:
-      - 里程碑
-      summary: 新建里程碑
-      operationId: createMilestone
-      parameters:
-      - name: projectId
-        in: path
-        required: true
-        schema:
-          type: integer
-          format: int64
-      requestBody:
-        required: true
-        content:
-          application/json:
-            schema:
-              $ref: '#/components/schemas/MilestoneSave'
-      responses:
-        '200':
-          description: 成功
-          content:
-            application/json:
-              schema:
-                allOf:
-                - $ref: '#/components/schemas/Result'
-                - type: object
-                  properties:
-                    data:
-                      $ref: '#/components/schemas/Milestone'
-                  required:
-                  - data
-        default:
-          $ref: '#/components/responses/Error'
-  /milestones/{milestoneId}:
-    # 暂不实现：前端没有对应功能，之后按需补充
-    put:
-      tags:
-      - 里程碑
-      summary: 修改里程碑
-      operationId: updateMilestone
-      parameters:
-      - name: milestoneId
-        in: path
-        required: true
-        schema:
-          type: integer
-          format: int64
-      requestBody:
-        required: true
-        content:
-          application/json:
-            schema:
-              $ref: '#/components/schemas/MilestoneSave'
-      responses:
-        '200':
-          description: 成功
-          content:
-            application/json:
-              schema:
-                allOf:
-                - $ref: '#/components/schemas/Result'
-                - type: object
-                  properties:
-                    data:
-                      $ref: '#/components/schemas/Milestone'
-                  required:
-                  - data
-        default:
-          $ref: '#/components/responses/Error'
-    # 暂不实现：前端没有对应功能，之后按需补充
-    delete:
-      tags:
-      - 里程碑
-      summary: 删除里程碑
-      operationId: deleteMilestone
-      description: 其下任务的 milestoneId 置空。
-      parameters:
-      - name: milestoneId
-        in: path
-        required: true
-        schema:
-          type: integer
-          format: int64
-      responses:
-        '200':
-          description: 成功
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/Result'
-        default:
-          $ref: '#/components/responses/Error'
   /projects/{projectId}/tasks:
     get:
       tags:
       - 任务
       summary: 任务列表
       operationId: listTasks
-      description: 有“编辑任务”权限的成员看到全部任务，其他成员只看到自己负责的和关键路径上的。priority、critical、overdueDays 由后端按项目当前全部任务现算（见 backend/AGENTS.md）。milestoneId 固定为 null。
+      description: 有“编辑任务”权限的成员看到全部任务，其他成员只看到自己负责的和关键路径上的。priority、critical、overdueDays 由后端按项目当前全部任务现算（见 backend/AGENTS.md）。
       parameters:
       - name: projectId
         in: path
@@ -1189,12 +946,6 @@ paths:
         schema:
           type: boolean
         description: 只看关键路径
-      - name: milestoneId
-        in: query
-        required: false
-        schema:
-          type: integer
-          format: int64
       - name: parentId
         in: query
         required: false
@@ -1384,7 +1135,7 @@ paths:
       - 任务
       summary: 任务详情
       operationId: getTask
-      description: 可见范围同任务列表，看不到的任务返回 403。documents、discussions 是挂在这个任务上的文档、讨论简要信息（讨论最近有回复的在前），milestone 固定为 null。usedDays：已完成为计划工期，待开始为 0，其余为从计划开始到今天经过的工作日数。
+      description: 可见范围同任务列表，看不到的任务返回 403。documents、discussions 是挂在这个任务上的文档、讨论简要信息（讨论最近有回复的在前）。usedDays：已完成为计划工期，待开始为 0，其余为从计划开始到今天经过的工作日数。
       parameters:
       - name: taskId
         in: path
@@ -1448,7 +1199,7 @@ paths:
       - 任务
       summary: 删除任务
       operationId: deleteTask
-      description: 只有项目经理和系统管理员能删；依赖随之删除；子任务、讨论、文档、缺陷的关联置空。前端在过去的期里不允许删除（后端目前不存快照，没有这层限制）。
+      description: 只有项目经理和系统管理员能删；依赖随之删除；子任务、讨论、文档的关联置空。前端在过去的期里不允许删除（后端目前不存快照，没有这层限制）。
       parameters:
       - name: taskId
         in: path
@@ -1538,7 +1289,6 @@ paths:
         default:
           $ref: '#/components/responses/Error'
   /tasks/{taskId}/progress:
-    # 暂不实现：前端没有对应功能，之后按需补充
     put:
       tags:
       - 任务
@@ -1574,7 +1324,6 @@ paths:
         default:
           $ref: '#/components/responses/Error'
   /tasks/{taskId}/assignee:
-    # 暂不实现：前端没有对应功能，之后按需补充
     put:
       tags:
       - 任务
@@ -1641,97 +1390,6 @@ paths:
                   - data
         default:
           $ref: '#/components/responses/Error'
-  /projects/{projectId}/dependencies:
-    # 暂不实现：前端没有对应功能，之后按需补充
-    get:
-      tags:
-      - 依赖
-      summary: 依赖列表
-      operationId: listDependencies
-      parameters:
-      - name: projectId
-        in: path
-        required: true
-        schema:
-          type: integer
-          format: int64
-      responses:
-        '200':
-          description: 成功
-          content:
-            application/json:
-              schema:
-                allOf:
-                - $ref: '#/components/schemas/Result'
-                - type: object
-                  properties:
-                    data:
-                      type: array
-                      items:
-                        $ref: '#/components/schemas/Dependency'
-                  required:
-                  - data
-        default:
-          $ref: '#/components/responses/Error'
-    # 暂不实现：前端没有对应功能，之后按需补充
-    post:
-      tags:
-      - 依赖
-      summary: 新增依赖
-      operationId: createDependency
-      description: 跨项目或成环返回 409，message 为「依赖存在环」。
-      parameters:
-      - name: projectId
-        in: path
-        required: true
-        schema:
-          type: integer
-          format: int64
-      requestBody:
-        required: true
-        content:
-          application/json:
-            schema:
-              $ref: '#/components/schemas/DependencyCreate'
-      responses:
-        '200':
-          description: 成功
-          content:
-            application/json:
-              schema:
-                allOf:
-                - $ref: '#/components/schemas/Result'
-                - type: object
-                  properties:
-                    data:
-                      $ref: '#/components/schemas/Dependency'
-                  required:
-                  - data
-        default:
-          $ref: '#/components/responses/Error'
-  /dependencies/{dependencyId}:
-    # 暂不实现：前端没有对应功能，之后按需补充
-    delete:
-      tags:
-      - 依赖
-      summary: 删除依赖
-      operationId: deleteDependency
-      parameters:
-      - name: dependencyId
-        in: path
-        required: true
-        schema:
-          type: integer
-          format: int64
-      responses:
-        '200':
-          description: 成功
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/Result'
-        default:
-          $ref: '#/components/responses/Error'
   /tasks/{taskId}/predecessors:
     put:
       tags:
@@ -1776,7 +1434,7 @@ paths:
       - 进度
       summary: 甘特图
       operationId: getGantt
-      description: 只返回有排期（计划开始和截止日都有）且调用人看得到的任务，按计划开始日、编号排。label 是字母编号 A、B、…、Z、AA…，按全部有排期任务排，不随调用人变。critical 是总时差为 0（已完成的也算，和任务卡上的 critical 不同），totalFloat 是总时差（工作日），overrunDays 是已逾期的天数；任务逾期时 predictedEnd 画到今天，否则等于 planEnd。plannedEnd、predictedEnd、delayDays 是整个项目的预测：计划完成日取全部任务截止日的最大值，延期天数取未完成的关键路径任务里逾期最多的，预测完成日 = 计划完成日 + 延期天数个工作日。里程碑不实现，milestoneId 忽略；from、to 只用来裁剪返回的任务（和 [from, to] 有交集的），to 早于 from 返回 400。
+      description: 只返回有排期（计划开始和截止日都有）且调用人看得到的任务，按计划开始日、编号排。label 是字母编号 A、B、…、Z、AA…，按全部有排期任务排，不随调用人变。critical 是总时差为 0（已完成的也算，和任务卡上的 critical 不同），totalFloat 是总时差（工作日），overrunDays 是已逾期的天数；任务逾期时 predictedEnd 画到今天，否则等于 planEnd。plannedEnd、predictedEnd、delayDays 是整个项目的预测：计划完成日取全部任务截止日的最大值，延期天数取未完成的关键路径任务里逾期最多的，预测完成日 = 计划完成日 + 延期天数个工作日。from、to 只用来裁剪返回的任务（和 [from, to] 有交集的），to 早于 from 返回 400。
       parameters:
       - name: projectId
         in: path
@@ -1784,13 +1442,6 @@ paths:
         schema:
           type: integer
           format: int64
-      - name: milestoneId
-        in: query
-        required: false
-        schema:
-          type: integer
-          format: int64
-        description: 为空则当前阶段
       - name: from
         in: query
         required: false
@@ -1827,17 +1478,11 @@ paths:
       - 进度
       summary: 关键路径计算
       operationId: getCriticalPath
-      description: 全部任务按计划工期（工作日）一起算关键路径，rows 只列有排期且调用人看得到的任务，按最早开始排；path 是总时差为 0 的任务（已完成的也算）。delayCause 是拖得最久的未完成关键任务，没有逾期为 null。里程碑不实现，milestoneId 忽略。
+      description: 全部任务按计划工期（工作日）一起算关键路径，rows 只列有排期且调用人看得到的任务，按最早开始排；path 是总时差为 0 的任务（已完成的也算）。delayCause 是拖得最久的未完成关键任务，没有逾期为 null。
       parameters:
       - name: projectId
         in: path
         required: true
-        schema:
-          type: integer
-          format: int64
-      - name: milestoneId
-        in: query
-        required: false
         schema:
           type: integer
           format: int64
@@ -1964,17 +1609,11 @@ paths:
       - 统计报表
       summary: 工期偏差
       operationId: getDurationDeviation
-      description: 最近完成的 5 个任务；实际天数按日历天（含首尾）算，偏差为正表示超期。里程碑不实现，milestoneId 忽略。
+      description: 最近完成的 5 个任务；实际天数按日历天（含首尾）算，偏差为正表示超期。
       parameters:
       - name: projectId
         in: path
         required: true
-        schema:
-          type: integer
-          format: int64
-      - name: milestoneId
-        in: query
-        required: false
         schema:
           type: integer
           format: int64
@@ -2022,38 +1661,6 @@ paths:
                   properties:
                     data:
                       $ref: '#/components/schemas/Forecast'
-                  required:
-                  - data
-        default:
-          $ref: '#/components/responses/Error'
-  /projects/{projectId}/reports/defect-density:
-    # 暂不实现：前端没有对应功能，之后按需补充
-    get:
-      tags:
-      - 统计报表
-      summary: 缺陷密度
-      operationId: getDefectDensity
-      parameters:
-      - name: projectId
-        in: path
-        required: true
-        schema:
-          type: integer
-          format: int64
-      responses:
-        '200':
-          description: 成功
-          content:
-            application/json:
-              schema:
-                allOf:
-                - $ref: '#/components/schemas/Result'
-                - type: object
-                  properties:
-                    data:
-                      type: array
-                      items:
-                        $ref: '#/components/schemas/DefectDensity'
                   required:
                   - data
         default:
@@ -2113,7 +1720,6 @@ paths:
         default:
           $ref: '#/components/responses/Error'
   /projects/{projectId}/assign-suggestions:
-    # 暂不实现：前端没有对应功能，之后按需补充
     post:
       tags:
       - 统计报表
@@ -2149,7 +1755,6 @@ paths:
         default:
           $ref: '#/components/responses/Error'
   /projects/{projectId}/assign-suggestions/apply:
-    # 暂不实现：前端没有对应功能，之后按需补充
     post:
       tags:
       - 统计报表
@@ -2288,12 +1893,12 @@ paths:
                   - data
         default:
           $ref: '#/components/responses/Error'
-    # 暂不实现：前端没有对应功能，之后按需补充
     delete:
       tags:
       - 团队协作
       summary: 删除讨论
       operationId: deleteDiscussion
+      description: 发起人或项目经理可以删，评论一并删除。
       parameters:
       - name: discussionId
         in: path
@@ -2347,12 +1952,12 @@ paths:
         default:
           $ref: '#/components/responses/Error'
   /comments/{commentId}:
-    # 暂不实现：前端没有对应功能，之后按需补充
     delete:
       tags:
       - 团队协作
       summary: 删除评论
       operationId: deleteComment
+      description: 写评论的人或项目经理可以删。
       parameters:
       - name: commentId
         in: path
@@ -2422,275 +2027,6 @@ paths:
                       type: array
                       items:
                         $ref: '#/components/schemas/Activity'
-                  required:
-                  - data
-        default:
-          $ref: '#/components/responses/Error'
-  /projects/{projectId}/defects:
-    # 暂不实现：前端没有对应功能，之后按需补充
-    get:
-      tags:
-      - 缺陷
-      summary: 缺陷列表
-      operationId: listDefects
-      parameters:
-      - name: projectId
-        in: path
-        required: true
-        schema:
-          type: integer
-          format: int64
-      - name: status
-        in: query
-        required: false
-        schema:
-          $ref: '#/components/schemas/DefectStatus'
-      - name: severity
-        in: query
-        required: false
-        schema:
-          $ref: '#/components/schemas/DefectSeverity'
-      - name: taskId
-        in: query
-        required: false
-        schema:
-          type: integer
-          format: int64
-      - name: assigneeId
-        in: query
-        required: false
-        schema:
-          type: integer
-          format: int64
-      - name: page
-        in: query
-        required: false
-        schema:
-          type: integer
-          format: int32
-          default: 1
-        description: 页码，从 1 开始
-      - name: size
-        in: query
-        required: false
-        schema:
-          type: integer
-          format: int32
-          default: 20
-        description: 每页条数
-      responses:
-        '200':
-          description: 成功
-          content:
-            application/json:
-              schema:
-                allOf:
-                - $ref: '#/components/schemas/Result'
-                - type: object
-                  properties:
-                    data:
-                      type: object
-                      properties:
-                        total:
-                          type: integer
-                          format: int64
-                        list:
-                          type: array
-                          items:
-                            $ref: '#/components/schemas/Defect'
-                      required:
-                      - total
-                      - list
-                  required:
-                  - data
-        default:
-          $ref: '#/components/responses/Error'
-    # 暂不实现：前端没有对应功能，之后按需补充
-    post:
-      tags:
-      - 缺陷
-      summary: 登记缺陷
-      operationId: createDefect
-      description: 测试人员和项目经理可调用。
-      parameters:
-      - name: projectId
-        in: path
-        required: true
-        schema:
-          type: integer
-          format: int64
-      requestBody:
-        required: true
-        content:
-          application/json:
-            schema:
-              $ref: '#/components/schemas/DefectSave'
-      responses:
-        '200':
-          description: 成功
-          content:
-            application/json:
-              schema:
-                allOf:
-                - $ref: '#/components/schemas/Result'
-                - type: object
-                  properties:
-                    data:
-                      $ref: '#/components/schemas/Defect'
-                  required:
-                  - data
-        default:
-          $ref: '#/components/responses/Error'
-  /projects/{projectId}/defects/stats:
-    # 暂不实现：前端没有对应功能，之后按需补充
-    get:
-      tags:
-      - 缺陷
-      summary: 缺陷统计
-      operationId: getDefectStats
-      parameters:
-      - name: projectId
-        in: path
-        required: true
-        schema:
-          type: integer
-          format: int64
-      responses:
-        '200':
-          description: 成功
-          content:
-            application/json:
-              schema:
-                allOf:
-                - $ref: '#/components/schemas/Result'
-                - type: object
-                  properties:
-                    data:
-                      $ref: '#/components/schemas/DefectStats'
-                  required:
-                  - data
-        default:
-          $ref: '#/components/responses/Error'
-  /defects/{defectId}:
-    # 暂不实现：前端没有对应功能，之后按需补充
-    get:
-      tags:
-      - 缺陷
-      summary: 缺陷详情
-      operationId: getDefect
-      parameters:
-      - name: defectId
-        in: path
-        required: true
-        schema:
-          type: integer
-          format: int64
-      responses:
-        '200':
-          description: 成功
-          content:
-            application/json:
-              schema:
-                allOf:
-                - $ref: '#/components/schemas/Result'
-                - type: object
-                  properties:
-                    data:
-                      $ref: '#/components/schemas/Defect'
-                  required:
-                  - data
-        default:
-          $ref: '#/components/responses/Error'
-    # 暂不实现：前端没有对应功能，之后按需补充
-    put:
-      tags:
-      - 缺陷
-      summary: 修改缺陷
-      operationId: updateDefect
-      parameters:
-      - name: defectId
-        in: path
-        required: true
-        schema:
-          type: integer
-          format: int64
-      requestBody:
-        required: true
-        content:
-          application/json:
-            schema:
-              $ref: '#/components/schemas/DefectSave'
-      responses:
-        '200':
-          description: 成功
-          content:
-            application/json:
-              schema:
-                allOf:
-                - $ref: '#/components/schemas/Result'
-                - type: object
-                  properties:
-                    data:
-                      $ref: '#/components/schemas/Defect'
-                  required:
-                  - data
-        default:
-          $ref: '#/components/responses/Error'
-    # 暂不实现：前端没有对应功能，之后按需补充
-    delete:
-      tags:
-      - 缺陷
-      summary: 删除缺陷
-      operationId: deleteDefect
-      parameters:
-      - name: defectId
-        in: path
-        required: true
-        schema:
-          type: integer
-          format: int64
-      responses:
-        '200':
-          description: 成功
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/Result'
-        default:
-          $ref: '#/components/responses/Error'
-  /defects/{defectId}/status:
-    # 暂不实现：前端没有对应功能，之后按需补充
-    put:
-      tags:
-      - 缺陷
-      summary: 流转状态
-      operationId: changeDefectStatus
-      description: 修复人：PENDING → FIXED；测试人员：FIXED → CLOSED（回归通过）或 FIXED → PENDING（回归不通过）。
-      parameters:
-      - name: defectId
-        in: path
-        required: true
-        schema:
-          type: integer
-          format: int64
-      requestBody:
-        required: true
-        content:
-          application/json:
-            schema:
-              $ref: '#/components/schemas/DefectStatusChange'
-      responses:
-        '200':
-          description: 成功
-          content:
-            application/json:
-              schema:
-                allOf:
-                - $ref: '#/components/schemas/Result'
-                - type: object
-                  properties:
-                    data:
-                      $ref: '#/components/schemas/Defect'
                   required:
                   - data
         default:
@@ -2816,7 +2152,6 @@ paths:
                   - data
         default:
           $ref: '#/components/responses/Error'
-    # 暂不实现：前端没有对应功能，之后按需补充
     put:
       tags:
       - 文档
@@ -2851,7 +2186,6 @@ paths:
                   - data
         default:
           $ref: '#/components/responses/Error'
-    # 暂不实现：前端没有对应功能，之后按需补充
     delete:
       tags:
       - 文档
@@ -3242,124 +2576,6 @@ paths:
                   - data
         default:
           $ref: '#/components/responses/Error'
-  /dicts:
-    # 暂不实现：前端没有对应功能，之后按需补充
-    get:
-      tags:
-      - 系统管理
-      summary: 字典
-      operationId: listDicts
-      parameters:
-      - name: type
-        in: query
-        required: false
-        schema:
-          type: string
-        description: 为空返回全部
-      responses:
-        '200':
-          description: 成功
-          content:
-            application/json:
-              schema:
-                allOf:
-                - $ref: '#/components/schemas/Result'
-                - type: object
-                  properties:
-                    data:
-                      type: array
-                      items:
-                        $ref: '#/components/schemas/DictItem'
-                  required:
-                  - data
-        default:
-          $ref: '#/components/responses/Error'
-    # 暂不实现：前端没有对应功能，之后按需补充
-    post:
-      tags:
-      - 系统管理
-      summary: 新增字典项
-      operationId: createDict
-      requestBody:
-        required: true
-        content:
-          application/json:
-            schema:
-              $ref: '#/components/schemas/DictSave'
-      responses:
-        '200':
-          description: 成功
-          content:
-            application/json:
-              schema:
-                allOf:
-                - $ref: '#/components/schemas/Result'
-                - type: object
-                  properties:
-                    data:
-                      $ref: '#/components/schemas/DictItem'
-                  required:
-                  - data
-        default:
-          $ref: '#/components/responses/Error'
-  /dicts/{dictId}:
-    # 暂不实现：前端没有对应功能，之后按需补充
-    put:
-      tags:
-      - 系统管理
-      summary: 修改字典项
-      operationId: updateDict
-      parameters:
-      - name: dictId
-        in: path
-        required: true
-        schema:
-          type: integer
-          format: int64
-      requestBody:
-        required: true
-        content:
-          application/json:
-            schema:
-              $ref: '#/components/schemas/DictSave'
-      responses:
-        '200':
-          description: 成功
-          content:
-            application/json:
-              schema:
-                allOf:
-                - $ref: '#/components/schemas/Result'
-                - type: object
-                  properties:
-                    data:
-                      $ref: '#/components/schemas/DictItem'
-                  required:
-                  - data
-        default:
-          $ref: '#/components/responses/Error'
-    # 暂不实现：前端没有对应功能，之后按需补充
-    delete:
-      tags:
-      - 系统管理
-      summary: 删除字典项
-      operationId: deleteDict
-      parameters:
-      - name: dictId
-        in: path
-        required: true
-        schema:
-          type: integer
-          format: int64
-      responses:
-        '200':
-          description: 成功
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/Result'
-        default:
-          $ref: '#/components/responses/Error'
   /configs:
     get:
       tags:
@@ -3472,42 +2688,20 @@ components:
       - MEMBER
       - TESTER
       description: PM 项目经理 / MEMBER 普通成员 / TESTER 测试人员
-    MilestoneStatus:
-      type: string
-      enum:
-      - PENDING
-      - DONE
-      description: PENDING 未完成 / DONE 已完成
     DocStatus:
       type: string
       enum:
       - REVISING
       - FINAL
       description: REVISING 修订中 / FINAL 定稿
-    DefectStatus:
-      type: string
-      enum:
-      - PENDING
-      - FIXED
-      - CLOSED
-      description: PENDING 待确认 / FIXED 已修复 / CLOSED 已关闭
-    DefectSeverity:
-      type: string
-      enum:
-      - FATAL
-      - SEVERE
-      - NORMAL
-      - MINOR
-      description: FATAL 致命 / SEVERE 严重 / NORMAL 一般 / MINOR 轻微
     NotificationType:
       type: string
       enum:
       - ASSIGN
       - MENTION
       - DELAY
-      - DEFECT
       - SYSTEM
-      description: ASSIGN 指派 / MENTION 被@ / DELAY 延期预警 / DEFECT 缺陷 / SYSTEM 系统
+      description: ASSIGN 指派 / MENTION 被@ / DELAY 延期预警 / SYSTEM 系统
     UserBrief:
       type: object
       properties:
@@ -3782,38 +2976,6 @@ components:
       - permissions
       - sort
       - userCount
-    RoleSave:
-      type: object
-      properties:
-        code:
-          type: string
-        name:
-          type: string
-        permissions:
-          type: array
-          items:
-            type: string
-        sort:
-          type: integer
-          format: int32
-      required:
-      - code
-      - name
-    Permission:
-      type: object
-      properties:
-        code:
-          type: string
-          example: task:edit
-        name:
-          type: string
-        group:
-          type: string
-          description: 分组，如 任务
-      required:
-      - code
-      - name
-      - group
     ProjectSummary:
       type: object
       properties:
@@ -4286,66 +3448,6 @@ components:
           $ref: '#/components/schemas/ProjectRole'
         position:
           type: string
-    Milestone:
-      type: object
-      properties:
-        id:
-          type: integer
-          format: int64
-        name:
-          type: string
-        description:
-          type: string
-          nullable: true
-        dueDate:
-          type: string
-          format: date
-          example: '2026-10-22'
-        status:
-          $ref: '#/components/schemas/MilestoneStatus'
-        completedAt:
-          type: string
-          example: '2026-10-22 09:30:00'
-          description: yyyy-MM-dd HH:mm:ss
-          nullable: true
-        sort:
-          type: integer
-          format: int32
-        taskCount:
-          type: integer
-          format: int32
-        doneCount:
-          type: integer
-          format: int32
-      required:
-      - id
-      - name
-      - description
-      - dueDate
-      - status
-      - completedAt
-      - sort
-      - taskCount
-      - doneCount
-    MilestoneSave:
-      type: object
-      properties:
-        name:
-          type: string
-        description:
-          type: string
-        dueDate:
-          type: string
-          format: date
-          example: '2026-10-22'
-        status:
-          $ref: '#/components/schemas/MilestoneStatus'
-        sort:
-          type: integer
-          format: int32
-      required:
-      - name
-      - dueDate
     TaskCard:
       type: object
       properties:
@@ -4389,10 +3491,6 @@ components:
           type: integer
           format: int64
           nullable: true
-        milestoneId:
-          type: integer
-          format: int64
-          nullable: true
         actualEnd:
           type: string
           format: date
@@ -4411,7 +3509,6 @@ components:
       - overdueDays
       - sortOrder
       - parentId
-      - milestoneId
       - actualEnd
     DependencyTask:
       type: object
@@ -4482,18 +3579,6 @@ components:
             allOf:
             - $ref: '#/components/schemas/TaskRef'
             nullable: true
-          milestone:
-            type: object
-            properties:
-              id:
-                type: integer
-                format: int64
-              name:
-                type: string
-            nullable: true
-            required:
-            - id
-            - name
           predecessors:
             type: array
             items:
@@ -4537,7 +3622,6 @@ components:
         - planStart
         - actualStart
         - parent
-        - milestone
         - predecessors
         - successors
         - subtasks
@@ -4552,9 +3636,6 @@ components:
           type: string
         description:
           type: string
-        milestoneId:
-          type: integer
-          format: int64
         parentId:
           type: integer
           format: int64
@@ -4605,9 +3686,6 @@ components:
           type: string
         description:
           type: string
-        milestoneId:
-          type: integer
-          format: int64
         parentId:
           type: integer
           format: int64
@@ -4779,18 +3857,6 @@ components:
           format: int64
       required:
       - id
-      - preTaskId
-      - nextTaskId
-    DependencyCreate:
-      type: object
-      properties:
-        preTaskId:
-          type: integer
-          format: int64
-        nextTaskId:
-          type: integer
-          format: int64
-      required:
       - preTaskId
       - nextTaskId
     PredecessorsSet:
@@ -5182,24 +4248,6 @@ components:
       - remaining
       - risk
       - basis
-    DefectDensity:
-      type: object
-      properties:
-        module:
-          type: string
-        defectCount:
-          type: integer
-          format: int32
-        taskCount:
-          type: integer
-          format: int32
-        density:
-          type: number
-      required:
-      - module
-      - defectCount
-      - taskCount
-      - density
     WorkloadMember:
       type: object
       properties:
@@ -5355,7 +4403,7 @@ components:
           description: 系统操作为空
         targetType:
           type: string
-          description: TASK / DOCUMENT / MEMBER / PROJECT / DEFECT / DISCUSSION
+          description: TASK / DOCUMENT / MEMBER / PROJECT / DISCUSSION
         targetId:
           type: integer
           format: int64
@@ -5526,147 +4574,6 @@ components:
           description: '@ 的文档，必须属于讨论所属的任务'
       required:
       - content
-    Defect:
-      type: object
-      properties:
-        id:
-          type: integer
-          format: int64
-        task:
-          allOf:
-          - $ref: '#/components/schemas/TaskRef'
-          nullable: true
-        module:
-          type: string
-          nullable: true
-        title:
-          type: string
-        steps:
-          type: string
-          nullable: true
-          description: 复现说明
-        severity:
-          $ref: '#/components/schemas/DefectSeverity'
-        status:
-          $ref: '#/components/schemas/DefectStatus'
-        reporter:
-          $ref: '#/components/schemas/UserBrief'
-        assignee:
-          allOf:
-          - $ref: '#/components/schemas/UserBrief'
-          nullable: true
-          description: 修复人
-        fixedAt:
-          type: string
-          example: '2026-10-22 09:30:00'
-          description: yyyy-MM-dd HH:mm:ss
-          nullable: true
-        closedAt:
-          type: string
-          example: '2026-10-22 09:30:00'
-          description: yyyy-MM-dd HH:mm:ss
-          nullable: true
-        createdAt:
-          type: string
-          example: '2026-10-22 09:30:00'
-          description: yyyy-MM-dd HH:mm:ss
-        updatedAt:
-          type: string
-          example: '2026-10-22 09:30:00'
-          description: yyyy-MM-dd HH:mm:ss
-      required:
-      - id
-      - task
-      - module
-      - title
-      - steps
-      - severity
-      - status
-      - reporter
-      - assignee
-      - fixedAt
-      - closedAt
-      - createdAt
-      - updatedAt
-    DefectSave:
-      type: object
-      properties:
-        title:
-          type: string
-        steps:
-          type: string
-        severity:
-          $ref: '#/components/schemas/DefectSeverity'
-        taskId:
-          type: integer
-          format: int64
-        module:
-          type: string
-        assigneeId:
-          type: integer
-          format: int64
-      required:
-      - title
-    DefectStatusChange:
-      type: object
-      properties:
-        status:
-          $ref: '#/components/schemas/DefectStatus'
-        note:
-          type: string
-          description: 回归说明
-      required:
-      - status
-    DefectStats:
-      type: object
-      properties:
-        total:
-          type: integer
-          format: int32
-        byStatus:
-          type: object
-          properties:
-            PENDING:
-              type: integer
-              format: int32
-            FIXED:
-              type: integer
-              format: int32
-            CLOSED:
-              type: integer
-              format: int32
-          required:
-          - PENDING
-          - FIXED
-          - CLOSED
-        bySeverity:
-          type: object
-          properties:
-            FATAL:
-              type: integer
-              format: int32
-            SEVERE:
-              type: integer
-              format: int32
-            NORMAL:
-              type: integer
-              format: int32
-            MINOR:
-              type: integer
-              format: int32
-          required:
-          - FATAL
-          - SEVERE
-          - NORMAL
-          - MINOR
-        density:
-          type: number
-          description: 缺陷数 / 任务数
-      required:
-      - total
-      - byStatus
-      - bySeverity
-      - density
     DocumentBrief:
       type: object
       properties:
@@ -5699,7 +4606,7 @@ components:
           type: string
         category:
           type: string
-          description: 见字典 doc_category
+          description: REQUIREMENT / DESIGN / API / TEST / MEETING / OTHER
         task:
           allOf:
           - $ref: '#/components/schemas/TaskRef'
@@ -5807,7 +4714,7 @@ components:
           type: string
         category:
           type: string
-          description: 见字典 doc_category，不传是 OTHER
+          description: REQUIREMENT / DESIGN / API / TEST / MEETING / OTHER，不传是 OTHER
         taskId:
           type: integer
           format: int64
@@ -5984,50 +4891,6 @@ components:
       - detail
       - ip
       - createdAt
-    DictItem:
-      type: object
-      properties:
-        id:
-          type: integer
-          format: int64
-        dictType:
-          type: string
-        label:
-          type: string
-        value:
-          type: string
-        sort:
-          type: integer
-          format: int32
-        status:
-          type: integer
-          format: int32
-      required:
-      - id
-      - dictType
-      - label
-      - value
-      - sort
-      - status
-    DictSave:
-      type: object
-      properties:
-        dictType:
-          type: string
-        label:
-          type: string
-        value:
-          type: string
-        sort:
-          type: integer
-          format: int32
-        status:
-          type: integer
-          format: int32
-      required:
-      - dictType
-      - label
-      - value
     ConfigItem:
       type: object
       properties:

@@ -9,6 +9,7 @@ import org.miniteam.pms.collab.dto.DiscussionCreate;
 import org.miniteam.pms.collab.dto.DiscussionDetailVO;
 import org.miniteam.pms.collab.service.DiscussionService;
 import org.miniteam.pms.common.result.Result;
+import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
@@ -40,6 +41,18 @@ public class DiscussionController {
     @GetMapping("/discussions/{discussionId}")
     public Result<DiscussionDetailVO> get(@PathVariable Long discussionId) {
         return Result.ok(service.get(discussionId));
+    }
+
+    @DeleteMapping("/discussions/{discussionId}")
+    public Result<Void> delete(@PathVariable Long discussionId) {
+        service.delete(discussionId);
+        return Result.ok();
+    }
+
+    @DeleteMapping("/comments/{commentId}")
+    public Result<Void> deleteComment(@PathVariable Long commentId) {
+        service.deleteComment(commentId);
+        return Result.ok();
     }
 
     @PostMapping("/discussions/{discussionId}/comments")

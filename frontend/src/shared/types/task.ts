@@ -46,7 +46,6 @@ export interface TaskCard {
   overdueDays: number;
   sortOrder: number;
   parentId: number | null;
-  milestoneId: number | null;
   /** yyyy-MM-dd */
   actualEnd: string | null;
 }
@@ -80,7 +79,6 @@ export interface TaskDetail extends TaskCard {
   /** yyyy-MM-dd */
   actualStart: string | null;
   parent: TaskRef | null;
-  milestone: { id: number; name: string } | null;
   /** 前置任务 */
   predecessors: DependencyTask[];
   /** 后续任务（等它的任务） */

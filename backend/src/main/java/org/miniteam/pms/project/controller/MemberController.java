@@ -8,6 +8,7 @@ import org.miniteam.pms.project.dto.MemberUpdate;
 import org.miniteam.pms.project.dto.MemberVO;
 import org.miniteam.pms.project.dto.PermissionsUpdate;
 import org.miniteam.pms.project.service.MemberService;
+import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
@@ -40,6 +41,12 @@ public class MemberController {
     public Result<MemberVO> update(
             @PathVariable Long projectId, @PathVariable Long userId, @Valid @RequestBody MemberUpdate request) {
         return Result.ok(memberService.update(projectId, userId, request));
+    }
+
+    @DeleteMapping("/{userId}")
+    public Result<Void> remove(@PathVariable Long projectId, @PathVariable Long userId) {
+        memberService.remove(projectId, userId);
+        return Result.ok();
     }
 
     @PutMapping("/{userId}/permissions")

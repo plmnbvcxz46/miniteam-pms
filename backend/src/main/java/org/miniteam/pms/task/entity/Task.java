@@ -12,7 +12,6 @@ public class Task {
     private Long id;
     private Long projectId;
     private Integer taskNo;
-    private Long milestoneId;
     private Long parentId;
     private String title;
     private String description;

@@ -28,4 +28,9 @@ public interface ProjectMapper {
             @Param("planEnd") LocalDate planEnd);
 
     void archive(@Param("id") Long id, @Param("actualEnd") LocalDate actualEnd);
+
+    /** 取消归档：状态改回进行中，清掉实际结束日期 */
+    void restore(@Param("id") Long id);
+
+    void delete(@Param("id") Long id);
 }

@@ -9,7 +9,7 @@ import jakarta.validation.constraints.Size;
 import java.time.LocalDate;
 import java.util.List;
 
-/** 新建任务。只有标题必填，其余没传的用默认值；milestoneId 前端不用，忽略。 */
+/** 新建任务。只有标题必填，其余没传的用默认值。 */
 public record TaskCreate(
         @NotBlank(message = "任务标题不能为空") @Size(max = 128, message = "任务标题不能超过 128 个字") String title,
         @Size(max = 2000, message = "描述不能超过 2000 个字") String description,
