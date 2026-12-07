@@ -76,7 +76,7 @@ frontend/
 
 | 路由 | 对应模块 | 核心功能 |
 |---|---|---|
-| `/overview` | `features/overview` | 项目日报：KPI 指标、本周成员排期、风险头条、今日待办、项目进度与关键路径 |
+| `/overview` | `features/overview` | 项目日报：KPI 指标、近期任务时序图、风险头条、今日待办与分配建议、项目进度与关键路径 |
 | `/board` | `features/tasks` | 4 列任务看板（`TODO` / `DOING` / `BLOCKED` / `DONE`）、视角筛选、拖拽与键盘打开详情 |
 | `/board/task?id=...` | `features/tasks` | 任务详情、状态切换、前置/后续依赖、绑定文档与操作记录 |
 | `/timeline` | `features/timeline` | 多视图时间线甘特图（含关键路径高亮与共享主干连接线）、关键路径分析与新建任务 |

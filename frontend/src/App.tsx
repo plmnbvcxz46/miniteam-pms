@@ -38,8 +38,8 @@ const router = createHashRouter([
 ]);
 
 /**
- * 任务、文档等还没接接口的页面，数据是前端假数据，只属于演示项目。
- * 按项目 id 做 key，切换项目时这些页面的数据整个重来
+ * 任务、文档的数据按当前项目从接口取。
+ * 按项目 id 做 key，切换项目时整个重新加载
  */
 function ProjectScope() {
   const { currentProject } = useAccess();
