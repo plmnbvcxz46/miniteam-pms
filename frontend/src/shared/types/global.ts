@@ -58,7 +58,7 @@ export interface Activity {
   id: number;
   /** 操作人，系统操作为空 */
   user: UserBrief | null;
-  /** TASK / DOCUMENT / MEMBER / PROJECT / DEFECT / DISCUSSION */
+  /** TASK / DOCUMENT / MEMBER / PROJECT / DISCUSSION */
   targetType: string;
   targetId: number | null;
   action: string;
@@ -129,12 +129,11 @@ export interface IssueSummary {
   risk: boolean;
 }
 
-/** 通知类型（NotificationType）：ASSIGN 指派 / MENTION 被@ / DELAY 延期预警 / DEFECT 缺陷 / SYSTEM 系统 */
+/** 通知类型（NotificationType）：ASSIGN 指派 / MENTION 被@ / DELAY 延期预警 / SYSTEM 系统 */
 export type NotificationType =
   | "ASSIGN"
   | "MENTION"
   | "DELAY"
-  | "DEFECT"
   | "SYSTEM";
 
 /** 通知（Notification），GET /notifications */

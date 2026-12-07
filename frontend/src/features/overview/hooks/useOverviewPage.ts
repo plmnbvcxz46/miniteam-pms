@@ -7,19 +7,15 @@ import { useAccess } from "../../../stores/access/useAccess";
 import { useIssue } from "../../../stores/issue/useIssue";
 import { useIssueData } from "../../../stores/issue/useIssueData";
 import { useTaskStore } from "../../../stores/task/taskStore";
-import {
-  formatKicker,
-  getDayProgress,
-  getWeek,
-  toScheduleRows,
-  toTodoRows,
-} from "../utils";
+import { formatKicker, getDayProgress, toTaskTimeline } from "../utils";
+import { useAssignSuggestions } from "./useAssignSuggestions";
 
 export function useOverviewPage() {
   const navigate = useNavigate();
   const { canEditTask } = useAccess();
   const period = useProjectPeriod();
   const { taskMap, openTaskForm, version } = useTaskStore();
+  const assign = useAssignSuggestions();
   const { today } = useIssue();
 
   const {
@@ -28,14 +24,9 @@ export function useOverviewPage() {
     missing,
   } = useIssueData(progressApi.overview, (pages) => pages.overview, version);
 
-  const week = useMemo(() => getWeek(today), [today]);
-  const schedule = useMemo(
-    () => (overview ? toScheduleRows(overview.schedule.rows, week) : []),
-    [overview, week],
-  );
-  const todos = useMemo(
-    () => (overview ? toTodoRows(overview.todo, taskMap) : []),
-    [overview, taskMap],
+  const timeline = useMemo(
+    () => toTaskTimeline(Object.values(taskMap), today),
+    [taskMap, today],
   );
 
   const forecast = overview
@@ -50,9 +41,9 @@ export function useOverviewPage() {
     missing,
     error,
     overview,
-    week,
-    schedule,
-    todos,
+    timeline,
+    assign,
+    canAssign: canEditTask && !assign.isPast,
     forecast,
     dayProgress: getDayProgress(),
     kicker: overview ? formatKicker(overview.stats, today, period) : "",

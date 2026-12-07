@@ -107,6 +107,31 @@ export interface Workload {
   variance: number;
 }
 
+/** 分配建议里的候选人（AssignSuggestion.candidates） */
+export interface AssignCandidate {
+  user: UserBrief;
+  loadHours: number;
+}
+
+/** 一个待分配任务的建议（AssignSuggestion）；suggested 为空表示没有技能匹配的人 */
+export interface AssignSuggestion {
+  task: { id: number; taskNo: number; title: string };
+  suggested: UserBrief | null;
+  reason: string;
+  candidates: AssignCandidate[];
+}
+
+/** 分配建议（AssignSuggestionResult），POST /projects/{projectId}/assign-suggestions */
+export interface AssignSuggestionResult {
+  items: AssignSuggestion[];
+  /** 没有技能匹配的人，要人工指派 */
+  unmatched: { id: number; taskNo: number; title: string }[];
+  loadBefore: { userId: number; hours: number }[];
+  loadAfter: { userId: number; hours: number }[];
+  varianceBefore: number;
+  varianceAfter: number;
+}
+
 /** 报表页用到的全部数据：往期快照的 reports 就是它，实时的由几个报表接口各取一份拼成 */
 export interface Reports {
   summary: ReportSummary;
@@ -123,4 +148,3 @@ export interface RangeOption {
   value: BurndownRange;
   label: string;
 }
-

@@ -1,5 +1,5 @@
 import type { Activity, TaskStatus } from "../shared/types/global";
-import type { Workload } from "../shared/types/reports";
+import type { AssignSuggestionResult, Workload } from "../shared/types/reports";
 import type {
   DependencyTask,
   TaskCard,
@@ -32,4 +32,18 @@ export const taskApi = {
 export const workloadApi = {
   get: (projectId: number) =>
     http.get<Workload>(`/projects/${projectId}/workload`),
+};
+
+export const assignApi = {
+  /** 给还没有负责人的任务算分配建议，只算不存 */
+  suggest: (projectId: number) =>
+    http.post<AssignSuggestionResult>(
+      `/projects/${projectId}/assign-suggestions`,
+      {},
+    ),
+  /** 确认分配：逐个把任务的负责人改成建议的人 */
+  apply: (projectId: number, items: { taskId: number; userId: number }[]) =>
+    http.post<TaskDetail[]>(`/projects/${projectId}/assign-suggestions/apply`, {
+      items,
+    }),
 };
