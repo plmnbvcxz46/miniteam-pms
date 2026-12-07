@@ -54,15 +54,15 @@ class ReportCalculatorTest {
     }
 
     @Test
-    void durationDeviationUsesCalendarDaysInclusive() {
+    void durationDeviationCountsWorkdaysInclusive() {
         List<ReportsVO.DurationDeviation> list =
                 ReportCalculator.build(data, pm).deviations();
         assertEquals(2, list.size());
-        // 最近完成的在前：B 10-26 到 11-02 共 8 天，计划 5 天
+        // 最近完成的在前：B 10-26（周一）到 11-02（周一）跨一个周末，共 6 个工作日，计划 5 天
         assertEquals("任务2", list.get(0).label());
-        assertEquals(8, list.get(0).actualDays());
-        assertEquals(3, list.get(0).deviationDays());
-        // A 10-19 到 10-22 共 4 天，计划 5 天，提前 1 天
+        assertEquals(6, list.get(0).actualDays());
+        assertEquals(1, list.get(0).deviationDays());
+        // A 10-19 到 10-22 共 4 个工作日，计划 5 天，提前 1 天
         assertEquals(-1, list.get(1).deviationDays());
     }
 

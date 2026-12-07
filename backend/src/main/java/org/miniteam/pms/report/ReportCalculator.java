@@ -174,7 +174,8 @@ public final class ReportCalculator {
                 .sorted(Comparator.comparing(Task::getActualEnd).reversed().thenComparing(Task::getTaskNo))
                 .limit(5)
                 .map(t -> {
-                    int actual = (int) ChronoUnit.DAYS.between(t.getActualStart(), t.getActualEnd()) + 1;
+                    // 计划工期按工作日计，实际工期同样只数工作日，否则跨周末的任务会被误报拖期
+                    int actual = Math.max(1, WorkdayCalendar.countWorkdays(t.getActualStart(), t.getActualEnd()));
                     return new ReportsVO.DurationDeviation(
                             TaskRefVO.of(t), t.getTitle(), t.getPlanDays(), actual, actual - t.getPlanDays());
                 })
