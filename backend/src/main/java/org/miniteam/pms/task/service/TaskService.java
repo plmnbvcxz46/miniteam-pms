@@ -399,7 +399,7 @@ public class TaskService {
         if (status == TaskStatus.DONE && old != TaskStatus.DONE) {
             Document pending = documentMapper.firstUnfinalByTask(taskId);
             if (pending != null) {
-                throw new BusinessException(ResultCode.CONFLICT, "文档《" + pending.getName() + "》还没定稿，定稿后才能完成任务");
+                throw new BusinessException(ResultCode.CONFLICT, "文档《" + pending.getName() + "》尚未定稿，须先定稿方可完成该任务");
             }
         }
         if (index != null) {

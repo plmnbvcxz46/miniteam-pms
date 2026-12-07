@@ -7,7 +7,12 @@ import { useAccess } from "../../../stores/access/useAccess";
 import { useIssue } from "../../../stores/issue/useIssue";
 import { useIssueData } from "../../../stores/issue/useIssueData";
 import { useTaskStore } from "../../../stores/task/taskStore";
-import { formatKicker, getDayProgress, toTaskTimeline } from "../utils";
+import {
+  formatKicker,
+  getDayProgress,
+  toTaskTimeline,
+  toTodoRows,
+} from "../utils";
 import { useAssignSuggestions } from "./useAssignSuggestions";
 
 export function useOverviewPage() {
@@ -29,6 +34,11 @@ export function useOverviewPage() {
     [taskMap, today],
   );
 
+  const todos = useMemo(
+    () => (overview ? toTodoRows(overview.todo, taskMap) : []),
+    [overview, taskMap],
+  );
+
   const forecast = overview
     ? toForecast({
         plannedEnd: overview.criticalPath.plannedEnd,
@@ -42,6 +52,7 @@ export function useOverviewPage() {
     error,
     overview,
     timeline,
+    todos,
     assign,
     canAssign: canEditTask && !assign.isPast,
     forecast,

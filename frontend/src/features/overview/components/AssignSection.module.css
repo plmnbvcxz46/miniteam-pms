@@ -1,20 +1,16 @@
-.panel {
-  min-height: 0;
-}
-
-.count {
-  font-family: var(--font-mono);
-  font-size: var(--font-size-2xl);
-  font-weight: var(--font-weight-black);
-  line-height: var(--line-height-none);
-  color: var(--color-text);
-}
-
-.list {
+.head {
   display: flex;
-  flex-direction: column;
-  flex: 1;
-  min-height: 0;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  padding: var(--space-1-5) var(--space-0) var(--space-1);
+  border-top: var(--border-width-thin) solid var(--color-border-strong);
+}
+
+.label {
+  font-family: var(--font-mono);
+  font-size: var(--font-size-2xs);
+  font-weight: var(--font-weight-heavy);
 }
 
 .trailing {
@@ -38,7 +34,7 @@
   white-space: nowrap;
 }
 
-.mutedText {
+.muted {
   color: var(--color-text-muted);
 }
 
