@@ -90,7 +90,7 @@ function computeEndLabels(
       : { x: predictedX - 4, end: true, l: predictedX - 4 - predictedW, r: predictedX - 4 };
   const endsGap = LABEL_FONT;
   const endsOverlap =
-    plannedSpan.l < predictedSpan.r + endsGap && predictedSpan.l < predictedSpan.r + endsGap;
+    plannedSpan.l < predictedSpan.r + endsGap && predictedSpan.l < plannedSpan.r + endsGap;
   const mergedEndX = Math.min(815, Math.max(plannedX, predictedX) + 4);
   return { plannedSpan, predictedSpan, endsGap, endsOverlap, mergedEndX };
 }

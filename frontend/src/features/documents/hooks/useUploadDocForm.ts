@@ -62,7 +62,7 @@ function useTaskPicker(tasks: TaskDetail[], defaultTaskId: number | null) {
 
   const handleTaskQueryChange = (value: string) => {
     setTaskQuery(value);
-    if (!value.trim()) setTaskId(null);
+    setTaskId(null);
   };
 
   const handleClearTask = () => {

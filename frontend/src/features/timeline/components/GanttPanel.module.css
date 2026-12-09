@@ -2,6 +2,10 @@
   flex: 1;
 }
 
+.empty {
+  padding: var(--space-3) var(--space-4);
+}
+
 .headerMeta {
   display: flex;
   align-items: flex-end;

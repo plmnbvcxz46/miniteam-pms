@@ -11,7 +11,7 @@ import { ThreadTaskMeta } from "./ThreadTaskMeta";
 interface ThreadDetailPanelProps {
   detail: DiscussionDetail | undefined;
   isDraft: boolean;
-  isPast: boolean;
+  readOnly: boolean;
   ready: boolean;
   mentionUsers: UserBrief[];
   taskDocuments: DocumentRef[];
@@ -51,7 +51,7 @@ function useThreadScroll(
 
 function MessageList({
   detail,
-  isPast,
+  readOnly,
   mentionUsers,
   taskDocuments,
   today,
@@ -60,7 +60,7 @@ function MessageList({
   scrollRef,
 }: {
   detail: DiscussionDetail;
-  isPast: boolean;
+  readOnly: boolean;
   mentionUsers: UserBrief[];
   taskDocuments: DocumentRef[];
   today: string;
@@ -72,7 +72,7 @@ function MessageList({
     <div ref={scrollRef} className={styles.messages}>
       {detail.comments.length === 0 ? (
         <div className={styles.emptyMessages}>
-          {isPast
+          {readOnly
             ? "该讨论暂无消息"
             : "在下方输入框发送第一条消息，即可发起该讨论"}
         </div>
@@ -100,7 +100,7 @@ function MessageList({
 export function ThreadDetailPanel({
   detail,
   isDraft,
-  isPast,
+  readOnly,
   ready,
   mentionUsers,
   taskDocuments,
@@ -118,7 +118,7 @@ export function ThreadDetailPanel({
     return (
       <Panel variant="flat" className={className}>
         <div className={styles.empty}>
-          {ready ? "暂无讨论，点右上角发起" : "正在加载…"}
+          {!ready ? "正在加载…" : readOnly ? "暂无讨论" : "暂无讨论，点右上角发起"}
         </div>
       </Panel>
     );
@@ -140,7 +140,7 @@ export function ThreadDetailPanel({
       )}
       <MessageList
         detail={detail}
-        isPast={isPast}
+        readOnly={readOnly}
         mentionUsers={mentionUsers}
         taskDocuments={taskDocuments}
         today={today}
@@ -148,7 +148,7 @@ export function ThreadDetailPanel({
         onOpenDocument={onOpenDocument}
         scrollRef={scrollRef}
       />
-      {!isPast && (
+      {!readOnly && (
         <ReplyForm
           key={replyResetKey}
           mentionUsers={mentionUsers}

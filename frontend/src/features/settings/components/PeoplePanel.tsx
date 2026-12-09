@@ -28,6 +28,9 @@ export function PeoplePanel() {
             resetNotice={p.resetNotice}
             confirmDelete={p.confirmDelete}
             removing={p.removing}
+            updatingRole={p.updatingRole}
+            updatingStatus={p.updatingStatus}
+            resetting={p.resetting}
             onChangeRole={(id) => void p.changeRole(id)}
             onChangeStatus={(enabled) => void p.changeStatus(enabled)}
             onResetPassword={() => void p.resetPassword()}

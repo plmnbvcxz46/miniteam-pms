@@ -19,6 +19,7 @@ interface InviteMemberDrawerProps {
   onClose: () => void;
   memberIds: number[];
   permDefs: PermDef[];
+  canAssignPm: boolean;
   onSubmit: (body: MemberAdd) => Promise<void>;
 }
 
@@ -28,13 +29,46 @@ const ROLE_OPTIONS: { value: ProjectRole; label: string }[] = [
   { value: "PM", label: "项目经理" },
 ];
 
+function RoleField({
+  form,
+  canAssignPm,
+}: {
+  form: ReturnType<typeof useInviteMemberForm>;
+  canAssignPm: boolean;
+}) {
+  const roleOptions = canAssignPm
+    ? ROLE_OPTIONS
+    : ROLE_OPTIONS.filter((opt) => opt.value !== "PM");
+  return (
+    <Field label="项目角色" required align="top">
+      <ToggleGroup
+        type="single"
+        variant="chips"
+        aria-label="项目角色"
+        value={form.role}
+        onValueChange={(next) => {
+          if (next) form.handleRoleChange(next as ProjectRole);
+        }}
+      >
+        {roleOptions.map((opt) => (
+          <ToggleGroupItem key={opt.value} value={opt.value}>
+            {opt.label}
+          </ToggleGroupItem>
+        ))}
+      </ToggleGroup>
+    </Field>
+  );
+}
+
 function InviteMemberFields({
   form,
   permDefs,
+  canAssignPm,
   userInputId,
 }: {
   form: ReturnType<typeof useInviteMemberForm>;
   permDefs: PermDef[];
+  canAssignPm: boolean;
   userInputId: string;
 }) {
   return (
@@ -67,23 +101,7 @@ function InviteMemberFields({
 
       <Separator variant="dashed" />
 
-      <Field label="项目角色" required align="top">
-        <ToggleGroup
-          type="single"
-          variant="chips"
-          aria-label="项目角色"
-          value={form.role}
-          onValueChange={(next) => {
-            if (next) form.handleRoleChange(next as ProjectRole);
-          }}
-        >
-          {ROLE_OPTIONS.map((opt) => (
-            <ToggleGroupItem key={opt.value} value={opt.value}>
-              {opt.label}
-            </ToggleGroupItem>
-          ))}
-        </ToggleGroup>
-      </Field>
+      <RoleField form={form} canAssignPm={canAssignPm} />
 
       <Separator variant="dashed" />
 
@@ -120,6 +138,7 @@ export default function InviteMemberDrawer({
   onClose,
   memberIds,
   permDefs,
+  canAssignPm,
   onSubmit,
 }: InviteMemberDrawerProps) {
   const userInputId = useId();
@@ -146,6 +165,7 @@ export default function InviteMemberDrawer({
       <InviteMemberFields
         form={form}
         permDefs={permDefs}
+        canAssignPm={canAssignPm}
         userInputId={userInputId}
       />
     </FormDrawer>

@@ -13,6 +13,7 @@ interface PendingJump {
 
 interface UseCollabJumpParams {
   ready: boolean;
+  readOnly: boolean;
   detailMap: Record<number, DiscussionDetail>;
   onResolveJump: (discussionId: number, commentId: number | null) => void;
 }
@@ -20,6 +21,7 @@ interface UseCollabJumpParams {
 /** 消费一次性的路由跳转参数（?discussionId=&commentId=）与新建讨论任务 state */
 export function useCollabJump({
   ready,
+  readOnly,
   detailMap,
   onResolveJump,
 }: UseCollabJumpParams) {
@@ -30,6 +32,7 @@ export function useCollabJump({
     taskId: number | null;
     lockTask: boolean;
   } | null>(() => {
+    if (readOnly) return null;
     const taskId = (location.state as CollabLocationState | null)
       ?.newDiscussionTaskId;
     return taskId !== undefined ? { taskId, lockTask: true } : null;

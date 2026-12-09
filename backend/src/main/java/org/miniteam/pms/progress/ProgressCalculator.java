@@ -10,6 +10,7 @@ import java.util.HashMap;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
+import java.util.Objects;
 import java.util.Set;
 import org.miniteam.pms.progress.dto.CriticalPathVO;
 import org.miniteam.pms.progress.dto.GanttVO;
@@ -27,7 +28,7 @@ import org.miniteam.pms.user.dto.UserBriefVO;
 
 /**
  * 甘特图、关键路径面板、总览、今日待办、优先级排名的计算。纯函数，输入是 {@link ProjectData} 和看的人，
- * 实时接口和往期快照共用。关键路径用项目里全部任务算，列表和统计只算看得见的任务。
+ * 实时接口和往期快照共用。关键路径用项目里已排期的任务算，预测完工按关键路径结合实际进度动态重算，列表和统计只算看得见的任务。
  */
 public final class ProgressCalculator {
 
@@ -37,10 +38,10 @@ public final class ProgressCalculator {
 
     // ---------- 公共 ----------
 
-    /** 有排期（计划开始和截止日都有）的任务，按计划开始日、编号排 */
+    /** 有排期（计划开始、计划工期和截止日都有效）的任务，按计划开始日、编号排 */
     static List<Task> scheduled(ProjectTaskSnapshot snap) {
         return snap.tasks.stream()
-                .filter(t -> t.getPlanStart() != null && t.getDueDate() != null)
+                .filter(t -> ProjectTaskSnapshot.isScheduled(t) && t.getDueDate() != null)
                 .sorted(Comparator.comparing(Task::getPlanStart).thenComparing(Task::getTaskNo))
                 .toList();
     }
@@ -114,8 +115,8 @@ public final class ProgressCalculator {
                             t.getActualEnd(),
                             overdue > 0 ? snap.today : t.getDueDate(),
                             t.getStatus(),
-                            row.critical(),
-                            row.slack(),
+                            row != null && row.critical(),
+                            row == null ? 0 : row.slack(),
                             overdue);
                 })
                 .toList();
@@ -158,6 +159,9 @@ public final class ProgressCalculator {
         List<String> pathLabels = new ArrayList<>();
         for (Task t : shown) {
             CriticalPath.Row r = snap.cpm.rows().get(t.getId());
+            if (r == null) {
+                continue;
+            }
             rows.add(new CriticalPathVO.Row(
                     t.getId(),
                     labels.get(t.getId()),
@@ -188,8 +192,10 @@ public final class ProgressCalculator {
 
     private static List<Task> byEarliestStart(ProjectTaskSnapshot snap, List<Task> tasks) {
         return tasks.stream()
-                .sorted(Comparator.comparingInt(
-                                (Task t) -> snap.cpm.rows().get(t.getId()).es())
+                .sorted(Comparator.comparingInt((Task t) -> {
+                            CriticalPath.Row row = snap.cpm.rows().get(t.getId());
+                            return row == null ? Integer.MAX_VALUE : row.es();
+                        })
                         .thenComparing(Task::getPlanStart)
                         .thenComparing(Task::getTaskNo))
                 .toList();
@@ -287,7 +293,7 @@ public final class ProgressCalculator {
                 IssueCalendar.issueNo(d.startDate(), today),
                 today,
                 stats,
-                headline(snap, overdue, forecast),
+                headline(snap, overdue, forecast, v),
                 schedule(d, visible),
                 todos.stream().limit(Math.max(topN, 0)).toList(),
                 todos.size(),
@@ -299,26 +305,57 @@ public final class ProgressCalculator {
                 chain(d, v, forecast));
     }
 
-    /** 逾期任务里先看在关键路径上的，再看逾期最久的 */
-    private static OverviewVO.Headline headline(ProjectTaskSnapshot snap, List<Task> overdue, ProgressForecast f) {
+    /** 逾期任务里优先看预测致延任务与关键路径上的，再看逾期最久的；受阻后续按查看人可见性过滤 */
+    private static OverviewVO.Headline headline(
+            ProjectTaskSnapshot snap, List<Task> overdue, ProgressForecast f, Viewer v) {
         Task top = overdue.stream()
-                .min(Comparator.comparing((Task t) -> !snap.onCriticalPath(t.getId()))
+                .min(Comparator.comparing((Task t) ->
+                                f.cause() == null || !t.getId().equals(f.cause().getId()))
+                        .thenComparing(
+                                (Task t) -> !f.criticalChain().contains(t.getId()) && !snap.onCriticalPath(t.getId()))
                         .thenComparingInt(t -> -snap.overdueDays(t))
                         .thenComparing(Task::getTaskNo))
                 .orElse(null);
         if (top == null) {
+            if (f.delayDays() > 0) {
+                Task cause = f.cause();
+                if (cause != null && snap.visibleTo(v.canEditTask(), v.userId(), cause)) {
+                    List<TaskRefVO> blocked = visibleBlockedSuccessors(snap, cause, v);
+                    String title = cause.getTitle()
+                            + "按关键路径动态重算预计延误，项目预计延期 "
+                            + f.delayDays()
+                            + " 天"
+                            + (blocked.isEmpty() ? "" : "，" + blocked.size() + " 项后续任务受影响");
+                    return new OverviewVO.Headline(
+                            title, true, f.delayDays(), f.plannedEnd(), f.predictedEnd(), blocked, cause.getId());
+                }
+                return new OverviewVO.Headline(
+                        "按关键路径动态重算，项目预计延期 " + f.delayDays() + " 天",
+                        true,
+                        f.delayDays(),
+                        f.plannedEnd(),
+                        f.predictedEnd(),
+                        List.of(),
+                        null);
+            }
             return new OverviewVO.Headline(
                     "无逾期任务，进度正常", false, f.delayDays(), f.plannedEnd(), f.predictedEnd(), List.of(), null);
         }
-        List<TaskRefVO> blocked = snap.succs.getOrDefault(top.getId(), List.of()).stream()
-                .map(snap.byId::get)
-                .filter(ProgressCalculator::open)
-                .map(TaskRefVO::of)
-                .toList();
+        List<TaskRefVO> blocked = visibleBlockedSuccessors(snap, top, v);
         String title = top.getTitle() + "逾期 " + snap.overdueDays(top) + " 天，"
                 + (blocked.isEmpty() ? "暂未影响后续任务" : blocked.size() + " 项任务因此受阻");
         return new OverviewVO.Headline(
                 title, true, f.delayDays(), f.plannedEnd(), f.predictedEnd(), blocked, top.getId());
+    }
+
+    private static List<TaskRefVO> visibleBlockedSuccessors(ProjectTaskSnapshot snap, Task cause, Viewer v) {
+        return snap.succs.getOrDefault(cause.getId(), List.of()).stream()
+                .map(snap.byId::get)
+                .filter(Objects::nonNull)
+                .filter(ProgressCalculator::open)
+                .filter(t -> snap.visibleTo(v.canEditTask(), v.userId(), t))
+                .map(TaskRefVO::of)
+                .toList();
     }
 
     /** 本周（周一到周日）每个成员要做的事：未完成、和本周有交集的任务，逾期的画到今天 */

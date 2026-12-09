@@ -192,6 +192,13 @@ export function useCardDrag(
   const dragRef = useRef<CardDrag | null>(null);
   const draggedRef = useRef(false);
   const resetTimerRef = useRef<number | undefined>(undefined);
+  const onDropRef = useRef(onDrop);
+  const canDropRef = useRef(canDrop);
+
+  useEffect(() => {
+    onDropRef.current = onDrop;
+    canDropRef.current = canDrop;
+  }, [onDrop, canDrop]);
 
   useEffect(
     () =>
@@ -204,10 +211,10 @@ export function useCardDrag(
           dragRef.current = next;
           setDrag(next);
         },
-        onDrop,
-        canDrop,
+        onDrop: (taskId, target) => onDropRef.current(taskId, target),
+        canDrop: (taskId, status) => canDropRef.current(taskId, status),
       }),
-    [onDrop, canDrop],
+    [],
   );
 
   useEffect(() => {

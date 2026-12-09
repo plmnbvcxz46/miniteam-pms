@@ -22,7 +22,7 @@ export interface FlashTarget {
 
 export interface CollabActionContext {
   projectId: number | null;
-  isPast: boolean;
+  readOnly: boolean;
   currentUser: UserBrief;
   taskMap: Record<number, TaskDetail>;
   docs: DocumentItem[];
@@ -94,7 +94,7 @@ export function useCollabActions(ctx: CollabActionContext) {
       );
       return;
     }
-    if (!ctx.isPast) {
+    if (!ctx.readOnly) {
       const { draft, initialValue } = createDraftFromActivity(
         activity,
         ctx.currentUser,
@@ -108,7 +108,7 @@ export function useCollabActions(ctx: CollabActionContext) {
   };
 
   const handleSendReply = async (value: MentionValue) => {
-    if (!ctx.currentDetail) return;
+    if (ctx.readOnly || !ctx.currentDetail) return;
     if (ctx.draftDiscussion !== null) {
       await submitNewDiscussion(
         ctx,
@@ -129,6 +129,7 @@ export function useCollabActions(ctx: CollabActionContext) {
   };
 
   const handleCreateDiscussion = async (values: DiscussionFormValues) => {
+    if (ctx.readOnly) return;
     await submitNewDiscussion(ctx, values.title, values.taskId, values.content);
     ctx.setDrawer(null);
   };

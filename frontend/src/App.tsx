@@ -9,30 +9,68 @@ import IssueProvider from "./stores/issue/IssueProvider";
 import ProjectProvider from "./stores/project/ProjectProvider";
 import { LoginPage } from "./features/auth";
 import Shell from "./layout/Shell";
-import { OverviewPage } from "./features/overview";
 import TaskProvider from "./stores/task/TaskProvider";
 import DocumentProvider from "./stores/document/DocumentProvider";
-import { ReportsPage } from "./features/reports";
-import { DocumentsPage } from "./features/documents";
-import { MembersPage } from "./features/members";
-import { TimelinePage } from "./features/timeline";
-import { CollabPage } from "./features/collab";
-import { BoardPage, TaskPage } from "./features/tasks";
 
+/** 各页面按路由拆包，首屏只加载外壳和当前页 */
 const router = createHashRouter([
   {
     path: "/",
     element: <Shell />,
     children: [
       { index: true, element: <Navigate to="/overview" replace /> },
-      { path: "overview", element: <OverviewPage /> },
-      { path: "board", element: <BoardPage /> },
-      { path: "board/task", element: <TaskPage /> },
-      { path: "timeline", element: <TimelinePage /> },
-      { path: "reports", element: <ReportsPage /> },
-      { path: "collab", element: <CollabPage /> },
-      { path: "documents", element: <DocumentsPage /> },
-      { path: "members", element: <MembersPage /> },
+      {
+        path: "overview",
+        lazy: () =>
+          import("./features/overview").then((m) => ({
+            Component: m.OverviewPage,
+          })),
+      },
+      {
+        path: "board",
+        lazy: () =>
+          import("./features/tasks").then((m) => ({ Component: m.BoardPage })),
+      },
+      {
+        path: "board/task",
+        lazy: () =>
+          import("./features/tasks").then((m) => ({ Component: m.TaskPage })),
+      },
+      {
+        path: "timeline",
+        lazy: () =>
+          import("./features/timeline").then((m) => ({
+            Component: m.TimelinePage,
+          })),
+      },
+      {
+        path: "reports",
+        lazy: () =>
+          import("./features/reports").then((m) => ({
+            Component: m.ReportsPage,
+          })),
+      },
+      {
+        path: "collab",
+        lazy: () =>
+          import("./features/collab").then((m) => ({
+            Component: m.CollabPage,
+          })),
+      },
+      {
+        path: "documents",
+        lazy: () =>
+          import("./features/documents").then((m) => ({
+            Component: m.DocumentsPage,
+          })),
+      },
+      {
+        path: "members",
+        lazy: () =>
+          import("./features/members").then((m) => ({
+            Component: m.MembersPage,
+          })),
+      },
     ],
   },
 ]);

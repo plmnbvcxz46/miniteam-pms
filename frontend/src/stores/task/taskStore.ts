@@ -1,11 +1,16 @@
 import { createContext, useContext } from "react";
 import type { Activity, TaskStatus } from "../../shared/types/global";
 import type { TaskDetail, TaskFormValues } from "../../shared/types/task";
+import type { SnapshotStatus } from "../issue/IssueContext";
 
 /** 看板、任务详情、时间线等共用的任务数据，来自接口 */
 export interface TaskStore {
   taskMap: Record<number, TaskDetail>;
   activityMap: Record<number, Activity[]>;
+  /** 往期快照加载状态（看今天时为 idle） */
+  snapshotStatus: SnapshotStatus;
+  /** 往期快照加载失败时的原因 */
+  snapshotError: string;
   /** 任务表每重新取一次加一；时间线、总览、报表据此重新取各自的接口 */
   version: number;
   /** 重新取一遍任务表（别的模块改了任务详情里带着的数据，例如文档，之后调用） */

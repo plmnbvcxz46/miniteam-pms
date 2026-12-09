@@ -2,6 +2,10 @@
   flex-shrink: 0;
 }
 
+.empty {
+  padding: var(--space-3) var(--space-4);
+}
+
 .total {
   font-family: var(--font-mono);
   font-size: var(--font-size-xs);

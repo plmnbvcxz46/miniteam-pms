@@ -157,6 +157,8 @@ public class DocumentService {
         String extension = checkFile(file);
 
         if (taskId != null) {
+            // 与任务完成、删除串行，避免关联到刚完成或刚删除的任务
+            taskMapper.lockProject(projectId);
             Task task = taskMapper.findById(taskId);
             if (task == null || !projectId.equals(task.getProjectId())) {
                 throw new BusinessException(ResultCode.BAD_REQUEST, "关联的任务不存在，或不在这个项目里");
@@ -276,6 +278,7 @@ public class DocumentService {
             if (DocumentViews.FINAL.equals(doc.getStatus())) {
                 throw new BusinessException(ResultCode.CONFLICT, "已经定稿的文档不能换关联任务");
             }
+            taskMapper.lockProject(doc.getProjectId());
             Task task = taskMapper.findById(req.taskId());
             if (task == null || !doc.getProjectId().equals(task.getProjectId())) {
                 throw new BusinessException(ResultCode.BAD_REQUEST, "关联的任务不存在，或不在这个项目里");

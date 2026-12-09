@@ -10,9 +10,11 @@ import TaskCard from "./TaskCard";
 
 function DragGhost({ b }: { b: ReturnType<typeof useBoardPage> }) {
   if (!b.drag) return null;
+  const task = b.taskMap[b.drag.taskId];
+  if (!task) return null;
   return createPortal(
     <TaskCard
-      task={b.taskMap[b.drag.taskId]}
+      task={task}
       today={b.today}
       activities={b.activityMap[b.drag.taskId]}
       lifted

@@ -1,13 +1,22 @@
 import { Alert } from "../../../components/ui/Alert";
 import { Button } from "../../../components/ui/Button";
 import { Spinner } from "../../../components/ui/Spinner";
-import {
-  logActionLabel,
-  logTargetLabel,
-} from "../../../shared/constants/labels";
+import { parseRichInline } from "../../../shared/utils/richInline";
 import { useLogs } from "../hooks/useLogs";
-import { groupLogsByDay } from "../logs";
+import {
+  groupLogsByDay,
+  LOG_ACTION_LABEL,
+  LOG_TARGET_LABEL,
+} from "../logs";
 import styles from "./LogsPanel.module.css";
+
+function renderLogDetail(detail: string) {
+  return parseRichInline(detail).map((seg, index) => {
+    if (seg.type === "b") return <strong key={index}>{seg.content}</strong>;
+    if (seg.type === "em") return <em key={index}>{seg.content}</em>;
+    return seg.content;
+  });
+}
 
 /** 日志：操作日志按天分组，底部“加载更多” */
 export function LogsPanel() {
@@ -27,9 +36,9 @@ export function LogsPanel() {
               <time className={styles.time}>{log.createdAt.slice(11, 16)}</time>
               <span>{log.user?.realName ?? "系统"}</span>
               <p className={styles.text}>
-                {logTargetLabel[log.targetType] ?? log.targetType} ·{" "}
-                {logActionLabel[log.action] ?? log.action}
-                {log.detail && <em> {log.detail}</em>}
+                {LOG_TARGET_LABEL[log.targetType] ?? log.targetType} ·{" "}
+                {LOG_ACTION_LABEL[log.action] ?? log.action}
+                {log.detail && <> {renderLogDetail(log.detail)}</>}
               </p>
               <b className={styles.ip}>{log.ip}</b>
             </div>

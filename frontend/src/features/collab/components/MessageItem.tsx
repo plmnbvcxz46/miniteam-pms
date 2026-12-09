@@ -1,11 +1,8 @@
 import type { ReactNode } from "react";
 import type { Comment } from "../../../shared/types/collab";
 import type { DocumentRef, UserBrief } from "../../../shared/types/global";
-import {
-  formatMessageTime,
-  parseRichInline,
-  splitMentions,
-} from "../utils/format";
+import { parseRichInline } from "../../../shared/utils/richInline";
+import { formatMessageTime, splitMentions } from "../utils/format";
 import styles from "./MessageItem.module.css";
 
 interface MessageItemProps {

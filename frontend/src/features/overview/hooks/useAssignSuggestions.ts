@@ -11,42 +11,51 @@ interface Loaded {
   result: AssignSuggestionResult;
 }
 
+interface Failed {
+  projectId: number;
+  message: string;
+}
+
 /**
- * 概览页的分配建议：看今天时取接口，任务有变动（version 变了）就重新取；
- * 往期不提供。采纳后走确认接口，再重新取任务表，建议跟着刷新
+ * 概览页的分配建议：有编辑任务权限且看今天时取接口，任务有变动（version 变了）就重新取；
+ * 无权限或往期不请求。采纳后走确认接口，再重新取任务表，建议跟着刷新
  */
-export function useAssignSuggestions() {
+export function useAssignSuggestions(enabled = true) {
   const toast = useToast();
   const { currentProject } = useProject();
   const { isPast } = useIssue();
   const { version, reload } = useTaskStore();
   const projectId = currentProject?.id ?? null;
   const [loaded, setLoaded] = useState<Loaded | null>(null);
-  const [error, setError] = useState("");
+  const [failed, setFailed] = useState<Failed | null>(null);
   const [applying, setApplying] = useState(false);
 
   useEffect(() => {
-    if (isPast || projectId === null) return;
+    if (!enabled || isPast || projectId === null) return;
     let alive = true;
     assignApi
       .suggest(projectId)
       .then((result) => {
         if (!alive) return;
         setLoaded({ projectId, result });
-        setError("");
+        setFailed(null);
       })
       .catch((e: unknown) => {
-        if (alive)
-          setError(e instanceof Error ? e.message : "分配建议取失败了");
+        if (alive) {
+          setFailed({
+            projectId,
+            message: e instanceof Error ? e.message : "分配建议取失败了",
+          });
+        }
       });
     return () => {
       alive = false;
     };
-  }, [isPast, projectId, version]);
+  }, [enabled, isPast, projectId, version]);
 
   const apply = useCallback(
     async (items: { taskId: number; userId: number }[]) => {
-      if (projectId === null || items.length === 0) return;
+      if (!enabled || projectId === null || items.length === 0) return;
       setApplying(true);
       try {
         await assignApi.apply(projectId, items);
@@ -61,12 +70,19 @@ export function useAssignSuggestions() {
         setApplying(false);
       }
     },
-    [projectId, reload, toast],
+    [enabled, projectId, reload, toast],
   );
+
+  const result =
+    enabled && loaded && loaded.projectId === projectId ? loaded.result : null;
+  const error =
+    enabled && result === null && failed && failed.projectId === projectId
+      ? failed.message
+      : "";
 
   return {
     isPast,
-    result: loaded && loaded.projectId === projectId ? loaded.result : null,
+    result,
     error,
     applying,
     apply,

@@ -1,3 +1,4 @@
+import { EmptyState } from "../../../components/patterns/EmptyState";
 import { Legend, type LegendItem } from "../../../components/patterns/Legend";
 import { Panel } from "../../../components/patterns/Panel";
 import type { DurationDeviation } from "../../../shared/types/reports";
@@ -25,11 +26,15 @@ export default function DeviationPanel({ items }: DeviationPanelProps) {
       title="工期偏差"
       headerRight={<Legend items={DEVIATION_LEGENDS} />}
     >
-      <div className={styles.list}>
-        {items.map((item) => (
-          <DeviationRow key={item.task.id} item={item} maxDays={maxDays} />
-        ))}
-      </div>
+      {items.length === 0 ? (
+        <EmptyState variant="compact" description="暂无工期偏差数据" />
+      ) : (
+        <div className={styles.list}>
+          {items.map((item) => (
+            <DeviationRow key={item.task.id} item={item} maxDays={maxDays} />
+          ))}
+        </div>
+      )}
     </Panel>
   );
 }

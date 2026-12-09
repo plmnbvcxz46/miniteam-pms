@@ -5,7 +5,6 @@ import type {
   DocumentVersionItem,
 } from "../../../shared/types/documents";
 import { useDocumentStore } from "../../../stores/document/documentStore";
-import { useTaskStore } from "../../../stores/task/taskStore";
 
 export interface UploadSubmitPayload {
   targetDocId: number | null;
@@ -27,7 +26,6 @@ export function useDocumentActions({
   const toast = useToast();
   const { createDocument, addVersion, finalizeDocument, downloadVersion } =
     useDocumentStore();
-  const { reload: reloadTasks } = useTaskStore();
   const [confirmFinalizeOpen, setConfirmFinalizeOpen] = useState(false);
   const [finalizing, setFinalizing] = useState(false);
   const [actionError, setActionError] = useState("");
@@ -50,7 +48,6 @@ export function useDocumentActions({
       setPickedId(payload.targetDocId);
       toast("新版本已上传");
     }
-    await reloadTasks();
   };
 
   const handleFinalizeClick = () => {
@@ -65,7 +62,6 @@ export function useDocumentActions({
     setActionError("");
     try {
       await finalizeDocument(selectedDoc.id);
-      await reloadTasks();
       setConfirmFinalizeOpen(false);
       toast("文档已定稿");
     } catch (err) {

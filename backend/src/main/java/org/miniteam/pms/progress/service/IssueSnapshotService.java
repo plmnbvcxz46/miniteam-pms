@@ -61,6 +61,8 @@ public class IssueSnapshotService {
     /** 生成头条、预测时用：看全部任务 */
     private static final Viewer EVERYTHING = new Viewer(0L, true);
 
+    private static final String NO_OVERDUE = "无逾期任务，进度正常";
+
     /** 存进 daily_issue.snapshot 的内容：原始数据，不含各页面算好的结果 */
     public record StoredState(
             List<Task> tasks,
@@ -175,9 +177,10 @@ public class IssueSnapshotService {
         Map<LocalDate, DailyIssue> stored = new LinkedHashMap<>();
         issueMapper.listByProject(projectId).forEach(i -> stored.put(i.getIssueDate(), i));
         List<IssueSummaryVO> list = new ArrayList<>();
+        Viewer viewer = ProjectDataLoader.viewer(ctx);
         for (IssueSummaryVO base : IssueCalendar.issues(project.getStartDate(), current)) {
             if (base.issueDate().equals(current)) {
-                list.add(liveSummary(base, loader.load(project)));
+                list.add(liveSummary(base, loader.load(project), viewer));
                 continue;
             }
             DailyIssue row = stored.get(base.issueDate());
@@ -187,7 +190,7 @@ public class IssueSnapshotService {
                             : new IssueSummaryVO(
                                     base.issueNo(),
                                     base.issueDate(),
-                                    row.getHeadline(),
+                                    viewer.canEditTask() ? row.getHeadline() : neutralHeadline(row),
                                     row.getPredictedEnd(),
                                     row.getDelayDays(),
                                     row.getDelayDays() > 0));
@@ -213,7 +216,7 @@ public class IssueSnapshotService {
             data = loader.load(project);
             docs = documentService.loadAll(projectId);
             discussions = discussionService.loadAll(projectId);
-            summary = liveSummary(base, data);
+            summary = liveSummary(base, data, ProjectDataLoader.viewer(ctx));
         } else {
             DailyIssue row = issueMapper.find(projectId, issueDate);
             if (row == null) {
@@ -223,10 +226,15 @@ public class IssueSnapshotService {
             data = fromStored(project, issueDate, state);
             docs = DocumentViews.asOf(state.documentsOrEmpty(), issueDate);
             discussions = state.discussionsOrEmpty();
+            Viewer viewer = ProjectDataLoader.viewer(ctx);
             summary = new IssueSummaryVO(
                     base.issueNo(),
                     issueDate,
-                    row.getHeadline(),
+                    viewer.canEditTask()
+                            ? row.getHeadline()
+                            : ProgressCalculator.overview(data, viewer, 0)
+                                    .headline()
+                                    .title(),
                     row.getPredictedEnd(),
                     row.getDelayDays(),
                     row.getDelayDays() > 0);
@@ -302,10 +310,19 @@ public class IssueSnapshotService {
         return new ProjectData(project.getStartDate(), project.getPlanEnd(), snap, state.members());
     }
 
-    private static IssueSummaryVO liveSummary(IssueSummaryVO base, ProjectData data) {
-        OverviewVO.Headline h = ProgressCalculator.overview(data, EVERYTHING, 0).headline();
+    /** 头条会点名任务，按查看人的可见范围重新生成 */
+    private static IssueSummaryVO liveSummary(IssueSummaryVO base, ProjectData data, Viewer viewer) {
+        OverviewVO.Headline h = ProgressCalculator.overview(data, viewer, 0).headline();
         return new IssueSummaryVO(
                 base.issueNo(), base.issueDate(), h.title(), h.predictedEnd(), h.delayDays(), h.delayDays() > 0);
+    }
+
+    /** 往期列表不逐期解档：看不到全部任务的人只看不点名任务的头条 */
+    private static String neutralHeadline(DailyIssue row) {
+        if (row.getDelayDays() > 0) {
+            return "按关键路径动态重算，项目预计延期 " + row.getDelayDays() + " 天";
+        }
+        return NO_OVERDUE.equals(row.getHeadline()) ? NO_OVERDUE : "有任务逾期，项目工期暂未受影响";
     }
 
     private static LocalDate currentDate(Project p) {

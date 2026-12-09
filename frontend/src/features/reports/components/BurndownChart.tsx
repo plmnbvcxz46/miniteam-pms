@@ -1,4 +1,5 @@
-import { useId } from "react";
+import { useId, useMemo } from "react";
+import { EmptyState } from "../../../components/patterns/EmptyState";
 import type { Burndown } from "../../../shared/types/reports";
 import {
   BURNDOWN_VIEWBOX,
@@ -168,8 +169,10 @@ function BurndownEndMarkers({ model }: { model: BurndownModel }) {
 
 export default function BurndownChart({ burndown }: BurndownChartProps) {
   const maskPrefix = useId().replace(/:/g, "_");
-  const model = buildBurndownModel(burndown);
-  if (!model) return null;
+  const model = useMemo(() => buildBurndownModel(burndown), [burndown]);
+  if (!model) {
+    return <EmptyState variant="compact" description="暂无燃尽图数据" />;
+  }
 
   const maskIds = {
     plan: `${maskPrefix}_plan`,

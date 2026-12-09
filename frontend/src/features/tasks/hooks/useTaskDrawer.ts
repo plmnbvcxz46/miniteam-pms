@@ -1,13 +1,23 @@
-import { useEffect, useState, type FormEvent } from "react";
-import { workloadApi } from "../../../services/task";
-import type {
-  AssigneeCandidate,
-  TaskDetail,
-  TaskFormValues,
-} from "../../../shared/types/task";
+import { useState, type FormEvent } from "react";
+import type { TaskDetail, TaskFormValues } from "../../../shared/types/task";
 import { useAccess } from "../../../stores/access/useAccess";
 import { useIssue } from "../../../stores/issue/useIssue";
 import { getPredecessorOptions } from "../../../stores/task/utils";
+import {
+  addRequiredSkill,
+  EMPTY_TASK_ERRORS,
+  hasTaskErrors,
+  parseEstHours,
+  parsePlanDays,
+  validateTaskForm,
+  type TaskFormErrors,
+} from "../taskForm";
+import { buildPriorityProps, buildScheduleProps } from "./taskDrawerProps";
+import {
+  usePriorityState,
+  useScheduleState,
+  useWorkloadCandidates,
+} from "./useTaskDrawerFields";
 
 interface UseTaskDrawerParams {
   taskId: number | null;
@@ -15,130 +25,139 @@ interface UseTaskDrawerParams {
   onSubmit: (values: TaskFormValues) => Promise<void>;
 }
 
-function useWorkloadCandidates(projectId: number | null): AssigneeCandidate[] {
-  const [candidates, setCandidates] = useState<AssigneeCandidate[]>([]);
-  useEffect(() => {
-    if (projectId === null) return;
-    let alive = true;
-    workloadApi
-      .get(projectId)
-      .then((data) => {
-        if (!alive) return;
-        setCandidates(
-          data.members.map((item) => ({
-            user: item.user,
-            skillTags: item.skillTags ?? [],
-            load: item.loadHours,
-            capacity: item.capacity,
-          })),
-        );
-      })
-      .catch(() => undefined);
-    return () => {
-      alive = false;
-    };
-  }, [projectId]);
-  return candidates;
-}
-
-function validateTaskForm(input: {
-  title: string;
-  planDays: string;
-}): { title: string; schedule: string } {
-  const trimmedTitle = input.title.trim();
-  let title = "";
-  if (!trimmedTitle) title = "填写任务名称后才能保存";
-  else if (trimmedTitle.length > 128) title = "任务名称不能超过 128 个字";
-
-  const days = parseInt(input.planDays, 10);
-  const schedule =
-    !Number.isInteger(days) || days < 1 || days > 365
-      ? "做几个工作日要填 1 到 365 的整数"
-      : "";
-
-  return { title, schedule };
-}
-
 export function useTaskDrawer({
   taskId,
   tasks,
   onSubmit,
 }: UseTaskDrawerParams) {
-  const task = taskId === null ? null : tasks[taskId];
-  const { currentProject } = useAccess();
-  const { today } = useIssue();
+  const task = taskId === null ? null : (tasks[taskId] ?? null);
+  const { currentProject, permissions, isArchived } = useAccess();
+  const { today, isPast } = useIssue();
+  const canEditSchedule = permissions.canEditSchedule && !isPast && !isArchived;
   const candidates = useWorkloadCandidates(currentProject?.id ?? null);
+  const schedule = useScheduleState(task, today, canEditSchedule);
+  const priority = usePriorityState(task);
 
   const [title, setTitle] = useState(task?.title ?? "");
   const [assigneeId, setAssigneeId] = useState<number | null>(
     task?.assignee?.id ?? null,
   );
-  const [planStart, setPlanStart] = useState(task?.planStart ?? today);
-  const [planDays, setPlanDays] = useState(String(task?.planDays ?? 2));
-  const [predecessorIds, setPredecessorIds] = useState<number[]>(
-    task?.predecessors.map((dep) => dep.task.id) ?? [],
-  );
   const [description, setDescription] = useState(task?.description ?? "");
-  const [errors, setErrors] = useState({ title: "", schedule: "" });
+  const [errors, setErrors] = useState<TaskFormErrors>(EMPTY_TASK_ERRORS);
   const [submitError, setSubmitError] = useState("");
   const [submitting, setSubmitting] = useState(false);
 
+  const clearError = (...keys: Array<keyof TaskFormErrors>) =>
+    setErrors((prev) => {
+      if (!keys.some((k) => prev[k])) return prev;
+      const next = { ...prev };
+      for (const k of keys) next[k] = "";
+      return next;
+    });
+
+  const handleAddSkill = () => {
+    const result = addRequiredSkill(priority.requiredSkills, priority.skillInput);
+    priority.setRequiredSkills(result.tags);
+    setErrors((prev) => ({ ...prev, skills: result.error }));
+    if (!result.error) priority.setSkillInput("");
+  };
+
+  const fields = { errors, clearError };
+  const predecessorOptions = getPredecessorOptions(tasks, task);
+
   const handleSubmit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    const nextErrors = validateTaskForm({ title, planDays });
-    if (nextErrors.title || nextErrors.schedule) {
-      setErrors(nextErrors);
-      return;
+    const result = collectTaskValues({ task, title, description, assigneeId, priority, schedule, canEditSchedule });
+    if (!result.ok) return setErrors(result.errors);
+    if (priority.skillInput.trim()) {
+      priority.setRequiredSkills(result.values.requiredSkills);
+      priority.setSkillInput("");
     }
-
     setSubmitError("");
     setSubmitting(true);
     try {
-      await onSubmit({
-        title: title.trim(),
-        description: description.trim(),
-        assigneeId,
-        planStart: planStart || today,
-        planDays: parseInt(planDays, 10),
-        predecessorIds,
-      });
+      await onSubmit(result.values);
     } catch (err) {
-      setSubmitError(
-        err instanceof Error ? err.message : "保存失败，请稍后再试",
-      );
+      setSubmitError(err instanceof Error ? err.message : "保存失败，请稍后再试");
       setSubmitting(false);
     }
   };
 
   return {
     isEdit: Boolean(task),
+    canEditSchedule,
     candidates,
-    predecessorOptions: getPredecessorOptions(tasks, task),
+    predecessorOptions,
     title,
     assigneeId,
-    planStart,
-    planDays,
-    predecessorIds,
     description,
-    titleError: errors.title,
-    scheduleError: errors.schedule,
+    errors,
     submitError,
     submitting,
-    handleTitleChange: (next: string) => {
-      setTitle(next);
-      setErrors((prev) => ({ ...prev, title: "" }));
-    },
+    handleTitleChange: (next: string) => (setTitle(next), clearError("title")),
     setAssigneeId,
-    handlePlanStartChange: (next: string) => {
-      setPlanStart(next);
-      setErrors((prev) => ({ ...prev, schedule: "" }));
-    },
-    handlePlanDaysChange: (next: string) => {
-      setPlanDays(next);
-      setErrors((prev) => ({ ...prev, schedule: "" }));
-    },
-    setPredecessorIds,
-    setDescription,
+    handleDescriptionChange: (next: string) => (setDescription(next), clearError("description")),
     handleSubmit,
+    priorityProps: buildPriorityProps(priority, fields, {
+      isEdit: Boolean(task),
+      canEditSchedule,
+      planDays: schedule.planDays,
+      onAddSkill: handleAddSkill,
+    }),
+    scheduleProps: buildScheduleProps(schedule, fields, { canEditSchedule, predecessorOptions }),
+  };
+}
+
+interface CollectInput {
+  task: TaskDetail | null;
+  title: string;
+  description: string;
+  assigneeId: number | null;
+  priority: ReturnType<typeof usePriorityState>;
+  schedule: ReturnType<typeof useScheduleState>;
+  canEditSchedule: boolean;
+}
+
+/** 校验表单并整理成提交值；输入框里还没按回车的技能也一并收进来 */
+function collectTaskValues({
+  task,
+  title,
+  description,
+  assigneeId,
+  priority,
+  schedule,
+  canEditSchedule,
+}: CollectInput): { ok: true; values: TaskFormValues } | { ok: false; errors: TaskFormErrors } {
+  const pendingSkill = addRequiredSkill(priority.requiredSkills, priority.skillInput);
+  const requiredSkills = pendingSkill.tags;
+  const errors = validateTaskForm({
+    title,
+    description,
+    planStart: schedule.planStart,
+    planDays: schedule.planDays,
+    dueDate: schedule.dueDate,
+    estHours: priority.estHours,
+    requiredSkills,
+    isEdit: Boolean(task),
+    canEditSchedule,
+  });
+  if (pendingSkill.error) errors.skills = pendingSkill.error;
+  if (hasTaskErrors(errors)) return { ok: false, errors };
+  return {
+    ok: true,
+    values: {
+      title: title.trim(),
+      description: description.trim(),
+      assigneeId,
+      importance: priority.importance,
+      urgency: priority.urgency,
+      estHours: parseEstHours(priority.estHours, Boolean(task)).value,
+      requiredSkills,
+      planStart: schedule.planStart,
+      planDays: canEditSchedule ? (parsePlanDays(schedule.planDays) ?? 1) : (task?.planDays ?? 1),
+      dueDate: schedule.dueDate,
+      dueDateDirty: schedule.dueDateManual,
+      predecessorIds: schedule.predecessorIds,
+    },
   };
 }

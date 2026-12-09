@@ -24,6 +24,7 @@ import org.miniteam.pms.project.mapper.ProjectMapper;
 import org.miniteam.pms.system.service.OperationLogService;
 import org.miniteam.pms.task.mapper.TaskMapper;
 import org.miniteam.pms.user.dto.UserBriefVO;
+import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -157,6 +158,8 @@ public class ProjectService {
     public void delete(Long projectId) {
         ProjectContext ctx = access.require(projectId);
         ctx.requirePm();
+        // 锁住项目行，避免检查为空后又有人并发建了任务或文档
+        taskMapper.lockProject(projectId);
         int tasks = taskMapper.listByProject(projectId).size();
         if (tasks > 0) {
             throw new BusinessException(ResultCode.CONFLICT, "项目里还有 " + tasks + " 个任务，先删除任务再删项目");
@@ -172,7 +175,11 @@ public class ProjectService {
                 projectId,
                 "DELETE",
                 ctx.user().realName() + " 删除了项目「" + ctx.project().getName() + "」");
-        projectMapper.delete(projectId);
+        try {
+            projectMapper.delete(projectId);
+        } catch (DataIntegrityViolationException e) {
+            throw new BusinessException(ResultCode.CONFLICT, "项目里还有关联数据，暂时不能删除");
+        }
     }
 
     private ProjectSummaryVO toSummary(Project p, LocalDate today) {

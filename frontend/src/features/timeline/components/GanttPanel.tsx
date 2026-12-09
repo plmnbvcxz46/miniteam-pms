@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react";
+import { EmptyState } from "../../../components/patterns/EmptyState";
 import { Legend, type LegendItem } from "../../../components/patterns/Legend";
 import { Panel } from "../../../components/patterns/Panel";
 import type { Activity } from "../../../shared/types/global";
@@ -123,35 +124,41 @@ export default function GanttPanel({
       className={styles.panel}
       headerRight={<GanttHeaderRight forecast={forecast} />}
     >
-      <div className={styles.scrollArea} ref={scrollRef}>
-        <div className={styles.chart} style={{ width: NAME_WIDTH + width }}>
-          <div className={styles.head}>
-            <span className={styles.gutter} style={{ width: NAME_WIDTH }} />
-            <GanttAxis
+      {tasks.length === 0 ? (
+        <div className={styles.empty}>
+          <EmptyState variant="compact" description="还没有排期的任务" />
+        </div>
+      ) : (
+        <div className={styles.scrollArea} ref={scrollRef}>
+          <div className={styles.chart} style={{ width: NAME_WIDTH + width }}>
+            <div className={styles.head}>
+              <span className={styles.gutter} style={{ width: NAME_WIDTH }} />
+              <GanttAxis
+                range={range}
+                width={width}
+                today={today}
+                showDays={scale === "week"}
+              />
+              {scale !== "week" && <GanttFlagStrip flags={flags} inHead />}
+            </div>
+            {scale === "week" && <GanttFlagStrip flags={flags} />}
+
+            <GanttBody
+              tasks={tasks}
+              activityMap={activityMap}
+              cpm={cpm}
+              forecast={forecast}
               range={range}
               width={width}
+              nameWidth={NAME_WIDTH}
               today={today}
-              showDays={scale === "week"}
+              hover={hover}
+              onHover={setHover}
+              onOpenTask={onOpenTask}
             />
-            {scale !== "week" && <GanttFlagStrip flags={flags} inHead />}
           </div>
-          {scale === "week" && <GanttFlagStrip flags={flags} />}
-
-          <GanttBody
-            tasks={tasks}
-            activityMap={activityMap}
-            cpm={cpm}
-            forecast={forecast}
-            range={range}
-            width={width}
-            nameWidth={NAME_WIDTH}
-            today={today}
-            hover={hover}
-            onHover={setHover}
-            onOpenTask={onOpenTask}
-          />
         </div>
-      </div>
+      )}
     </Panel>
   );
 }

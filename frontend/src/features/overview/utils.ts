@@ -6,7 +6,7 @@ import {
   type AxisRange,
   dayEnd,
   formatDayLabel,
-  formatWeekNo,
+  formatWeekRangeLabel,
   getAxisTicks,
   getTotalWeeks,
   getWeekIndex,
@@ -22,7 +22,7 @@ export function formatKicker(
 ): string {
   const week = getWeekIndex(period.startDate, today);
   const weeks = getTotalWeeks(period.startDate, period.planEnd);
-  return `第 ${formatWeekNo(week, weeks)} 周 · 已完成 ${stats.done} 项 · 待推进 ${stats.remaining} 项 · 逾期 ${stats.overdue} 项`;
+  return `${formatWeekRangeLabel(week, weeks)} · 已完成 ${stats.done} 项 · 待推进 ${stats.remaining} 项 · 逾期 ${stats.overdue} 项`;
 }
 
 export interface TodoRow {
