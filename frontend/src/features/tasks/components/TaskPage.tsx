@@ -24,7 +24,7 @@ function renderPastState(p: ReturnType<typeof useTaskPage>) {
     return (
       <PageState
         status="missing"
-        description="这一期没有存档，看不到当时的任务详情。"
+        description="这一期没有存档"
         action={backAction}
       />
     );
@@ -41,7 +41,7 @@ function renderPastState(p: ReturnType<typeof useTaskPage>) {
   return (
     <PageState
       status="empty"
-      description="这一期中找不到该任务，可能当时尚未创建或已无权查看。"
+      description="这一期没有这个任务"
       action={backAction}
     />
   );

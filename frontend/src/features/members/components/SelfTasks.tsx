@@ -106,7 +106,6 @@ export default function SelfTasks({ tasks, className }: SelfTasksProps) {
 
   return (
     <Panel
-      kicker="// TASKS"
       title="负责任务"
       headerRight={<span className={styles.total}>{tasks.length}</span>}
       className={className}

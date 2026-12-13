@@ -33,8 +33,8 @@ export default function DocumentDetail({
 }: DocumentDetailProps) {
   if (!doc) {
     return (
-      <Panel variant="flat" className={styles.emptyPanel}>
-        <EmptyState variant="compact" description="请选择一个文档查看详情" />
+      <Panel variant="plain" className={styles.emptyPanel}>
+        <EmptyState variant="compact" description="选择一个文档" />
       </Panel>
     );
   }

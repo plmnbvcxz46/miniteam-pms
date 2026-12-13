@@ -20,7 +20,7 @@ export default function SelfLog({ logs }: SelfLogProps) {
   }));
 
   return (
-    <Panel kicker="// LOGS" title="变更记录">
+    <Panel title="变更记录">
       <ActivityFeed
         items={items}
         surface="light"

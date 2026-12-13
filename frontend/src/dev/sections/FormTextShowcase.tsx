@@ -39,7 +39,6 @@ function InputShowcasePanel() {
     <section className={styles.panel}>
       <div className={styles.panelHead}>
         <div className={styles.panelHeading}>
-          <span className={styles.kicker}>// INPUT &amp; DATE ALIGNMENT</span>
           <h2 className={styles.panelTitle}>Input 输入框（含 type=&quot;date&quot; 外观对齐）</h2>
         </div>
         <p className={styles.panelNote}>underline / boxed × sm (30px) / md (34px) · 文本与日期输入等高齐平</p>
@@ -109,7 +108,6 @@ export function FormTextShowcase() {
       <section className={styles.panel}>
         <div className={styles.panelHead}>
           <div className={styles.panelHeading}>
-            <span className={styles.kicker}>// TEXTAREA</span>
             <h2 className={styles.panelTitle}>Textarea 多行文本域</h2>
           </div>
           <p className={styles.panelNote}>underline / boxed · 含 hover / focus-visible / invalid / readOnly / disabled</p>

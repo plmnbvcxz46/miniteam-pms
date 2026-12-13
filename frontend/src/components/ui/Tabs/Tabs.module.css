@@ -1,4 +1,4 @@
-/* 平铺报刊风方角标签页：基于 radix-ui Tabs，激活项墨底反白，键盘方向键漫游 */
+/* 标签页：基于 radix-ui Tabs，一组胶囊，当前项墨底白字，方向键漫游 */
 .root {
   display: flex;
   flex-direction: column;
@@ -8,9 +8,8 @@
 .list {
   display: flex;
   flex-wrap: wrap;
-  align-items: stretch;
-  border-bottom: var(--border-width-thin) solid var(--color-border-strong);
-  background-color: var(--color-surface);
+  align-items: center;
+  gap: var(--space-2);
 }
 
 .trigger {
@@ -19,18 +18,16 @@
   align-items: center;
   justify-content: center;
   gap: var(--space-1-5);
-  height: 36px;
+  height: 28px;
   padding: var(--space-0) var(--space-4);
-  font-family: var(--font-mono);
+  font-family: var(--font-sans);
   font-size: var(--font-size-xs);
   font-weight: var(--font-weight-semibold);
   line-height: var(--line-height-none);
-  letter-spacing: var(--letter-spacing-wide);
-  background-color: var(--color-surface);
+  background-color: transparent;
   color: var(--color-text);
-  border-width: 0;
-  border-right: var(--border-width-thin) solid var(--color-border-strong);
-  border-radius: var(--radius-none);
+  border: var(--border-width-hair) solid var(--color-border-strong);
+  border-radius: var(--radius-full);
   cursor: pointer;
   user-select: none;
   white-space: nowrap;
@@ -42,13 +39,12 @@
 .trigger:focus-visible {
   z-index: var(--z-sticky);
   outline: var(--focus-ring);
-  outline-offset: var(--focus-ring-offset-inset);
+  outline-offset: var(--focus-ring-offset);
 }
 
 .trigger[data-disabled] {
-  background-color: var(--color-bg-subtle);
   color: var(--color-text-faint);
-  border-right-color: var(--color-border);
+  border-color: var(--color-border);
   cursor: not-allowed;
 }
 

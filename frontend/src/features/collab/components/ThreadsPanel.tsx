@@ -25,9 +25,8 @@ export function ThreadsPanel({
 }: ThreadsPanelProps) {
   return (
     <Panel
-      variant="flat"
+      variant="plain"
       scrollable
-      kicker="// TOPICS"
       title="讨论话题"
       headerRight={
         <span className={styles.count}>{pad2(discussions.length)}</span>

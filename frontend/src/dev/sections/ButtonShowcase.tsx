@@ -14,17 +14,16 @@ import styles from "../UiShowcasePage.module.css";
 import widgetStyles from "./ShowcaseWidgets.module.css";
 
 const VARIANT_ROWS: { variant: ButtonVariant; label: string; usage: string }[] = [
-  { variant: "default", label: "默认操作", usage: "暖纸黑框，常规次要操作" },
-  { variant: "primary", label: "保存更改", usage: "墨黑反白，抽屉/常规主提交" },
-  { variant: "accent", label: "新建任务", usage: "信号橙重心，单视图尽量 ≤ 1 处" },
+  { variant: "default", label: "默认操作", usage: "描边胶囊，常规次要操作" },
+  { variant: "primary", label: "保存更改", usage: "深绿实底，每个视图的主操作" },
   { variant: "danger", label: "删除任务", usage: "高危触发，配合 AlertDialog 确认" },
   { variant: "dashed", label: "+ 添加条目", usage: "虚线框，看板列尾/附加入口" },
   { variant: "link", label: "查看详情", usage: "下划线行内文字操作（继承上下文排版）" },
 ];
 
 const SIZE_LIST: { size: ButtonSize; label: string; heightNote: string }[] = [
-  { size: "sm", label: "小号 sm", heightNote: "30px" },
-  { size: "md", label: "默认 md", heightNote: "34px" },
+  { size: "sm", label: "小号 sm", heightNote: "28px" },
+  { size: "md", label: "默认 md", heightNote: "32px" },
   { size: "lg", label: "大号 lg", heightNote: "40px" },
   { size: "icon", label: "×", heightNote: "40×40" },
 ];
@@ -64,7 +63,6 @@ function SpinnerAndMatrixSection() {
       <section className={styles.panel}>
         <div className={styles.panelHead}>
           <div className={styles.panelHeading}>
-            <span className={styles.kicker}>// SPINNER</span>
             <h2 className={styles.panelTitle}>Spinner 加载指示环</h2>
           </div>
           <p className={styles.panelNote}>纯 CSS 环、继承 currentColor、支持 label 无障碍播报</p>
@@ -85,7 +83,6 @@ function SpinnerAndMatrixSection() {
       <section className={styles.panel}>
         <div className={styles.panelHead}>
           <div className={styles.panelHeading}>
-            <span className={styles.kicker}>// BUTTON MATRIX</span>
             <h2 className={styles.panelTitle}>Button 全变体与全状态</h2>
           </div>
           <p className={styles.panelNote}>悬停、按下（:active）或按 Tab（:focus-visible）验收交互反馈</p>
@@ -121,7 +118,7 @@ export function ButtonShowcase() {
 
       <section className={styles.panel}>
         <div className={styles.panelHead}>
-          <div className={styles.panelHeading}><span className={styles.kicker}>// SIZES &amp; ICONS</span><h2 className={styles.panelTitle}>尺寸档位、图标与撑满布局</h2></div>
+          <div className={styles.panelHeading}><h2 className={styles.panelTitle}>尺寸档位、图标与撑满布局</h2></div>
           <p className={styles.panelNote}>sm (30) / md (34) / lg (40) / icon (40×40)</p>
         </div>
         <div className={styles.row}>
@@ -139,7 +136,7 @@ export function ButtonShowcase() {
 
       <section className={styles.panel}>
         <div className={styles.panelHead}>
-          <div className={styles.panelHeading}><span className={styles.kicker}>// INTERACTIVE SANDBOX</span><h2 className={styles.panelTitle}>实时状态切换与防连点验证</h2></div>
+          <div className={styles.panelHeading}><h2 className={styles.panelTitle}>实时状态切换与防连点验证</h2></div>
           <p className={styles.panelNote}>切换 loading 验证宽高零抖动及点击拦截</p>
         </div>
         <div className={styles.sandboxControls}>
@@ -149,9 +146,9 @@ export function ButtonShowcase() {
           <span className={widgetStyles.counter}>有效触发次数：<span className={widgetStyles.counterValue}>{clickCount}</span></span>
         </div>
         <div className={styles.row}>
-          {(["accent", "primary", "default", "danger"] as const).map((v) => (
+          {(["primary", "default", "danger"] as const).map((v) => (
             <Button key={v} variant={v} loading={sandboxLoading} disabled={sandboxDisabled} leadingIcon={v === "primary" ? <PlusIcon /> : undefined} onClick={() => setClickCount((c) => c + 1)}>
-              {v === "accent" ? "提交当前操作" : v === "primary" ? "保存并继续" : v === "default" ? "取消并返回" : "确认删除"}
+              {v === "primary" ? "保存并继续" : v === "default" ? "取消并返回" : "确认删除"}
             </Button>
           ))}
         </div>

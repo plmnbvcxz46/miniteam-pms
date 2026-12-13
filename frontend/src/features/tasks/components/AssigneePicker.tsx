@@ -161,7 +161,7 @@ export default function AssigneePicker({
         onChange={onQueryChange}
         labelId={labelId}
         placeholder="技能 / 姓名，空格分隔，+必含 -排除"
-        headWord="TEAM"
+        headWord="成员"
         count={searching ? `${matchedCount}/${rows.length}` : rows.length}
         emptyText="项目里还没有成员"
         getInitialActive={getInitialActive}

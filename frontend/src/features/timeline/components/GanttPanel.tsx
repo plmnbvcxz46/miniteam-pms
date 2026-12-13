@@ -4,7 +4,8 @@ import { Legend, type LegendItem } from "../../../components/patterns/Legend";
 import { Panel } from "../../../components/patterns/Panel";
 import type { Activity } from "../../../shared/types/global";
 import type { TaskDetail } from "../../../shared/types/task";
-import { formatDayLabel, type AxisRange } from "../../../shared/utils/date";
+import { taskToneLabel } from "../../../shared/constants/task";
+import type { AxisRange } from "../../../shared/utils/date";
 import type { TimelineScale } from "../hooks/useTimelinePage";
 import {
   computeGanttFlags,
@@ -17,15 +18,14 @@ import GanttBody from "./GanttBody";
 import { type DepHover } from "./GanttDeps";
 import styles from "./GanttPanel.module.css";
 
-const NAME_WIDTH = 170;
+const NAME_WIDTH = 180;
+/** 右侧头像列 */
+const OWNER_WIDTH = 48;
 const MIN_DAY_WIDTH: Record<TimelineScale, number> = { week: 36, month: 16 };
 
-const GANTT_LEGENDS: readonly LegendItem[] = [
-  { key: "inProgress", label: "已进行", swatch: "solid" },
-  { key: "planned", label: "计划", swatch: "outline" },
-  { key: "done", label: "已完成", swatch: "dashed" },
-  { key: "blocked", label: "阻塞 / 逾期", swatch: "striped" },
-];
+const GANTT_LEGENDS: readonly LegendItem[] = (
+  ["late", "doing", "todo", "wait", "done"] as const
+).map((status) => ({ key: status, label: taskToneLabel[status], status }));
 
 interface GanttPanelProps {
   tasks: TaskDetail[];
@@ -36,25 +36,6 @@ interface GanttPanelProps {
   today: string;
   scale: TimelineScale;
   onOpenTask: (taskId: number) => void;
-}
-
-function GanttHeaderRight({ forecast }: { forecast: TimelineForecast }) {
-  const late = forecast.delayDays > 0;
-  return (
-    <div className={styles.headerMeta}>
-      <Legend items={GANTT_LEGENDS} />
-      <div className={styles.pred}>
-        <span className={styles.predLabel}>
-          预测完成
-          <br />
-          {late ? `晚 ${forecast.delayDays} 天` : "按时"}
-        </span>
-        <b className={styles.predDate} data-late={late ? "true" : undefined}>
-          {formatDayLabel(forecast.predictedEnd)}
-        </b>
-      </div>
-    </div>
-  );
 }
 
 function GanttFlagStrip({
@@ -105,7 +86,7 @@ export default function GanttPanel({
   const days = range.end - range.start;
   const dayWidth = Math.max(
     MIN_DAY_WIDTH[scale],
-    (available - NAME_WIDTH) / days,
+    (available - NAME_WIDTH - OWNER_WIDTH) / days,
   );
   const width = Math.floor(dayWidth * days);
   const flags = computeGanttFlags({
@@ -118,11 +99,10 @@ export default function GanttPanel({
 
   return (
     <Panel
-      variant="flat"
-      kicker="// SCHEDULE"
-      title="依赖排期"
+      variant="plain"
+      title="任务"
       className={styles.panel}
-      headerRight={<GanttHeaderRight forecast={forecast} />}
+      headerRight={<Legend items={GANTT_LEGENDS} />}
     >
       {tasks.length === 0 ? (
         <div className={styles.empty}>
@@ -130,7 +110,7 @@ export default function GanttPanel({
         </div>
       ) : (
         <div className={styles.scrollArea} ref={scrollRef}>
-          <div className={styles.chart} style={{ width: NAME_WIDTH + width }}>
+          <div className={styles.chart} style={{ width: NAME_WIDTH + width + OWNER_WIDTH }}>
             <div className={styles.head}>
               <span className={styles.gutter} style={{ width: NAME_WIDTH }} />
               <GanttAxis

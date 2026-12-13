@@ -1,19 +1,19 @@
-/* 通用暖纸硬阴影浮层：基于 radix-ui Popover，Portal 碰撞避让 + Esc/外部点击关闭 */
+/* 通用浮层（白底圆角，浮层阴影）：基于 radix-ui Popover，Portal 碰撞避让 + Esc/外部点击关闭 */
 .trigger {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: var(--space-1-5);
-  height: 34px;
+  height: 32px;
   padding: var(--space-0) var(--space-3);
-  font-family: var(--font-mono);
+  font-family: var(--font-sans);
   font-size: var(--font-size-xs);
   font-weight: var(--font-weight-semibold);
   line-height: var(--line-height-none);
-  background-color: var(--color-surface);
+  background-color: transparent;
   color: var(--color-text);
-  border: var(--border-width-thin) solid var(--color-border-strong);
-  border-radius: var(--radius-none);
+  border: var(--border-width-hair) solid var(--color-border-strong);
+  border-radius: var(--radius-full);
   cursor: pointer;
   transition-property: background-color, border-color, color;
   transition-duration: var(--duration-fast);
@@ -29,9 +29,6 @@
   background-color: var(--color-bg-subtle);
 }
 
-.trigger:active:not(:disabled) {
-  transform: translate(1px, 1px);
-}
 
 .trigger[data-state="open"] {
   border-color: var(--color-accent);
@@ -42,11 +39,11 @@
   z-index: var(--z-floating);
   min-width: 220px;
   padding: var(--space-3);
-  background-color: var(--color-surface);
+  background-color: var(--color-surface-raised);
   color: var(--color-text);
-  border: var(--border-width-thin) solid var(--color-border-strong);
-  border-radius: var(--radius-none);
-  box-shadow: var(--shadow-md);
+  border: var(--border-width-hair) solid var(--color-border);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-float);
   outline: none;
 }
 

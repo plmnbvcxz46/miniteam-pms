@@ -26,9 +26,10 @@ function DemoSeparator(props: SeparatorProps) {
 }
 
 const PROGRESS_VARIANT_NOTE: Record<ProgressVariant, string> = {
-  solid: "solid（单轨进度条 + 阈值上限线 / 斜纹预警）",
-  dual: "dual（单轨双层叠加：时间斜纹 + 完成率实底）",
-  segmented: "segmented（按周/按期分段格子：past 墨底 / today 信号橙空心粗框 / future 纸底）",
+  bar: "bar（4px 细条，可带上限线）",
+  stack: "stack（数量构成：墨黑 / 深绿 / 白底描边）",
+  segmented: "segmented（按周格子：已过墨色，本周深绿描边）",
+  dual: "dual（时间浅灰绿 + 完成深绿）",
 };
 
 const WARNING_PROGRESS_TONE: ProgressTone = "warning";
@@ -46,10 +47,9 @@ const WEEK_SEGMENTS: ProgressSegment[] = [
 ];
 
 const SEPARATOR_VARIANTS: { variant: SeparatorVariant; label: string }[] = [
-  { variant: "single", label: "single（1.5px 墨色单实线）" },
-  { variant: "double", label: "double（2px+1.5px 抽屉/分区双线）" },
-  { variant: "masthead", label: "masthead（报刊页头 5px+1.5px 粗细双横线）" },
-  { variant: "dashed", label: "dashed（1px 墨色虚线分割）" },
+  { variant: "hair", label: "hair（1px 浅色细线）" },
+  { variant: "rule", label: "rule（2px 墨线，区块标题下方）" },
+  { variant: "dashed", label: "dashed（1px 浅色虚线）" },
 ];
 
 const VERTICAL_ORIENTATION: SeparatorOrientation = "vertical";
@@ -59,20 +59,19 @@ function ProgressShowcasePanel() {
     <section className={styles.panel}>
       <div className={styles.panelHead}>
         <div className={styles.panelHeading}>
-          <span className={styles.kicker}>// PROGRESS · RADIX UI</span>
-          <h2 className={styles.panelTitle}>Progress 进度条原语（solid / dual / segmented）</h2>
+          <h2 className={styles.panelTitle}>Progress 进度条（bar / stack / segmented / dual）</h2>
         </div>
         <p className={styles.panelNote}>具备完整 aria-valuemin / aria-valuemax / aria-valuenow 无障碍属性</p>
       </div>
 
       <div className={styles.fieldStack}>
         <div className={styles.formCell}>
-          <span className={styles.code}>{PROGRESS_VARIANT_NOTE.solid} · 常态（64% / 阈值线 80%）</span>
-          <DemoProgress variant="solid" value={64} thresholdPercent={80} aria-label="常规成员负载 64%" />
+          <span className={styles.code}>{PROGRESS_VARIANT_NOTE.bar} · 常态（64% / 阈值线 80%）</span>
+          <DemoProgress variant="bar" value={64} thresholdPercent={80} aria-label="常规成员负载 64%" />
         </div>
         <div className={styles.formCell}>
-          <span className={styles.code}>solid · 超载预警（92% · warning + 斜纹 + 80% 满载线）</span>
-          <DemoProgress variant="solid" tone={WARNING_PROGRESS_TONE} striped value={92} thresholdPercent={80} aria-label="超载成员负载 92%" />
+          <span className={styles.code}>bar · 超载预警（92% · warning + 斜纹 + 80% 满载线）</span>
+          <DemoProgress variant="bar" tone={WARNING_PROGRESS_TONE} striped value={92} thresholdPercent={80} aria-label="超载成员负载 92%" />
         </div>
         <div className={styles.formCell}>
           <span className={styles.code}>{PROGRESS_VARIANT_NOTE.dual}（浅底 · 时间 70% vs 完成 58%）</span>
@@ -115,7 +114,6 @@ function SeparatorShowcasePanel() {
     <section className={styles.panel}>
       <div className={styles.panelHead}>
         <div className={styles.panelHeading}>
-          <span className={styles.kicker}>// SEPARATOR · RADIX UI</span>
           <h2 className={styles.panelTitle}>Separator 报刊分割线（single / double / masthead / dashed）</h2>
         </div>
         <p className={styles.panelNote}>支持 horizontal（水平）与 vertical（垂直）双方向及 decorative 无障碍语义</p>
@@ -133,12 +131,10 @@ function SeparatorShowcasePanel() {
       <div className={styles.row}>
         <span className={styles.code}>vertical 垂直分割：</span>
         <span className={styles.desc}>第 32 期</span>
-        <DemoSeparator variant="single" orientation={VERTICAL_ORIENTATION} decorative={false} />
+        <DemoSeparator variant="hair" orientation={VERTICAL_ORIENTATION} decorative={false} />
         <span className={styles.desc}>2026-11-22</span>
-        <DemoSeparator variant="double" orientation={VERTICAL_ORIENTATION} />
+        <DemoSeparator variant="rule" orientation={VERTICAL_ORIENTATION} />
         <span className={styles.desc}>剩余 6 天</span>
-        <DemoSeparator variant="masthead" orientation={VERTICAL_ORIENTATION} />
-        <span className={styles.desc}>正常</span>
         <DemoSeparator variant="dashed" orientation={VERTICAL_ORIENTATION} />
         <span className={styles.desc}>完成率 58%</span>
       </div>

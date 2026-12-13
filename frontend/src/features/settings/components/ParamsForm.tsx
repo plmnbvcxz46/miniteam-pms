@@ -38,7 +38,7 @@ export function ParamsForm() {
 
   return (
     <div className={styles.panel}>
-      <SettingsBlock kicker="WEIGHTS">
+      <SettingsBlock title="权重">
         {form.weightConfigs.map((config) => (
           <NumberField
             key={config.key}
@@ -62,7 +62,7 @@ export function ParamsForm() {
           onChange={(v) => form.set("priority.alpha", v)}
         />
       </SettingsBlock>
-      <SettingsBlock kicker="DEFAULTS">
+      <SettingsBlock title="默认值">
         <NumberField
           label="今日待办条数"
           unit="条"

@@ -91,7 +91,7 @@ function ActivityFeedDemo() {
 
   return (
     <div className={demoStyles.feedGrid}>
-      <Panel kicker="// LOGS" title="ActivityFeed · 浅面双列截断">
+      <Panel title="ActivityFeed · 浅面双列截断">
         <ActivityFeed
           items={LIGHT_ITEMS}
           surface="light"
@@ -101,10 +101,10 @@ function ActivityFeedDemo() {
         />
       </Panel>
 
-      <Panel variant="flat" kicker="// ACTIVITY" title="ActivityFeed · 深面可选中">
+      <Panel variant="plain" title="ActivityFeed · 深面可选中">
         <ActivityFeed
           items={DARK_ITEMS}
-          surface="dark"
+          surface="inverse"
           activeId={activeId}
           onSelect={setActiveId}
           className={demoStyles.darkFeed}
@@ -119,7 +119,6 @@ export function MemberPatternsShowcase() {
     <section className={styles.panel}>
       <div className={styles.panelHead}>
         <div className={styles.panelHeading}>
-          <span className={styles.kicker}>// PATTERNS · MEMBERS</span>
           <h2 className={styles.panelTitle}>ListRow 与 ActivityFeed</h2>
         </div>
         <p className={styles.panelNote}>

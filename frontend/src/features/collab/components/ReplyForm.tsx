@@ -20,7 +20,7 @@ const EMPTY_VALUE: MentionValue = { text: "", mentions: [], documents: [] };
 export function ReplyForm({
   mentionUsers,
   taskDocuments,
-  placeholder = "写回复，@ 可提及成员和任务下的文件",
+  placeholder = "回复，@ 提及成员或文件",
   initialValue,
   onSend,
 }: ReplyFormProps) {

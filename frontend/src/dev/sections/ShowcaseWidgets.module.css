@@ -13,7 +13,7 @@
 }
 
 .matrix th {
-  font-family: var(--font-mono);
+  font-family: var(--font-sans);
   font-size: var(--font-size-2xs);
   font-weight: var(--font-weight-semibold);
   letter-spacing: var(--letter-spacing-wide);
@@ -36,14 +36,14 @@
 
 .counter {
   margin-left: auto;
-  font-family: var(--font-mono);
+  font-family: var(--font-sans);
   font-size: var(--font-size-xs);
   color: var(--color-text-muted);
 }
 
 .counterValue {
-  font-weight: var(--font-weight-heavy);
-  color: var(--color-accent-text);
+  font-weight: var(--font-weight-bold);
+  color: var(--color-accent);
 }
 
 .spinnerDemoItem,
@@ -58,7 +58,7 @@
 }
 
 .spinnerDemoAccent {
-  color: var(--color-accent-text);
+  color: var(--color-accent);
   border-color: var(--color-accent);
 }
 

@@ -49,7 +49,7 @@ export default function TaskHeader({
         </div>
       }
       title={task.title}
-      subtitle={
+      meta={
         <span className={styles.meta}>
           <span className={styles.status}>
             <StatusKey status={task.status} />

@@ -5,7 +5,6 @@ import styles from "./Button.module.css";
 export type ButtonVariant =
   | "default"
   | "primary"
-  | "accent"
   | "danger"
   | "dashed"
   | "link";
@@ -13,9 +12,9 @@ export type ButtonVariant =
 export type ButtonSize = "sm" | "md" | "lg" | "icon";
 
 export interface ButtonProps extends ComponentPropsWithRef<"button"> {
-  /** 视觉变体：默认 default（暖纸黑框） */
+  /** 视觉变体：默认 default（描边胶囊） */
   variant?: ButtonVariant;
-  /** 尺寸档位：默认 md（34px） */
+  /** 尺寸档位：默认 md（32px） */
   size?: ButtonSize;
   /** 加载中：禁用点击、显示居中指示环并保持按钮宽高零抖动 */
   loading?: boolean;

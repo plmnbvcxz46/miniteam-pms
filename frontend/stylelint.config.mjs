@@ -35,7 +35,7 @@ export default {
       files: ["src/styles/tokens/components.css"],
       rules: {
         "declaration-property-value-disallowed-list": {
-          "/.*/": [/var\(--(?:gray|signal)-/],
+          "/.*/": [/var\(--(?:gray|green|red)-/],
         },
       },
     },
@@ -49,9 +49,9 @@ export default {
         "src/dev/**/*.module.css",
       ],
       rules: {
-        // 严禁直接引用 Level 1 原始色板 --gray-* / --signal-*
+        // 严禁直接引用 Level 1 原始色板 --gray-* / --green-* / --red-*
         "declaration-property-value-disallowed-list": {
-          "/.*/": [/var\(--(?:gray|signal)-/],
+          "/.*/": [/var\(--(?:gray|green|red)-/],
         },
         // 严禁硬编码颜色、间距、圆角、描边宽度、字号、字重、行高、阴影、动画时长、z-index
         "scale-unlimited/declaration-strict-value": [

@@ -90,7 +90,7 @@ function InviteMemberFields({
           onChange={form.handleKeywordChange}
           placeholder="输入姓名或账号搜索"
           ariaLabel="选择用户"
-          headWord="USERS"
+          headWord="用户"
           loading={form.searching}
           emptyText="没有可邀请的用户"
           renderItem={(u) => (
@@ -155,8 +155,7 @@ export default function InviteMemberDrawer({
     <FormDrawer
       open={isOpen}
       onOpenChange={handleOpenChange}
-      title="邀请"
-      accentTitle="成员"
+      title="邀请成员"
       submitLabel={form.submitting ? "邀请中…" : "确认邀请"}
       submitting={form.submitting}
       submitError={form.submitError || undefined}

@@ -32,13 +32,13 @@
 
 .flatRow {
   padding: var(--space-3) var(--space-4);
-  font-size: var(--font-size-sm);
+  font-size: var(--font-size-xs);
   border-bottom: var(--border-width-hair) solid var(--color-border);
 }
 
 .darkCopy {
   margin: var(--space-2) var(--space-0) var(--space-0);
-  font-size: var(--font-size-sm);
+  font-size: var(--font-size-xs);
   color: var(--color-text-inverse-muted);
 }
 

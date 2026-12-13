@@ -38,7 +38,7 @@ function TaskChipsField({
     <Field
       label="关联任务"
       layout="vertical"
-      hint={lockTask ? "已锁定来自任务页的关联任务" : "可选，关联后可在讨论中直接 @ 该任务下的文件"}
+      hint={lockTask ? "已锁定来自任务页的关联任务" : "可选"}
     >
       <ToggleGroup
         type="single"
@@ -78,9 +78,7 @@ export function NewDiscussionDrawer({
     <FormDrawer
       open={open}
       onOpenChange={onOpenChange}
-      kicker="// NEW DISCUSSION"
-      title="发起"
-      accentTitle="讨论"
+      title="发起讨论"
       submitLabel={form.submitting ? "发起中…" : "发起讨论"}
       submitting={form.submitting}
       submitError={form.submitError || undefined}
@@ -96,7 +94,7 @@ export function NewDiscussionDrawer({
           variant="underline"
           value={form.title}
           maxLength={80}
-          placeholder="一句话说清要讨论什么（例如：首页瀑布流改版方案）"
+          placeholder="讨论主题"
           onChange={(e) => form.handleTitleChange(e.target.value)}
         />
       </Field>
@@ -113,7 +111,7 @@ export function NewDiscussionDrawer({
         required
         layout="vertical"
         error={form.contentError || undefined}
-        hint="输入 @ 可提及成员或关联任务下的文件 · Ctrl / Cmd + Enter 提交"
+        hint="Ctrl + Enter 发送"
       >
         <MentionInput
           variant="underline"
@@ -122,7 +120,7 @@ export function NewDiscussionDrawer({
           documents={form.documents}
           rows={4}
           invalid={Boolean(form.contentError)}
-          placeholder="描述问题背景、阻塞卡点或需要谁拍板……"
+          placeholder="内容，@ 提及成员或文件"
           onChange={(next: MentionValue) => form.handleContentChange(next)}
           onSubmitShortcut={() => submitBtnRef.current?.click()}
         />

@@ -27,10 +27,12 @@ export default function ProjectSwitch({
   const current = projects.find((p) => p.id === currentId) ?? null;
 
   return (
+    <>
+    <BrandMark className={styles.brand} />
     <ActionPopover
       open={open}
       onOpenChange={setOpen}
-      title="PROJECTS"
+      title="项目"
       meta={projects.length}
       width="sm"
       align="start"
@@ -40,7 +42,6 @@ export default function ProjectSwitch({
           type="button"
           aria-label="切换项目"
         >
-          <BrandMark size="sm" tone="inverse" />
           <span className={styles.projectName}>{current?.name ?? "没有项目"}</span>
           <svg
             width="12"
@@ -91,5 +92,6 @@ export default function ProjectSwitch({
         </button>
       ))}
     </ActionPopover>
+    </>
   );
 }

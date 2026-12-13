@@ -1,4 +1,4 @@
-/* 通知浮层列表项样式：左侧未读橙点、类型标签、标题与时间 */
+/* 通知浮层列表项样式：左侧未读圆点、类型标签、标题与时间 */
 .item {
   position: relative;
   display: grid;
@@ -25,11 +25,12 @@
   top: var(--space-4);
   width: 6px;
   height: 6px;
+  border-radius: var(--radius-full);
   background-color: var(--color-accent);
 }
 
 .type {
-  font-family: var(--font-mono);
+  font-family: var(--font-sans);
   font-size: var(--font-size-2xs);
   font-weight: var(--font-weight-semibold);
   letter-spacing: var(--letter-spacing-wide);
@@ -37,12 +38,12 @@
 }
 
 .type[data-risk="true"] {
-  color: var(--color-warning-text);
+  color: var(--color-accent);
 }
 
 .title {
   grid-column: 2 / 4;
-  font-size: var(--font-size-md);
+  font-size: var(--font-size-sm);
   font-weight: var(--font-weight-semibold);
   line-height: var(--line-height-normal);
   color: var(--color-text);
@@ -51,7 +52,7 @@
 .time {
   grid-column: 3;
   grid-row: 2;
-  font-family: var(--font-mono);
+  font-family: var(--font-sans);
   font-size: var(--font-size-2xs);
   color: var(--color-text-muted);
   white-space: nowrap;
@@ -59,7 +60,7 @@
 
 .content {
   grid-column: 2;
-  font-size: var(--font-size-sm);
+  font-size: var(--font-size-xs);
   line-height: var(--line-height-normal);
   color: var(--color-text-muted);
   display: -webkit-box;
@@ -73,7 +74,7 @@
 }
 
 .item .type[data-risk="true"] {
-  color: var(--color-warning-text);
+  color: var(--color-accent);
 }
 
 .item:not([data-unread="true"]) .title {

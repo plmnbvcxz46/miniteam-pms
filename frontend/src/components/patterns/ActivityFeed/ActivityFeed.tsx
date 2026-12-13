@@ -8,7 +8,7 @@ export interface ActivityFeedItem {
   title?: string;
 }
 
-export type ActivityFeedSurface = "light" | "dark";
+export type ActivityFeedSurface = "light" | "inverse";
 
 export interface ActivityFeedProps {
   items: readonly ActivityFeedItem[];

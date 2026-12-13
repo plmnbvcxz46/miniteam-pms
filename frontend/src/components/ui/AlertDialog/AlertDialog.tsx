@@ -11,8 +11,6 @@ export interface AlertDialogContentProps
     ComponentPropsWithRef<typeof RadixAlertDialog.Content>,
     "title" | "asChild" | "children"
   > {
-  /** 可选上方英文警示标（默认 // CONFIRM） */
-  kicker?: ReactNode;
   /** 弹窗标题（明确动词 + 对象，如“归档项目？”） */
   title: ReactNode;
   /** 后果说明文案 */
@@ -28,7 +26,6 @@ export interface AlertDialogContentProps
 }
 
 export function AlertDialogContent({
-  kicker = "// CONFIRM",
   title,
   description,
   cancelLabel = "取消",
@@ -60,7 +57,6 @@ export function AlertDialogContent({
         {...rest}
       >
         <div className={styles.header}>
-          <span className={styles.kicker}>{kicker}</span>
           <RadixAlertDialog.Title className={styles.title}>
             {title}
           </RadixAlertDialog.Title>

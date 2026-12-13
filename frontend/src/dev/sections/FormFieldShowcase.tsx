@@ -35,7 +35,6 @@ export function FormFieldShowcase() {
     <section className={styles.panel}>
       <div className={styles.panelHead}>
         <div className={styles.panelHeading}>
-          <span className={styles.kicker}>// FIELD · AUTO ARIA BINDING</span>
           <h2 className={styles.panelTitle}>Field 表单字段容器（与 6 类控件联动）</h2>
         </div>
         <p className={styles.panelNote}>useId() 自动打通 htmlFor / id / aria-invalid / aria-describedby，点标签可聚焦对应控件</p>

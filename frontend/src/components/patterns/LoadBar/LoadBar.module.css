@@ -1,12 +1,13 @@
-/* 工时负载轨道：detailed（带上限虚线与超载斜纹）与 compact（迷你单轨，供选择器复用） */
+/* 工时负载：4px 细条，上限处墨色短竖线，超出部分深绿；compact 供选择器复用 */
 .root {
   position: relative;
   width: 100%;
-  border-radius: var(--radius-none);
+  border-radius: var(--radius-full);
+  background-color: var(--color-border);
 }
 
 .root[data-variant="detailed"] {
-  height: 14px;
+  height: 4px;
 }
 
 .cap {
@@ -14,8 +15,8 @@
   z-index: var(--z-base);
   top: calc(var(--space-1) * -1);
   bottom: calc(var(--space-1) * -1);
-  border-left: var(--border-width-thin) dashed var(--color-border-strong);
-  margin-left: calc(var(--border-width-thin) / -2);
+  border-left: var(--border-width-thick) solid var(--color-border-strong);
+  margin-left: calc(var(--border-width-thick) / -2);
   pointer-events: none;
 }
 
@@ -29,27 +30,27 @@
 
 .fill {
   left: 0;
+  border-radius: var(--radius-full) 0 0 var(--radius-full);
   background-color: var(--color-surface-inverse);
 }
 
 .over {
-  border: var(--border-width-thin) solid var(--color-border-strong);
-  border-left: 0;
-  background-image: var(--comp-pattern-warn);
+  border-radius: 0 var(--radius-full) var(--radius-full) 0;
+  background-color: var(--color-accent);
 }
 
 .root[data-variant="compact"] {
-  height: 6px;
-  background-color: var(--color-bg-subtle);
+  height: 4px;
   overflow: hidden;
 }
 
 .compactFill {
   display: block;
   height: 100%;
+  border-radius: var(--radius-full);
   background-color: var(--color-surface-inverse);
 }
 
 .root[data-variant="compact"][data-over="true"] .compactFill {
-  background-color: var(--color-warning);
+  background-color: var(--color-accent);
 }

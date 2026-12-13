@@ -13,7 +13,7 @@ import {
   getTaskDocumentRefs,
   toBrief,
 } from "../utils/activityLink";
-import { formatCollabKicker } from "../utils/format";
+import { formatCollabSummary } from "../utils/format";
 import { useCollabActions, type FlashTarget } from "./useCollabActions";
 import { useCollabData, type CollabData } from "./useCollabData";
 import { useCollabJump } from "./useCollabJump";
@@ -59,11 +59,11 @@ function useCollabDerived(
         .length,
     [detailMap],
   );
-  const kicker = data.ready
-    ? formatCollabKicker(discussionList.length, todayCount, overdueCount)
-    : "正在加载…";
+  const summary = data.ready
+    ? formatCollabSummary(discussionList.length, todayCount, overdueCount)
+    : "";
 
-  return { mentionUsers, discussionList, detailMap, activityList, kicker };
+  return { mentionUsers, discussionList, detailMap, activityList, summary };
 }
 
 function useCollabSelection(
@@ -165,7 +165,7 @@ export function useCollabPage() {
     isArchived,
     readOnly,
     today,
-    kicker: derived.kicker,
+    summary: derived.summary,
     taskMap,
     mentionUsers: derived.mentionUsers,
     discussionList: derived.discussionList,

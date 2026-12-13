@@ -33,13 +33,13 @@
 
 .value {
   text-align: right;
-  font-family: var(--font-mono);
-  font-size: var(--font-size-sm);
-  font-weight: var(--font-weight-heavy);
+  font-family: var(--font-sans);
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-bold);
 }
 
 .value[data-late="true"] {
-  color: var(--color-warning-text);
+  color: var(--color-accent);
 }
 
 .bars {
@@ -68,5 +68,5 @@
 .bar[data-kind="over"] {
   bottom: 0;
   border-left: 0;
-  background-image: var(--comp-pattern-warn);
+  background-color: var(--comp-status-late-bg);
 }

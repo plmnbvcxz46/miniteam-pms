@@ -1,12 +1,11 @@
-/* 单/多选切换组：segmented（连体分段）与 chips（流式芯片），承接全站原 aria-pressed 切换按钮 */
+/* 单/多选切换组：一组胶囊，选中项墨底白字；segmented 用于页内切换，chips 用于表单多选 */
 .root {
   display: inline-flex;
   align-items: center;
 }
 
 .root[data-variant="segmented"] {
-  border: var(--border-width-thin) solid var(--color-border-strong);
-  background-color: var(--color-surface);
+  gap: var(--space-2);
 }
 
 .root[data-variant="chips"] {
@@ -22,12 +21,12 @@
   justify-content: center;
   gap: var(--space-1);
   margin: var(--space-0);
-  font-family: var(--font-mono);
+  font-family: var(--font-sans);
   font-size: var(--font-size-xs);
   font-weight: var(--font-weight-semibold);
   line-height: var(--line-height-none);
-  border-radius: var(--radius-none);
-  background-color: var(--color-surface);
+  border-radius: var(--radius-full);
+  background-color: transparent;
   color: var(--color-text);
   cursor: pointer;
   user-select: none;
@@ -72,26 +71,23 @@
 }
 
 .item:active:not([data-disabled]) {
-  transform: translate(1px, 1px);
+  background-color: var(--color-border);
 }
 
 /* ---------- 变体：segmented / chips ---------- */
 .root[data-variant="segmented"] .item {
-  height: 32px;
+  height: 28px;
   padding: var(--space-0) var(--space-3);
-  border-width: 0;
+  border: var(--border-width-hair) solid var(--color-border-strong);
 }
 
 .root[data-variant="chips"] .item {
-  height: 30px;
-  padding: var(--space-0) var(--space-2);
+  height: 28px;
+  padding: var(--space-0) var(--space-3);
   color: var(--color-text-muted);
-  border: var(--border-width-thin) solid var(--color-border);
+  border: var(--border-width-hair) solid var(--color-border);
 }
 
-.root[data-variant="segmented"] .item + .item {
-  border-left: var(--border-width-thin) solid var(--color-border-strong);
-}
 
 .root[data-variant="chips"] .item[data-state="on"] {
   border-color: var(--color-border-strong);

@@ -1,33 +1,28 @@
+/* 时间线一行：任务名（吸附左侧）| 任务条 | 头像；行间 1px 浅线 */
 .row {
   display: flex;
   align-items: center;
-  height: 40px;
-  border-bottom: var(--border-width-hair) dashed var(--color-border-strong);
-}
-
-.row[data-last="true"] {
-  border-bottom: var(--border-width-thick) solid var(--color-border-strong);
+  height: 34px;
+  border-bottom: var(--border-width-hair) solid var(--color-border);
 }
 
 .nameButton {
-  box-sizing: border-box;
-  appearance: none;
-  border: 0;
-  padding: var(--space-0) var(--space-2) var(--space-0) var(--space-4);
-  cursor: pointer;
   position: sticky;
   left: var(--space-0);
   z-index: var(--z-sticky);
-  width: var(--gantt-name-width);
-  flex-shrink: 0;
-  align-self: stretch;
+  box-sizing: border-box;
   display: flex;
-  flex-direction: column;
-  justify-content: center;
-  gap: var(--space-0-5);
+  flex-shrink: 0;
+  align-items: center;
+  align-self: stretch;
+  width: var(--gantt-name-width);
+  padding: var(--space-0) var(--space-3) var(--space-0) var(--space-0);
+  appearance: none;
+  border: 0;
   background-color: var(--color-surface);
   color: var(--color-text);
   text-align: left;
+  cursor: pointer;
 }
 
 .nameButton:focus-visible {
@@ -35,19 +30,29 @@
   outline-offset: var(--focus-ring-offset-inset);
 }
 
-.title,
-.meta {
-  align-self: flex-start;
-  max-width: 100%;
+.nameButton[data-tone="done"],
+.nameButton[data-tone="wait"] {
+  color: var(--color-text-muted);
+}
+
+.key {
+  flex-shrink: 0;
+  width: 14px;
+  font-size: var(--font-size-2xs);
 }
 
 .title {
-  font-weight: var(--font-weight-medium);
-  font-size: var(--font-size-md);
-  line-height: var(--line-height-tight);
-  white-space: nowrap;
+  min-width: 0;
   overflow: hidden;
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-regular);
+  line-height: var(--line-height-tight);
   text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.nameButton[data-tone="late"] .title {
+  font-weight: var(--font-weight-semibold);
 }
 
 .nameButton:hover .title {
@@ -55,22 +60,21 @@
   text-underline-offset: 4px;
 }
 
-.nameButton[data-critical="true"] .title {
-  font-weight: var(--font-weight-semibold);
-}
-
-.nameButton:not([data-critical="true"]) .title {
-  color: var(--color-text-muted);
-}
-
-.meta {
-  font-family: var(--font-mono);
-  font-size: var(--font-size-2xs);
-  color: var(--color-text-muted);
-}
-
 .lane {
   position: relative;
   flex-shrink: 0;
   height: 100%;
+}
+
+.owner {
+  position: sticky;
+  right: var(--space-0);
+  z-index: var(--z-sticky);
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  align-self: stretch;
+  justify-content: flex-end;
+  width: 48px;
+  background-color: var(--color-surface);
 }

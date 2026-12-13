@@ -44,13 +44,6 @@ export function useTimelinePage() {
     [tasks, forecast, today],
   );
 
-  const criticalCount = tasks.filter(
-    (task) => cpm?.rows[task.id]?.slack === 0,
-  ).length;
-  const kicker = cpm
-    ? `${tasks.length} 项任务 · ${criticalCount} 项在关键路径 · 总工期 ${cpm.total} 个工作日`
-    : "";
-
   return {
     today,
     scale,
@@ -63,7 +56,6 @@ export function useTimelinePage() {
     tasks,
     range,
     activityMap,
-    kicker,
     canEditTask,
     onCreateTask: canEditTask ? () => openTaskForm() : undefined,
     onOpenTask: (taskId: number) => navigate(`/board/task?id=${taskId}`),

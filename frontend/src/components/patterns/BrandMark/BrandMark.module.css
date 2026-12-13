@@ -1,43 +1,23 @@
-/* 品牌标识（BrandMark）：双色几何方块 + 可选 MINITEAM PMS 字标 */
+/* 品牌字标：MINITEAM，粗体加微字距 */
 .brand {
   display: inline-flex;
   align-items: center;
-  gap: var(--space-2);
   flex-shrink: 0;
-  font-family: var(--font-mono);
-  font-size: var(--font-size-xs);
-  font-weight: var(--font-weight-semibold);
-  letter-spacing: var(--letter-spacing-wider);
+  font-family: var(--font-sans);
+  font-weight: var(--font-weight-bold);
+  line-height: var(--line-height-none);
+  letter-spacing: var(--letter-spacing-wide);
   color: var(--color-text);
+}
+
+.brand[data-size="sm"] {
+  font-size: var(--font-size-md);
+}
+
+.brand[data-size="md"] {
+  font-size: var(--font-size-lg);
 }
 
 .brand[data-tone="inverse"] {
   color: var(--color-text-inverse);
-}
-
-.mark {
-  display: block;
-  flex-shrink: 0;
-}
-
-.brand[data-size="sm"] .mark {
-  width: 22px;
-  height: 22px;
-}
-
-.brand[data-size="md"] .mark {
-  width: 28px;
-  height: 28px;
-}
-
-.primary {
-  fill: var(--color-border-strong);
-}
-
-.brand[data-tone="inverse"] .primary {
-  fill: var(--color-text-inverse);
-}
-
-.accent {
-  fill: var(--color-accent);
 }

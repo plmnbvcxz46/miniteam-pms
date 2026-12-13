@@ -32,14 +32,13 @@ export default function DocumentHeader({
   canEditDoc,
   onUploadClick,
 }: DocumentHeaderProps) {
-  const overduePart = overdueCount > 0 ? ` · ${overdueCount} 份逾期` : "";
-  const kicker = `修订中 ${revisingCount} 份 · 定稿 ${finalCount} 份${overduePart}`;
+  const overduePart = overdueCount > 0 ? ` · 逾期 ${overdueCount}` : "";
+  const summary = `修订中 ${revisingCount} · 定稿 ${finalCount}${overduePart}`;
 
   return (
     <PageHeader
-      kicker={kicker}
-      title="项目"
-      accentTitle="文档"
+      title="文档"
+      aside={summary}
       actions={
         <div className={styles.actions}>
           <div className={styles.searchWrap}>
@@ -48,7 +47,7 @@ export default function DocumentHeader({
               boxLabel="筛选"
               placeholder="搜索..."
               ariaLabel="筛选文档"
-              headWord="DOCS"
+              headWord="文档"
               count={filteredDocs.length}
               items={filteredDocs}
               getKey={(doc) => doc.id}
@@ -69,7 +68,7 @@ export default function DocumentHeader({
             />
           </div>
           {canEditDoc && (
-            <Button variant="accent" onClick={onUploadClick}>
+            <Button variant="primary" onClick={onUploadClick}>
               + 上传文档
             </Button>
           )}

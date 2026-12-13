@@ -1,6 +1,6 @@
 /* 每周完成任务柱图面板（仅使用语义 Token） */
 .unit {
-  font-family: var(--font-mono);
+  font-family: var(--font-sans);
   font-size: var(--font-size-2xs);
   color: var(--color-text-muted);
 }
@@ -25,14 +25,14 @@
   height: 100%;
   min-height: 0;
   gap: var(--space-0-5);
-  font-family: var(--font-mono);
+  font-family: var(--font-sans);
   font-size: var(--font-size-xs);
-  font-weight: var(--font-weight-heavy);
+  font-weight: var(--font-weight-bold);
   text-align: center;
 }
 
 .col[data-state="now"] .count {
-  color: var(--color-warning-text);
+  color: var(--color-accent);
 }
 
 .bar {
@@ -61,7 +61,7 @@
   display: grid;
   grid-template-columns: repeat(10, minmax(0, 1fr));
   gap: var(--space-1-5);
-  font-family: var(--font-mono);
+  font-family: var(--font-sans);
   font-size: var(--font-size-2xs);
   font-weight: var(--font-weight-semibold);
   text-align: center;

@@ -19,8 +19,7 @@ export default function DocumentFinal({
 }: DocumentFinalProps) {
   return (
     <Panel
-      variant="flat"
-      kicker="// FINAL"
+      variant="plain"
       title="定稿"
       className={styles.panel}
       headerRight={<span className={styles.count}>{docs.length}</span>}

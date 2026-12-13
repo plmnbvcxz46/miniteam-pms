@@ -9,7 +9,7 @@ interface SelfPermsProps {
 
 export default function SelfPerms({ permissions }: SelfPermsProps) {
   return (
-    <Panel kicker="// ACCESS" title="项目权限">
+    <Panel title="项目权限">
       <dl className={styles.list}>
         {permDefs.map((def) => {
           const on = permissions[def.key];

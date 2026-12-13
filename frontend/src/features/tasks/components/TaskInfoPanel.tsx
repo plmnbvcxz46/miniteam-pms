@@ -23,11 +23,11 @@ export default function TaskInfoPanel({
   const hasLinks = task.documents.length > 0 || task.discussions.length > 0;
 
   return (
-    <Panel kicker="// NOTES" title="任务说明" scrollable>
+    <Panel title="任务说明" scrollable>
       <p className={styles.desc}>{task.description || "还没有说明。"}</p>
 
       <div className={styles.linksHeader}>
-        <span className={styles.linksKicker}>// LINKS</span>
+        <span className={styles.linksKicker}>关联</span>
         <h3 className={styles.linksTitle}>文档与讨论</h3>
       </div>
 

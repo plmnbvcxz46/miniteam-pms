@@ -7,6 +7,6 @@
 
 .message {
   margin: var(--space-0);
-  font-size: var(--font-size-md);
+  font-size: var(--font-size-sm);
   line-height: var(--line-height-relaxed);
 }

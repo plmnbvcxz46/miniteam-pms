@@ -2,12 +2,12 @@
 .content {
   z-index: var(--z-floating);
   min-width: 196px;
-  padding: var(--space-1) var(--space-0);
-  background-color: var(--color-surface);
+  padding: var(--space-1);
+  background-color: var(--color-surface-raised);
   color: var(--color-text);
-  border: var(--border-width-thin) solid var(--color-border-strong);
-  border-radius: var(--radius-none);
-  box-shadow: var(--shadow-md);
+  border: var(--border-width-hair) solid var(--color-border);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-float);
   outline: none;
 }
 
@@ -31,10 +31,10 @@
 
 .label {
   padding: var(--space-1-5) var(--space-3) var(--space-1);
-  font-family: var(--font-mono);
+  font-family: var(--font-sans);
   font-size: var(--font-size-2xs);
   font-weight: var(--font-weight-semibold);
-  letter-spacing: var(--letter-spacing-wider);
+  letter-spacing: var(--letter-spacing-wide);
   color: var(--color-text-muted);
   text-transform: uppercase;
 }
@@ -50,10 +50,11 @@
   align-items: center;
   justify-content: space-between;
   gap: var(--space-2);
-  min-height: 34px;
+  min-height: 32px;
   padding: var(--space-0) var(--space-3);
+  border-radius: var(--radius-sm);
   font-family: var(--font-sans);
-  font-size: var(--font-size-sm);
+  font-size: var(--font-size-xs);
   line-height: var(--line-height-normal);
   color: var(--color-text);
   cursor: pointer;

@@ -82,7 +82,6 @@ export default function ForecastHero({
   return (
     <HeroCard
       tone={forecast.risk ? "alert" : "calm"}
-      kicker="// FORECAST"
       title="预测完工"
       badge={
         forecast.risk ? (

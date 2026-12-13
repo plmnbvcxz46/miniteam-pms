@@ -27,7 +27,7 @@
   align-items: center;
   gap: var(--space-0-5);
   font-family: var(--font-sans);
-  font-size: var(--font-size-md);
+  font-size: var(--font-size-sm);
   font-weight: var(--font-weight-semibold);
   line-height: var(--line-height-tight);
   color: var(--color-text);
@@ -39,7 +39,7 @@
 
 .required {
   color: var(--color-text);
-  font-family: var(--font-mono);
+  font-family: var(--font-sans);
 }
 
 .body {
@@ -52,14 +52,14 @@
 }
 
 .hint {
-  font-family: var(--font-mono);
+  font-family: var(--font-sans);
   font-size: var(--font-size-2xs);
   line-height: var(--line-height-normal);
   color: var(--color-text-muted);
 }
 
 .error {
-  font-family: var(--font-mono);
+  font-family: var(--font-sans);
   font-size: var(--font-size-xs);
   font-weight: var(--font-weight-semibold);
   line-height: var(--line-height-tight);

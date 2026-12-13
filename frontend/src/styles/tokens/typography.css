@@ -1,42 +1,37 @@
 /* 第二层：字体族、字号、字重、行高与字距 Token（仅 CSS 变量定义） */
 :root {
-  /* 字体族 */
+  /* 字体族：全站统一一种 */
   --font-sans:
-    "Noto Sans SC", "Archivo", "PingFang SC", "Microsoft YaHei", sans-serif;
-  --font-display: "Archivo", "Noto Sans SC", "PingFang SC", sans-serif;
-  --font-mono: "JetBrains Mono", "Noto Sans SC", ui-monospace, monospace;
+    "Archivo", "Noto Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif;
 
-  /* 字号：正文 7 档 + 展示双档（已移除冗余 18px / 36px / 56px） */
-  --font-size-2xs: 10px;
-  --font-size-xs: 11px;
-  --font-size-sm: 12px;
-  --font-size-md: 13px;
-  --font-size-lg: 15px;
-  --font-size-xl: 22px;
-  --font-size-2xl: 28px;
-  --font-size-display-sm: 44px;
-  --font-size-display: 60px;
-  --font-size-figure: var(--font-size-display);
+  /* 字号 */
+  --font-size-2xs: 11px;
+  --font-size-xs: 12px;
+  --font-size-sm: 13px;
+  --font-size-md: 15px;
+  --font-size-lg: 20px;
+  --font-size-xl: 30px;
+  --font-size-figure: 52px;
+  --font-size-display-sm: 72px;
+  --font-size-display: 112px;
 
-  /* 字重（字库无 600，semibold 直接映射至 700 避免伪粗体） */
+  /* 字重 */
   --font-weight-regular: 400;
   --font-weight-medium: 500;
-  --font-weight-semibold: 700;
-  --font-weight-heavy: 800;
-  --font-weight-black: 900;
+  --font-weight-semibold: 600;
+  --font-weight-bold: 700;
 
   /* 行高 */
-  --line-height-solid: 0.88;
+  --line-height-solid: 0.9;
   --line-height-none: 1;
   --line-height-tight: 1.2;
   --line-height-normal: 1.45;
   --line-height-relaxed: 1.7;
 
   /* 字距 */
-  --letter-spacing-tighter: -3px;
-  --letter-spacing-tight: -2px;
+  --letter-spacing-display: -4px;
+  --letter-spacing-figure: -2px;
   --letter-spacing-snug: -1px;
   --letter-spacing-normal: 0;
   --letter-spacing-wide: 0.5px;
-  --letter-spacing-wider: 1px;
 }

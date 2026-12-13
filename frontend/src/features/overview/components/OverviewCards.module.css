@@ -1,0 +1,199 @@
+/* 概览首行三张卡：最紧急（深绿）、进行中（浅灰绿）、完工预测（白底深绿描边） */
+.taskLine {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-width: 0;
+}
+
+.taskTitle {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  font-size: var(--font-size-md);
+  font-weight: var(--font-weight-semibold);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.key {
+  font-size: var(--font-size-xs);
+}
+
+.open {
+  color: inherit;
+  border-color: currentColor;
+}
+
+.percent {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  gap: var(--space-2);
+  font-size: var(--font-size-xs);
+}
+
+.label {
+  display: block;
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-semibold);
+}
+
+.label[data-tone="accent"] {
+  color: var(--color-accent);
+}
+
+.huge {
+  font-size: var(--font-size-display-sm);
+  font-weight: var(--font-weight-semibold);
+  line-height: var(--line-height-solid);
+  letter-spacing: var(--letter-spacing-display);
+}
+
+.unit {
+  margin-left: var(--space-1);
+  font-size: var(--font-size-lg);
+  font-weight: var(--font-weight-semibold);
+}
+
+.urgent {
+  grid-column: span 5;
+  min-height: 260px;
+}
+
+.urgentFoot {
+  display: flex;
+  flex: 1;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--space-4);
+}
+
+.blocked {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1-5);
+  margin: var(--space-0);
+  padding: var(--space-0) var(--space-0) var(--space-1);
+  list-style: none;
+  font-size: var(--font-size-xs);
+}
+
+.blocked li {
+  display: flex;
+  gap: var(--space-2);
+}
+
+.doing {
+  grid-column: span 4;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.doingCard {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: var(--space-3);
+  padding: var(--space-4);
+  border: 0;
+  border-radius: var(--radius-md);
+  background-color: var(--comp-status-doing-bg);
+  color: var(--color-text);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition-property: background-color;
+  transition-duration: var(--duration-fast);
+  transition-timing-function: var(--ease-standard);
+}
+
+.doingCard:hover {
+  background-color: var(--color-info-subtle);
+}
+
+.doingCard:focus-visible {
+  outline: var(--focus-ring);
+  outline-offset: var(--focus-ring-offset);
+}
+
+.doingFoot {
+  display: flex;
+  align-items: flex-end;
+  gap: var(--space-3);
+}
+
+.date {
+  font-size: var(--font-size-xl);
+  font-weight: var(--font-weight-semibold);
+  line-height: var(--line-height-none);
+  letter-spacing: var(--letter-spacing-snug);
+}
+
+.forecast {
+  grid-column: span 3;
+}
+
+.plan {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-2);
+  color: var(--color-text-muted);
+}
+
+.plan b,
+.plan s {
+  font-size: var(--font-size-md);
+  font-weight: var(--font-weight-semibold);
+}
+
+.predicted {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-1-5);
+  font-size: var(--font-size-figure);
+  font-weight: var(--font-weight-semibold);
+  line-height: var(--line-height-solid);
+  letter-spacing: var(--letter-spacing-figure);
+}
+
+.counts {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1-5);
+  margin-top: auto;
+}
+
+.countList {
+  display: flex;
+  gap: var(--space-0-5);
+  margin: var(--space-0);
+}
+
+.countList div {
+  flex-basis: 0;
+  min-width: 0;
+}
+
+.countList dd {
+  margin: var(--space-0);
+  font-size: var(--font-size-lg);
+  font-weight: var(--font-weight-semibold);
+  line-height: var(--line-height-tight);
+}
+
+.countList dt {
+  font-size: var(--font-size-2xs);
+  color: var(--color-text-muted);
+  white-space: nowrap;
+}
+
+@media (width <= 1100px) {
+  .urgent,
+  .doing,
+  .forecast {
+    grid-column: span 12;
+  }
+}

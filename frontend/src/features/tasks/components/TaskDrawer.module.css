@@ -7,7 +7,7 @@
 }
 
 .scheduleText {
-  font-size: var(--font-size-md);
+  font-size: var(--font-size-sm);
   color: var(--color-text-muted);
 }
 
@@ -76,7 +76,7 @@
 }
 
 .emptyText {
-  font-family: var(--font-mono);
+  font-family: var(--font-sans);
   font-size: var(--font-size-xs);
   color: var(--color-text-muted);
   padding-top: var(--space-1-5);

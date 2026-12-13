@@ -68,6 +68,7 @@
 | `--gray-300` | `#d3d9d2` | 分隔线、浅描边 |
 | `--gray-400` | `#7f8983` | 虚线描边、禁用文字（与白底、画布对比度 ≥3:1） |
 | `--gray-600` | `#525e57` | 次要文字 |
+| `--gray-800` | `#2a2e2c` | 墨色悬停 |
 | `--gray-950` | `#111111` | 墨黑 |
 | `--green-100` | `#d5ddd4` | 浅灰绿（进行中底色） |
 | `--green-200` | `#b7c4b6` | 浅灰绿上的进度轨道 |
@@ -85,13 +86,16 @@
 | `--color-surface-tint` | `--green-100` | 进行中任务、次要强调块 |
 | `--color-bg-subtle` | `--gray-200` | 悬停 |
 | `--color-surface-inverse` | `--gray-950` | 页内选中项（筛选、分段切换）、已完成条 |
+| `--color-surface-inverse-hover` | `--gray-800` | 墨色选中项悬停 |
 | `--color-text` | `--gray-950` | 正文、标题、数字 |
 | `--color-text-muted` | `--gray-600` | 次要文字、标签 |
 | `--color-text-faint` | `--gray-400` | 占位、禁用 |
 | `--color-text-inverse` | `--gray-0` | 深色底上的文字 |
+| `--color-text-inverse-muted` | `rgba(255, 255, 255, 0.78)` | 深色底上的次要文字 |
 | `--color-border` | `--gray-300` | 分隔线、卡片浅描边 |
 | `--color-border-strong` | `--gray-950` | 控件描边、区块标题下的墨线 |
 | `--color-border-dashed` | `--gray-400` | 阻塞、未分配的虚线 |
+| `--color-border-inverse` / `--color-border-inverse-subtle` | `--gray-0` / `rgba(255, 255, 255, 0.24)` | 深色底上的描边、进度轨道 |
 | `--color-accent` | `--green-700` | 导航当前页、主按钮、今天、逾期、焦点环 |
 | `--color-accent-hover` | `--green-800` | 主按钮悬停 |
 | `--color-accent-subtle` | `rgba(31, 86, 64, 0.06)` | 今天所在列、定位高亮 |
@@ -102,6 +106,8 @@
 | `--color-success` / `--color-info` | `--gray-950` / `--gray-600` | 完成和一般信息用墨黑、灰，不另设色相 |
 | `--color-chart-grid` | `--gray-300` | 图表网格线 |
 | `--color-backdrop` | `rgba(17, 17, 17, 0.24)` | 抽屉、弹窗遮罩 |
+| `--color-inverse-hover` | `rgba(255, 255, 255, 0.1)` | 深色底上的悬停 |
+| `--color-flash-peak` | `rgba(31, 86, 64, 0.24)` | 跳转定位后的短暂高亮 |
 
 ### 3.3 组件色（`components.css`）
 
@@ -115,9 +121,11 @@
 
 卡片上的已完成任务不用墨黑底，改用透明底、`--color-border` 描边和 `--color-text-muted` 文字。
 
+深绿实底块上的配色用 `--comp-inverse-bg`、`--comp-inverse-text`、`--comp-inverse-text-muted`、`--comp-inverse-border`、`--comp-inverse-border-subtle`（重点卡、`ListRow` 的 `alert` 行、`ActivityFeed` 的 `inverse` 面）。
+
 ### 3.4 间距、圆角、描边、阴影（`layout.css`）
 
-- **间距**：4px 基准，`--space-1`（4）、`--space-2`（8）、`--space-3`（12）、`--space-4`（16）、`--space-5`（20）、`--space-6`（24）、`--space-8`（32）、`--space-10`（40），另有半步 `--space-0-5`（2）、`--space-1-5`（6）。网格卡片间距用 `--space-2`，区块间距用 `--space-6`，页边距用 `--space-8`。
+- **间距**：4px 基准，`--space-1`（4）、`--space-2`（8）、`--space-3`（12）、`--space-4`（16）、`--space-5`（20）、`--space-6`（24）、`--space-8`（32）、`--space-10`（40），另有 `--space-7`（28）、`--space-12`（48）和半步 `--space-0-5`（2）、`--space-1-5`（6）。网格卡片间距用 `--space-2`，区块间距用 `--space-6`，页边距用 `--space-8`。
 - **圆角**：
 
 | Token | 取值 | 用途 |
@@ -149,7 +157,7 @@
 | `--font-size-display-sm` | `72px` | 窄屏（`≤900px` 或高 `≤760px`）的页头数字 |
 | `--font-size-display` | `112px` | 页头数字 |
 
-- **行高**：`--line-height-solid`（0.9，大号数字）、`--line-height-tight`（1.2，标题）、`--line-height-normal`（1.45，正文）、`--line-height-relaxed`（1.7，长文本）。
+- **行高**：`--line-height-solid`（0.9，大号数字）、`--line-height-none`（1，单行标签）、`--line-height-tight`（1.2，标题）、`--line-height-normal`（1.45，正文）、`--line-height-relaxed`（1.7，长文本）。
 - **字距**：`--letter-spacing-display`（-4px，页头数字）、`--letter-spacing-figure`（-2px，次级大数字）、`--letter-spacing-snug`（-1px，30px 日期）、`--letter-spacing-normal`（0）、`--letter-spacing-wide`（0.5px，11px 标签）。
 
 ### 3.6 动效、层级、焦点
@@ -162,8 +170,8 @@
 
 ## 4. 页面布局
 
-- **外壳**：顶栏高 60px（左侧 `MINITEAM` 字标和当前项目，右侧搜索、通知、账户三个图标按钮）；左侧导航宽 184px，图标加文字，当前页为深绿圆角块白字；主内容区为 `--color-surface` 底、`--radius-lg` 圆角，内边距 28px 32px。画布、导航、顶栏都是 `--color-bg`，没有边框。
-- **页头**：左侧页头数字（`--font-size-display`），右侧最多两行短标签或一条数量构成条，底部对齐。页头下面是工具行（筛选、搜索、主按钮），主按钮靠右。
+- **外壳**：顶栏高 60px（左侧 `MINITEAM` 字标、当前项目和期号，右侧周进度格、通知和账户）；左侧导航宽 184px，图标加文字，当前页为深绿圆角块白字；主内容区为 `--color-surface` 底、`--radius-lg` 圆角，内边距 28px 32px。画布、导航、顶栏都是 `--color-bg`，没有边框。
+- **页头**：概览、看板、时间线左侧是页头数字（`--font-size-display`），其余页面是页面名称（`--font-size-figure`）；右侧最多两行短标签或一条数量构成条，底部对齐。页头下面是工具行（筛选、搜索、主按钮），主按钮靠右。
 - **网格**：主内容用 12 列网格，卡片间距 `--space-2`。重点卡片占 5 列，次要卡片占 4 列，数字卡占 3 列。
 - **一屏展示**：主页面尽量收在一屏内，长列表在区块内部滚动（`overflow-y: auto`）；SVG 图表用定位贴合网格分配的高度，不让固有宽高比撑高页面。
 - **周视图与时间线**：左列任务名（180px），中间按天或按周的格子，右列头像（36px）；今天所在列用 `--color-accent-subtle` 底，今天线用深绿实线，计划完工线用墨色虚线，预测完工线用深绿虚线，线的标签写在图下方。
@@ -190,11 +198,11 @@
 | `DropdownMenu` | `DropdownMenu` | 常规 / `danger` 项 | 浮层样式；悬停项 `--color-bg-subtle` 圆角底；危险项砖红字 |
 | `Drawer` | `Dialog` | `md`(640) / `lg`(880) | 从右侧滑入，`--color-surface` 底；标题 `--font-size-xl`，下方 2px 墨线；右上角圆形关闭按钮；`--color-backdrop` 遮罩 |
 | `AlertDialog` | `AlertDialog` | — | 居中，白底 `--radius-md`；默认焦点在“取消”；确认按钮用 `Button(danger)` |
-| `Toast` | `Toast` | `neutral` / `danger` | 右下角白底卡片，`--radius-md` 加 `--shadow-float`；`danger` 左侧 4px 砖红竖条 |
+| `Toast` | `Toast` | `neutral` / `danger` | 右下角白底卡片，`--radius-md` 加 `--shadow-float`；`danger` 左侧 2px 砖红竖条 |
 | `Badge` | `<span>` | `solid` / `outline` / `muted` / `accent`；`sm` / `md` | 胶囊。`solid` 墨底白字；`outline` 墨色描边；`muted` 浅灰绿底灰字；`accent` 深绿底白字，只用于逾期天数、计划差值等需要注意的数值 |
 | `Alert` | `<div>` | `inline` / `banner` × `info` / `warning` / `danger` | `info` 浅灰绿底；`warning` 深绿 2px 左竖条；`danger` 砖红字和左竖条 |
 | `Tabs` | `Tabs` | — | 胶囊组，当前项墨底白字 |
-| `Progress` | `Progress` | `bar` / `stack` / `segmented` | `bar` 4px 细条加百分比；`stack` 数量构成条，段间留 3px，段宽按数量；`segmented` 按周的格子，当前周深绿描边 |
+| `Progress` | `Progress` | `bar` / `stack` / `segmented` / `dual` | `bar` 4px 细条加百分比，`tone="accent"` 时深绿填充、浅灰绿轨道；`stack` 数量构成条，段间留 2px，段宽按数量；`segmented` 按周的格子，当前周深绿描边；`dual` 时间（浅灰绿）与完成（深绿）两层 |
 | `Separator` | `Separator` | `hair` / `rule` / `dashed` | `hair` 1px 浅线；`rule` 2px 墨线（区块标题下）；`dashed` 1px 虚线 |
 
 不封装：`Tooltip`（用原生 `title`）、`DatePicker`（用 `Input[type="date"]`）、`Combobox`（用 `patterns/SearchDropdown`）、骨架屏（用 `Spinner` 或短句）。
@@ -218,7 +226,7 @@
 | 组件 | 职责与外观 |
 |---|---|
 | `BrandMark` | `MINITEAM` 字标，`size="sm" \| "md"`，`tone="default" \| "inverse"` |
-| `PageHeader` | 页头：`figure`（页头数字）、`unit?`（数字旁的短词）、`label?`（数字上方的小标签，如“计划”）、`aside?`（右侧短标签或数量构成条）、`actions?`；`size="default" \| "compact"`（详情页用 `--font-size-display-sm`） |
+| `PageHeader` | 页头：`figure`（页头数字）、`unit?`（数字旁的短词）、`label?`（数字上方的小标签，如“计划”）、`aside?`（右侧短标签或数量构成条）、`meta?`（标题下一行信息，详情页用）、`actions?`（页头行右侧）、`toolbar?`（页头下方工具行）；没有 `figure` 时显示 `title`；`size="default" \| "compact"`（详情页用 `--font-size-display-sm`） |
 | `Panel` | 区块：`count?`（大号计数）、`title`、`headerRight?`、`scrollable?`；`variant="plain" \| "card" \| "tint"`，分别为无底、白底卡片、浅灰绿底。标题下方 2px 墨线（`plain`）或无线（`card`、`tint`） |
 | `HeroCard` | 重点卡：`tone="alert" \| "calm" \| "surface"`，分别为深绿实底白字、浅灰绿底、白底深绿 2px 描边；内容由页面组合 |
 | `MetricStrip` | 数字格：每格一个标签和一个数值，可带 `Badge(accent)` 差值；格间用 1px 浅线分隔 |

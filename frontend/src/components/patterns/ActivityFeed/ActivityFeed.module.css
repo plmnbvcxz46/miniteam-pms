@@ -1,4 +1,4 @@
-/* 时间线动态与变更记录列表：支持浅/深面、单双列网格、单行截断及可选中交互 */
+/* 动态列表：浅底或深绿底，单双列，可截断、可选中 */
 .list {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
@@ -7,7 +7,7 @@
   min-height: 0;
   overscroll-behavior: contain;
   scrollbar-width: thin;
-  scrollbar-color: var(--color-border-strong) transparent;
+  scrollbar-color: var(--color-border) transparent;
 }
 
 .list[data-columns="2"] {
@@ -15,7 +15,7 @@
   column-gap: var(--space-7);
 }
 
-.list[data-surface="dark"] {
+.list[data-surface="inverse"] {
   background-color: var(--comp-inverse-bg);
   color: var(--comp-inverse-text);
   scrollbar-color: var(--comp-inverse-border) transparent;
@@ -34,15 +34,15 @@
   width: 100%;
   padding: var(--space-1-5) var(--space-0);
   border: 0;
-  border-bottom: var(--border-width-hair) dashed var(--color-border-strong);
-  border-radius: var(--radius-none);
+  border-bottom: var(--border-width-hair) solid var(--color-border);
+  border-radius: var(--radius-sm);
   background-color: transparent;
   color: inherit;
   text-align: left;
   font: inherit;
 }
 
-.list[data-surface="dark"] .item {
+.list[data-surface="inverse"] .item {
   grid-template-columns: minmax(0, 1fr);
   gap: var(--space-1);
   padding: var(--space-2) var(--space-4);
@@ -72,29 +72,30 @@
   background-color: var(--color-bg-subtle);
 }
 
-.list[data-surface="dark"] .item[data-interactive="true"]:hover {
+.list[data-surface="inverse"] .item[data-interactive="true"]:hover {
   background-color: var(--color-inverse-hover);
 }
 
 .item[data-active="true"] {
-  border-left-color: var(--color-accent);
-  background-color: var(--color-accent-subtle);
+  border-left-color: var(--color-border-strong);
+  background-color: var(--color-bg-subtle);
 }
 
 .time {
-  font-family: var(--font-mono);
+  font-family: var(--font-sans);
   font-size: var(--font-size-xs);
   font-weight: var(--font-weight-semibold);
+  color: var(--color-text-muted);
 }
 
-.list[data-surface="dark"] .time {
+.list[data-surface="inverse"] .time {
   font-size: var(--font-size-2xs);
   color: var(--comp-inverse-text-muted);
 }
 
 .content {
   margin: var(--space-0);
-  font-size: var(--font-size-sm);
+  font-size: var(--font-size-xs);
   font-weight: var(--font-weight-regular);
   line-height: var(--line-height-normal);
   min-width: 0;
@@ -108,12 +109,12 @@
 
 .empty {
   padding: var(--space-2) var(--space-0);
-  font-family: var(--font-mono);
+  font-family: var(--font-sans);
   font-size: var(--font-size-xs);
   color: var(--color-text-muted);
 }
 
-.empty[data-surface="dark"] {
+.empty[data-surface="inverse"] {
   padding: var(--space-3) var(--space-4);
   background-color: var(--comp-inverse-bg);
   color: var(--comp-inverse-text-muted);

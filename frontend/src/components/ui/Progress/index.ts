@@ -1,5 +1,6 @@
 export { Progress } from "./Progress";
 export type {
+  ProgressPart,
   ProgressProps,
   ProgressSegment,
   ProgressSegmentState,

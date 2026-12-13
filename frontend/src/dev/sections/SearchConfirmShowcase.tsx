@@ -47,7 +47,7 @@ function SearchDemos() {
           onChange={setQuery}
           onPick={(p) => setPicked(p.name)}
           placeholder="姓名或账号"
-          headWord="PEOPLE"
+          headWord="成员"
           emptyText="没有匹配的人员"
           minWidth={300}
           renderItem={(p) => (
@@ -72,7 +72,7 @@ function SearchDemos() {
           onPick={(p) => setLineQuery(p.name)}
           loading={lineLoading}
           placeholder="输入姓名，模拟异步搜索"
-          headWord="ASSIGNEE"
+          headWord="负责人"
           footer={{ content: "未分配", onPick: () => setLineQuery("") }}
           renderItem={(p) => <SearchDropdownRow name={p.name} end={p.role} />}
         />
@@ -123,7 +123,6 @@ export function SearchConfirmShowcase() {
       <section className={styles.panel}>
         <div className={styles.panelHead}>
           <div className={styles.panelHeading}>
-            <span className={styles.kicker}>// PATTERNS · SEARCH &amp; CONFIRM</span>
             <h2 className={styles.panelTitle}>
               SearchDropdown、ConfirmDialog 与 ToastHost
             </h2>

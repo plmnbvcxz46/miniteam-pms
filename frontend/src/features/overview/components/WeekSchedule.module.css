@@ -1,0 +1,171 @@
+/* 本周排期：名称 180px | 五个工作日 | 头像 36px；今天一列浅灰绿底，列头深绿 */
+.grid {
+  --ws-name: 180px;
+  --ws-owner: 36px;
+  --ws-gap: var(--space-3);
+
+  display: flex;
+  flex-direction: column;
+}
+
+.head,
+.row {
+  display: grid;
+  grid-template-columns: var(--ws-name) minmax(0, 1fr) var(--ws-owner);
+  column-gap: var(--ws-gap);
+  align-items: center;
+}
+
+.head {
+  height: 30px;
+  border-bottom: var(--border-width-hair) solid var(--color-border);
+}
+
+.days {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+}
+
+.day {
+  padding-left: var(--space-1-5);
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-text-muted);
+}
+
+.day[data-today="true"] {
+  color: var(--color-accent);
+}
+
+.body {
+  position: relative;
+}
+
+.columns {
+  position: absolute;
+  inset: 0 calc(var(--ws-owner) + var(--ws-gap)) 0 calc(var(--ws-name) + var(--ws-gap));
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  pointer-events: none;
+}
+
+.column {
+  border-left: var(--border-width-hair) solid var(--color-border);
+}
+
+.column[data-today="true"] {
+  background-color: var(--color-accent-subtle);
+}
+
+.row {
+  position: relative;
+  width: 100%;
+  height: 32px;
+  padding: var(--space-0);
+  border: 0;
+  border-bottom: var(--border-width-hair) solid var(--color-border);
+  background-color: transparent;
+  color: var(--color-text);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.row:hover {
+  background-color: var(--color-accent-subtle);
+}
+
+.row:focus-visible {
+  outline: var(--focus-ring);
+  outline-offset: var(--focus-ring-offset-inset);
+}
+
+.row[data-tone="done"],
+.row[data-tone="wait"] {
+  color: var(--color-text-muted);
+}
+
+.name {
+  min-width: 0;
+  overflow: hidden;
+  font-size: var(--font-size-sm);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.row[data-tone="late"] .name {
+  font-weight: var(--font-weight-semibold);
+}
+
+.key {
+  display: inline-block;
+  width: 14px;
+  font-size: var(--font-size-2xs);
+}
+
+.lane {
+  position: relative;
+  height: 100%;
+}
+
+.bar {
+  position: absolute;
+  top: 9px;
+  height: 14px;
+  overflow: hidden;
+  border-width: var(--border-width-thin);
+  border-radius: var(--radius-full);
+}
+
+.bar[data-cut-start="true"] {
+  border-top-left-radius: 0;
+  border-bottom-left-radius: 0;
+}
+
+.bar[data-cut-end="true"] {
+  border-top-right-radius: 0;
+  border-bottom-right-radius: 0;
+}
+
+.fill {
+  display: block;
+  height: 100%;
+  background-color: var(--color-accent);
+}
+
+.empty {
+  margin: var(--space-0);
+  padding: var(--space-4) var(--space-0);
+  font-size: var(--font-size-sm);
+  color: var(--color-text-muted);
+}
+
+.row[data-tone="late"] .bar {
+  border-style: var(--comp-status-late-line);
+  border-color: var(--comp-status-late-edge);
+  background-color: var(--comp-status-late-bg);
+}
+
+.row[data-tone="doing"] .bar {
+  border-style: var(--comp-status-doing-line);
+  border-color: var(--comp-status-doing-edge);
+  background-color: var(--comp-status-doing-bg);
+}
+
+.row[data-tone="todo"] .bar {
+  border-style: var(--comp-status-todo-line);
+  border-color: var(--comp-status-todo-edge);
+  background-color: var(--comp-status-todo-bg);
+}
+
+.row[data-tone="wait"] .bar {
+  border-style: var(--comp-status-wait-line);
+  border-color: var(--comp-status-wait-edge);
+  background-color: var(--comp-status-wait-bg);
+}
+
+.row[data-tone="done"] .bar {
+  border-style: var(--comp-status-done-line);
+  border-color: var(--comp-status-done-edge);
+  background-color: var(--comp-status-done-bg);
+}

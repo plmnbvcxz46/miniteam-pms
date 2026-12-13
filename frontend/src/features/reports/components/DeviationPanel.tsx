@@ -22,7 +22,6 @@ export default function DeviationPanel({ items }: DeviationPanelProps) {
 
   return (
     <Panel
-      kicker="// DEVIATION"
       title="工期偏差"
       headerRight={<Legend items={DEVIATION_LEGENDS} />}
     >

@@ -35,7 +35,6 @@ export function OverviewPatternsShowcase() {
     <section className={styles.panel}>
       <div className={styles.panelHead}>
         <div className={styles.panelHeading}>
-          <span className={styles.kicker}>// PATTERNS · METRIC STRIP</span>
           <h2 className={styles.panelTitle}>MetricStrip 四格指标条（阶段 4 第 8 步）</h2>
         </div>
         <p className={styles.panelNote}>

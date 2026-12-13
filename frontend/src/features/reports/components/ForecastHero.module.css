@@ -2,7 +2,7 @@
 .status {
   font-family: var(--font-sans);
   font-size: var(--font-size-xs);
-  font-weight: var(--font-weight-black);
+  font-weight: var(--font-weight-bold);
 }
 
 .track {
@@ -49,24 +49,24 @@
   justify-content: space-between;
   align-items: center;
   width: 100%;
-  font-family: var(--font-mono);
+  font-family: var(--font-sans);
   font-size: var(--font-size-2xs);
   font-weight: var(--font-weight-semibold);
   line-height: var(--line-height-tight);
 }
 
 .figure {
-  font-family: var(--font-mono);
-  font-weight: var(--font-weight-heavy);
+  font-family: var(--font-sans);
+  font-weight: var(--font-weight-bold);
   font-size: var(--font-size-figure);
   line-height: var(--line-height-solid);
-  letter-spacing: var(--letter-spacing-tighter);
+  letter-spacing: var(--letter-spacing-figure);
   margin-top: auto;
 }
 
 .delay {
-  font-size: var(--font-size-lg);
-  font-weight: var(--font-weight-black);
+  font-size: var(--font-size-md);
+  font-weight: var(--font-weight-bold);
   line-height: var(--line-height-tight);
 }
 
@@ -94,8 +94,8 @@
 }
 
 .taskDays {
-  font-family: var(--font-mono);
-  font-weight: var(--font-weight-heavy);
+  font-family: var(--font-sans);
+  font-weight: var(--font-weight-bold);
   flex-shrink: 0;
 }
 
@@ -106,7 +106,7 @@
 }
 
 .more {
-  font-family: var(--font-mono);
+  font-family: var(--font-sans);
   flex-shrink: 0;
 }
 

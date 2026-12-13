@@ -42,7 +42,7 @@
 }
 
 .error {
-  font-family: var(--font-mono);
+  font-family: var(--font-sans);
   font-size: var(--font-size-xs);
   font-weight: var(--font-weight-semibold);
   color: var(--color-danger);
@@ -50,7 +50,7 @@
 
 .note {
   margin: var(--space-0);
-  font-family: var(--font-mono);
+  font-family: var(--font-sans);
   font-size: var(--font-size-xs);
   color: var(--color-text-muted);
 }

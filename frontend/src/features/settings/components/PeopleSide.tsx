@@ -31,7 +31,7 @@ export function PeopleSide({
             people.select(u.id);
           }}
           placeholder="姓名或账号"
-          headWord="PEOPLE"
+          headWord="成员"
           emptyText="没有匹配的人员"
           minWidth={300}
           renderItem={(u) => (

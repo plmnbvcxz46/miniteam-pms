@@ -36,7 +36,6 @@ export function FormSwitchShowcase() {
       <section className={styles.panel}>
         <div className={styles.panelHead}>
           <div className={styles.panelHeading}>
-            <span className={styles.kicker}>// CHECKBOX · RADIX UI</span>
             <h2 className={styles.panelTitle}>Checkbox 复选框</h2>
           </div>
           <p className={styles.panelNote}>
@@ -55,7 +54,6 @@ export function FormSwitchShowcase() {
       <section className={styles.panel}>
         <div className={styles.panelHead}>
           <div className={styles.panelHeading}>
-            <span className={styles.kicker}>// SWITCH · RADIX UI</span>
             <h2 className={styles.panelTitle}>Switch 开关</h2>
           </div>
           <p className={styles.panelNote}>

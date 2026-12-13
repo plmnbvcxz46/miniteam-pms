@@ -62,7 +62,6 @@ export function OverlayShowcase() {
     <section className={styles.panel}>
       <div className={styles.panelHead}>
         <div className={styles.panelHeading}>
-          <span className={styles.kicker}>// OVERLAYS · RADIX UI</span>
           <h2 className={styles.panelTitle}>第 2 批浮层组件交互演示</h2>
         </div>
         <p className={styles.panelNote}>点击触发各浮层，验证键盘导航、Esc 关闭、焦点返回与硬阴影暖纸视觉（不含 Tooltip）</p>

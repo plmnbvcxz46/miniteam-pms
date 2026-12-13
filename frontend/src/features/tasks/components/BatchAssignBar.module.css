@@ -5,14 +5,14 @@
   gap: var(--space-3);
   flex-shrink: 0;
   padding: var(--space-2) var(--space-3);
-  border: var(--border-width-thin) solid var(--color-border-strong);
+  border: var(--border-width-hair) solid var(--color-border);
   background-color: var(--color-surface);
 }
 
 .count {
-  font-family: var(--font-mono);
+  font-family: var(--font-sans);
   font-size: var(--font-size-xs);
-  font-weight: var(--font-weight-heavy);
+  font-weight: var(--font-weight-bold);
 }
 
 .select {

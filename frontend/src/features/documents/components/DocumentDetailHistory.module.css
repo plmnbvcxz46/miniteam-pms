@@ -8,12 +8,12 @@
 }
 
 .historyTitle {
-  font-size: var(--font-size-md);
-  font-weight: var(--font-weight-black);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-bold);
 }
 
 .historyCount {
-  font-family: var(--font-mono);
+  font-family: var(--font-sans);
   font-size: var(--font-size-2xs);
   color: var(--color-text-muted);
 }
@@ -36,7 +36,7 @@
   padding: var(--space-3) var(--space-4);
   flex-shrink: 0;
   border-bottom: var(--border-width-hair) dashed var(--color-border-strong);
-  font-size: var(--font-size-md);
+  font-size: var(--font-size-sm);
 }
 
 .versionItem:last-child {
@@ -44,9 +44,9 @@
 }
 
 .versionTag {
-  font-family: var(--font-mono);
-  font-size: var(--font-size-sm);
-  font-weight: var(--font-weight-heavy);
+  font-family: var(--font-sans);
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-bold);
   grid-row: span 3;
   padding-top: var(--space-0-5);
 }
@@ -69,7 +69,7 @@
   align-items: center;
   justify-content: space-between;
   gap: var(--space-2);
-  font-family: var(--font-mono);
+  font-family: var(--font-sans);
   font-size: var(--font-size-xs);
   line-height: var(--line-height-normal);
   color: var(--color-text-muted);
@@ -100,7 +100,7 @@
 
 .versionMeta {
   grid-column: 2;
-  font-family: var(--font-mono);
+  font-family: var(--font-sans);
   font-size: var(--font-size-2xs);
   color: var(--color-text-muted);
 }

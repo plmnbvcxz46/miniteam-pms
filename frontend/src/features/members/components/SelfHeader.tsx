@@ -8,9 +8,8 @@ interface SelfHeaderProps {
 export default function SelfHeader({ openCount, hours }: SelfHeaderProps) {
   return (
     <PageHeader
-      kicker={`未完成 ${openCount} 项 · 本周工时 ${hours}`}
-      title="我的"
-      accentTitle="信息"
+      title="我的信息"
+      aside={`未完成 ${openCount} · 本周 ${hours} 小时`}
     />
   );
 }

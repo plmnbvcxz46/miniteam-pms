@@ -174,7 +174,7 @@ export function NotificationBell({
     <ActionPopover
       open={open}
       onOpenChange={handleOpenChange}
-      title="INBOX"
+      title="通知"
       meta={hasUnread ? `${unreadCount} 未读` : undefined}
       width="md"
       align="end"

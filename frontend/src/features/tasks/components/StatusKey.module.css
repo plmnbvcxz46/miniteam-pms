@@ -5,7 +5,7 @@
   width: 14px;
   height: 8px;
   border: var(--border-width-thin) solid var(--color-border-strong);
-  border-radius: var(--radius-none);
+  border-radius: var(--radius-md);
   background-color: transparent;
 }
 
@@ -14,7 +14,7 @@
 }
 
 .key[data-status="stuck"] {
-  background-image: var(--comp-pattern-warn);
+  background-color: var(--comp-status-late-bg);
 }
 
 .key[data-status="done"] {
@@ -30,5 +30,5 @@
 }
 
 .key[data-inverted="true"][data-status="stuck"] {
-  background-image: var(--comp-pattern-warn-inverse);
+  background-color: var(--comp-status-late-bg);
 }

@@ -1,3 +1,4 @@
+import { Avatar } from "../../components/ui/Avatar";
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -30,13 +31,8 @@ export default function AccountMenu({
           type="button"
           aria-label={`当前账号 ${realName}，个人资料或退出`}
         >
-          <span className={styles.avatar}>{realName.slice(0, 1)}</span>
-          <em className={styles.identity}>
-            {realName}
-            <small>
-              {me.user.username} · {me.roleName}
-            </small>
-          </em>
+          <Avatar name={realName} aria-hidden="true" />
+          <span className={styles.identity}>{realName}</span>
           <svg
             width="10"
             height="10"
@@ -53,7 +49,7 @@ export default function AccountMenu({
 
       <DropdownMenuContent align="end" sideOffset={8}>
         <DropdownMenuLabel>
-          ACCOUNT · {me.roleName}
+          {me.roleName}
         </DropdownMenuLabel>
         <div className={styles.accountSummary}>
           <span className={styles.accountName}>{realName}</span>

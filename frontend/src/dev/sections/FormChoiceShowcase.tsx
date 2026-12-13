@@ -43,7 +43,6 @@ function SelectShowcasePanel() {
     <section className={styles.panel}>
       <div className={styles.panelHead}>
         <div className={styles.panelHeading}>
-          <span className={styles.kicker}>// SELECT · RADIX UI</span>
           <h2 className={styles.panelTitle}>Select 下拉选择器</h2>
         </div>
         <p className={styles.panelNote}>underline 触发器（34px）· 展开箭头 180° 翻转 · 硬阴影暖纸浮层</p>
@@ -96,7 +95,6 @@ export function FormChoiceShowcase() {
       <section className={styles.panel}>
         <div className={styles.panelHead}>
           <div className={styles.panelHeading}>
-            <span className={styles.kicker}>// TOGGLE GROUP · RADIX UI</span>
             <h2 className={styles.panelTitle}>ToggleGroup 分段与芯片切换组</h2>
           </div>
           <p className={styles.panelNote}>承接全站原 aria-pressed 按钮 · 支持 segmented / chips 与 single / multiple</p>

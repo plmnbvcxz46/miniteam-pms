@@ -50,7 +50,7 @@ export function DocumentsPage() {
     return (
       <PageState
         status="missing"
-        description="这一期没有存档，看不到当时的文档。"
+        description="这一期没有存档"
       />
     );
   }

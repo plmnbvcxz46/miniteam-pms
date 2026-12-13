@@ -13,17 +13,15 @@ export default function NoProject({ onCreate }: NoProjectProps) {
   return (
     <section className={styles.view} data-view="no-project">
       <PageHeader
-        kicker="项目"
-        title="还没有"
-        accentTitle="项目"
+        title="还没有项目"
         actions={
-          <Button variant="accent" onClick={onCreate}>
-            + 新建项目
+          <Button variant="primary" onClick={onCreate}>
+            新建项目
           </Button>
         }
       />
       <Panel>
-        <EmptyState description="你还没有加入任何项目，可以自己新建一个，或者请项目经理邀请你。" />
+        <EmptyState description="新建一个项目，或请项目经理邀请你" />
       </Panel>
     </section>
   );

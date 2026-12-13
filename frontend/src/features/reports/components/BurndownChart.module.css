@@ -16,7 +16,7 @@
 }
 
 .label {
-  font-family: var(--font-mono);
+  font-family: var(--font-sans);
   font-size: var(--font-size-xs);
   font-weight: var(--font-weight-semibold);
   fill: var(--color-text);
@@ -28,7 +28,7 @@
 
 .label[data-tone="accent"],
 .labelAccent {
-  fill: var(--color-accent-text);
+  fill: var(--color-accent);
 }
 
 .grid {

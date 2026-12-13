@@ -1,11 +1,27 @@
-.actions {
+/* 页头右侧预测完工日与工具行间隔 */
+.forecast {
   display: flex;
-  align-items: center;
-  gap: var(--space-2);
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-1);
+  color: var(--color-accent);
 }
 
-@media (width <= 640px) {
-  .actions {
-    flex-wrap: wrap;
-  }
+.forecastLabel {
+  font-size: var(--font-size-2xs);
+  letter-spacing: var(--letter-spacing-wide);
+}
+
+.forecastValue {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-1-5);
+  font-size: var(--font-size-figure);
+  font-weight: var(--font-weight-semibold);
+  line-height: var(--line-height-solid);
+  letter-spacing: var(--letter-spacing-figure);
+}
+
+.spacer {
+  flex: 1;
 }

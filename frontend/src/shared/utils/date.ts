@@ -120,6 +120,11 @@ export function formatMonthDay(date: string): string {
 
 const WEEKDAY_LABELS = ["日", "一", "二", "三", "四", "五", "六"];
 
+/** yyyy-MM-dd 转成 "周一" */
+export function formatWeekday(date: string): string {
+  return `周${WEEKDAY_LABELS[weekdayOf(date)]}`;
+}
+
 /** yyyy-MM-dd 转成 "2026 年 10 月 22 日 周四" */
 export function formatFullDate(date: string): string {
   const [year, month, day] = date.split("-").map(Number);

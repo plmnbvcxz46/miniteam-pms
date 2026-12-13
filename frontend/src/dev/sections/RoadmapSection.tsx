@@ -34,7 +34,6 @@ export function RoadmapSection() {
     <section className={styles.panel}>
       <div className={styles.panelHead}>
         <div className={styles.panelHeading}>
-          <span className={styles.kicker}>// ROADMAP · 19 COMPONENTS</span>
           <h2 className={styles.panelTitle}>阶段 3 UI 基础组件清单与落位进度</h2>
         </div>
         <p className={styles.panelNote}>

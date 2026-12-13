@@ -13,7 +13,6 @@ export default function SelfLoad({ hours, capacity }: SelfLoadProps) {
 
   return (
     <Panel
-      kicker="// HOURS"
       title="本周工时"
       headerRight={
         isOver ? (

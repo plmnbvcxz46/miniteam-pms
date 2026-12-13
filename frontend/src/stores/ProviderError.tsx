@@ -11,9 +11,7 @@ export function ProviderError({ description, onRetry }: ProviderErrorProps) {
     <div className={styles.wrap}>
       <PageState
         status="error"
-        kicker="// SYSTEM"
-        title="数据加载"
-        accentTitle="失败"
+        title="数据加载失败"
         description={description}
         onRetry={onRetry}
       />

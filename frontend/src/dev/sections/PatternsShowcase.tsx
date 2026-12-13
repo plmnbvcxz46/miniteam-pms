@@ -21,7 +21,6 @@ function BrandAndHeaderSection() {
     <section className={styles.panel}>
       <div className={styles.panelHead}>
         <div className={styles.panelHeading}>
-          <span className={styles.kicker}>// PATTERNS · BRAND &amp; HEADER</span>
           <h2 className={styles.panelTitle}>BrandMark 与 PageHeader 业务范式</h2>
         </div>
         <p className={styles.panelNote}>
@@ -35,11 +34,11 @@ function BrandAndHeaderSection() {
           <span className={styles.code}>sm</span>
         </div>
         <div className={patternStyles.brandChip}>
-          <BrandMark size="md" showWordmark />
+          <BrandMark size="md" />
           <span className={styles.code}>md + wordmark</span>
         </div>
         <div className={patternStyles.brandChipInverse}>
-          <BrandMark size="sm" tone="inverse" showWordmark />
+          <BrandMark size="sm" tone="inverse" />
           <span className={styles.code}>inverse</span>
         </div>
       </div>
@@ -47,10 +46,8 @@ function BrandAndHeaderSection() {
       <div className={patternStyles.headerDemoBox}>
         <PageHeader
           as="div"
-          kicker="第 02/10 周 · 进行中 4 项"
-          title="项目"
-          accentTitle="日报"
-          actions={<Button variant="accent">+ 新建任务</Button>}
+          title="项目日报"
+          actions={<Button variant="primary">+ 新建任务</Button>}
         />
       </div>
 
@@ -59,9 +56,8 @@ function BrandAndHeaderSection() {
           as="div"
           size="compact"
           breadcrumb={<Button size="sm">← 返回看板</Button>}
-          kicker="TASK #12"
           title="架构设计评审"
-          subtitle="计划周期 11.17 – 11.24"
+          meta="11.17 – 11.24"
           actions={<Button size="sm">编辑任务</Button>}
         />
       </div>
@@ -74,7 +70,6 @@ function PanelAndStateSection() {
     <section className={styles.panel}>
       <div className={styles.panelHead}>
         <div className={styles.panelHeading}>
-          <span className={styles.kicker}>// PATTERNS · PANEL &amp; STATES</span>
           <h2 className={styles.panelTitle}>Panel、EmptyState 与 PageState</h2>
         </div>
         <p className={styles.panelNote}>
@@ -84,7 +79,6 @@ function PanelAndStateSection() {
 
       <div className={patternStyles.panelGrid}>
         <Panel
-          kicker="// TODAY"
           title="标准面板（default）"
           headerRight={<Badge size="sm">02</Badge>}
         >
@@ -96,8 +90,7 @@ function PanelAndStateSection() {
         </Panel>
 
         <Panel
-          variant="flat"
-          kicker="// FLAT"
+          variant="plain"
           title="无内边距面板（flat）"
           headerRight={<span className={styles.code}>共 3 条</span>}
         >
@@ -105,8 +98,7 @@ function PanelAndStateSection() {
         </Panel>
 
         <Panel
-          variant="dark"
-          kicker="// CHAIN"
+          variant="tint"
           title="反色面板（dark）"
           headerRight={<Badge size="sm" variant="accent">关键路径</Badge>}
         >
@@ -150,7 +142,6 @@ function OverlayPatternsSection() {
     <section className={styles.panel}>
       <div className={styles.panelHead}>
         <div className={styles.panelHeading}>
-          <span className={styles.kicker}>// PATTERNS · FORM &amp; POPOVER</span>
           <h2 className={styles.panelTitle}>FormDrawer 与 ActionPopover</h2>
         </div>
         <p className={styles.panelNote}>
@@ -159,12 +150,12 @@ function OverlayPatternsSection() {
       </div>
 
       <div className={styles.row}>
-        <Button variant="accent" onClick={() => setDrawerOpen(true)}>
+        <Button variant="primary" onClick={() => setDrawerOpen(true)}>
           打开 FormDrawer 示例
         </Button>
 
         <ActionPopover
-          title="PROJECTS"
+          title="项目"
           meta="2"
           width="sm"
           trigger={<Button variant="default">展开 ActionPopover ▾</Button>}

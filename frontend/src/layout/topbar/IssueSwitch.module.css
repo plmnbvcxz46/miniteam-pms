@@ -11,14 +11,14 @@
   display: inline-flex;
   align-items: center;
   gap: var(--space-2);
-  height: 40px;
+  height: 32px;
   padding: var(--space-0) var(--space-3);
-  border: var(--border-width-thin) solid var(--color-border-strong);
-  border-radius: var(--radius-none);
-  background-color: var(--color-surface);
+  border: var(--border-width-hair) solid var(--color-border-strong);
+  border-radius: var(--radius-full);
+  background-color: transparent;
   color: var(--color-text);
-  font-family: var(--font-mono);
-  font-size: var(--font-size-sm);
+  font-family: var(--font-sans);
+  font-size: var(--font-size-xs);
   font-weight: var(--font-weight-semibold);
   white-space: nowrap;
   cursor: pointer;
@@ -28,7 +28,7 @@
 }
 
 .trigger b {
-  font-weight: var(--font-weight-heavy);
+  font-weight: var(--font-weight-bold);
 }
 
 .trigger:focus-visible {
@@ -41,8 +41,9 @@
 }
 
 .trigger[data-past="true"] {
-  border: var(--border-width-thick) solid var(--color-accent);
-  color: var(--color-warning-text);
+  border-color: var(--color-accent);
+  background-color: var(--color-accent);
+  color: var(--color-text-inverse);
 }
 
 .note {
@@ -52,12 +53,13 @@
   z-index: var(--z-chrome);
   white-space: nowrap;
   padding: var(--space-1) var(--space-2);
-  background-color: var(--color-surface);
-  border: var(--border-width-thin) solid var(--color-accent);
-  font-family: var(--font-mono);
+  background-color: var(--color-surface-raised);
+  border-radius: var(--radius-sm);
+  border: var(--border-width-hair) solid var(--color-accent);
+  font-family: var(--font-sans);
   font-size: var(--font-size-xs);
-  font-weight: var(--font-weight-heavy);
-  color: var(--color-warning-text);
+  font-weight: var(--font-weight-bold);
+  color: var(--color-accent);
 }
 
 .item {
@@ -79,7 +81,7 @@
 }
 
 .no {
-  font-family: var(--font-mono);
+  font-family: var(--font-sans);
   font-size: var(--font-size-2xs);
   font-weight: var(--font-weight-semibold);
   letter-spacing: var(--letter-spacing-wide);
@@ -88,7 +90,7 @@
 
 .headline {
   grid-column: 2;
-  font-size: var(--font-size-md);
+  font-size: var(--font-size-sm);
   font-weight: var(--font-weight-semibold);
   line-height: var(--line-height-normal);
   color: var(--color-text);
@@ -101,14 +103,14 @@
 
 .date {
   grid-column: 2 / 4;
-  font-family: var(--font-mono);
+  font-family: var(--font-sans);
   font-size: var(--font-size-2xs);
   letter-spacing: var(--letter-spacing-wide);
   color: var(--color-text-muted);
 }
 
 .late {
-  color: var(--color-warning-text);
+  color: var(--color-accent);
   font-weight: var(--font-weight-semibold);
 }
 
@@ -135,7 +137,7 @@
 
 .item[aria-current="true"] .no {
   grid-row: 1 / span 2;
-  color: var(--color-accent-text);
+  color: var(--color-accent);
 }
 
 .item[aria-current="true"] .no::after {

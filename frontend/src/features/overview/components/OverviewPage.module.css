@@ -1,74 +1,12 @@
+/* 概览：页头、12 列卡片行、本周排期，自上而下 */
 .page {
-  flex: none;
   display: flex;
   flex-direction: column;
-  gap: var(--space-4);
-  height: calc(100vh - 94px);
-  max-height: calc(100vh - 94px);
-  min-height: 480px;
-  overflow: hidden;
+  gap: var(--space-6);
 }
 
-.rowTop {
+.cards {
   display: grid;
-  grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
-  grid-template-rows: minmax(0, 1fr);
-  gap: var(--space-4);
-  flex: 1;
-  min-height: 0;
-}
-
-.rowBottom {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: var(--space-4);
-  height: 204px;
-  flex-shrink: 0;
-}
-
-@media (height <= 820px) {
-  .page {
-    gap: var(--space-3);
-  }
-
-  .rowTop {
-    gap: var(--space-3);
-  }
-
-  .rowBottom {
-    gap: var(--space-3);
-    height: 176px;
-  }
-}
-
-@media (height <= 640px) {
-  .page {
-    height: auto;
-    max-height: none;
-    overflow: visible;
-  }
-
-  .rowTop {
-    flex: none;
-    grid-template-rows: minmax(220px, auto);
-  }
-}
-
-@media (width <= 900px) {
-  .page {
-    height: auto;
-    max-height: none;
-    overflow: visible;
-  }
-
-  .rowTop,
-  .rowBottom {
-    grid-template-columns: minmax(0, 1fr);
-    grid-template-rows: none;
-    height: auto;
-  }
-
-  .rowTop > * {
-    min-height: 240px;
-  }
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: var(--space-2);
 }

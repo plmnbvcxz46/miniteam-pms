@@ -18,7 +18,7 @@ export default function SummaryCard({ period }: { period: ProjectPeriod }) {
   return (
     <div className={styles.card}>
       <div className={styles.head}>
-        <span className={styles.headLabel}>距计划结束</span>
+        <span className={styles.headLabel}>剩余</span>
         <b className={styles.days}>
           {daysLeft}
           <small>天</small>
@@ -26,7 +26,6 @@ export default function SummaryCard({ period }: { period: ProjectPeriod }) {
       </div>
       <Progress
         variant="dual"
-        surface="inverse"
         value={donePercent}
         secondaryValue={percent}
         aria-label={`项目时间已过 ${percent}%，任务完成 ${donePercent}%`}

@@ -10,15 +10,13 @@ export interface LoginHeaderProps {
 export function LoginHeader({ isRegister }: LoginHeaderProps) {
   return (
     <header className={styles.header}>
-      <BrandMark showWordmark />
+      <BrandMark />
       <PageHeader
         as="div"
-        kicker={isRegister ? "SIGN UP" : "SIGN IN"}
         title={isRegister ? "注册" : "登录"}
-        subtitle="小型软件团队项目管理系统"
-        showRule={false}
+        label="小型软件团队项目管理系统"
       />
-      <Separator variant="masthead" />
+      <Separator variant="rule" />
     </header>
   );
 }

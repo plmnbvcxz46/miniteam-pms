@@ -1,4 +1,4 @@
-/* 统一跳转/选择列表行：支持 Link、原生 button 与只读容器，含紧凑/舒适两档与告警/选中态 */
+/* 列表行：Link、button 或只读容器；行间 1px 浅线，选中为墨色，alert 为深绿反白 */
 .row {
   display: flex;
   align-items: center;
@@ -6,8 +6,8 @@
   width: 100%;
   min-width: 0;
   border: 0;
-  border-bottom: var(--border-width-hair) dashed var(--color-border-strong);
-  border-radius: var(--radius-none);
+  border-bottom: var(--border-width-hair) solid var(--color-border);
+  border-radius: var(--radius-sm);
   background-color: transparent;
   color: inherit;
   text-align: left;
@@ -42,8 +42,18 @@
 }
 
 .row[data-selected="true"] {
+  background-color: var(--color-surface-inverse);
+  color: var(--color-text-inverse);
+}
+
+.row[data-tone="alert"] {
+  border-bottom-color: transparent;
   background-color: var(--comp-inverse-bg);
   color: var(--comp-inverse-text);
+}
+
+.row[data-interactive="true"][data-tone="alert"]:hover {
+  background-color: var(--color-accent-hover);
 }
 
 .leading {
@@ -62,7 +72,7 @@
 }
 
 .title {
-  font-size: var(--font-size-md);
+  font-size: var(--font-size-sm);
   font-weight: var(--font-weight-semibold);
   min-width: 0;
   overflow: hidden;
@@ -71,7 +81,7 @@
 }
 
 .meta {
-  font-family: var(--font-mono);
+  font-family: var(--font-sans);
   font-size: var(--font-size-xs);
   color: var(--color-text-muted);
   flex-shrink: 0;
@@ -83,19 +93,13 @@
   gap: var(--space-2);
   margin-left: auto;
   flex-shrink: 0;
-  font-family: var(--font-mono);
+  font-family: var(--font-sans);
   font-size: var(--font-size-xs);
   font-weight: var(--font-weight-semibold);
 }
 
-.row[data-tone="alert"] .trailing {
-  color: var(--color-warning-text);
+.row[data-selected="true"] .meta,
+.row[data-tone="alert"] .meta {
+  color: var(--color-text-inverse-muted);
 }
 
-.row[data-selected="true"] .meta {
-  color: var(--comp-inverse-text-muted);
-}
-
-.row[data-selected="true"][data-tone="alert"] .trailing {
-  color: var(--color-accent);
-}

@@ -1,12 +1,10 @@
-/* 侧栏底部项目周期与完成率反色摘要卡 */
+/* 侧栏底部：剩余天数与时间、完成两条进度 */
 .card {
   margin-top: auto;
-  background-color: var(--comp-inverse-bg);
-  color: var(--comp-inverse-text);
-  padding: var(--space-3) var(--space-4);
   display: flex;
   flex-direction: column;
   gap: var(--space-2);
+  padding: var(--space-0) var(--space-3);
 }
 
 .head {
@@ -16,58 +14,56 @@
 }
 
 .headLabel {
-  font-family: var(--font-mono);
   font-size: var(--font-size-2xs);
-  font-weight: var(--font-weight-semibold);
-  color: var(--comp-inverse-text-muted);
+  letter-spacing: var(--letter-spacing-wide);
+  color: var(--color-text-muted);
 }
 
 .days {
-  font-family: var(--font-display);
-  font-size: var(--font-size-2xl);
-  font-weight: var(--font-weight-black);
+  font-size: var(--font-size-xl);
+  font-weight: var(--font-weight-semibold);
   line-height: var(--line-height-none);
+  letter-spacing: var(--letter-spacing-snug);
 }
 
 .days small {
-  margin-left: var(--space-0-5);
+  margin-left: var(--space-1);
   font-size: var(--font-size-xs);
-  font-weight: var(--font-weight-semibold);
+  letter-spacing: var(--letter-spacing-normal);
 }
 
 .legend {
   display: flex;
   justify-content: space-between;
-  font-family: var(--font-mono);
   font-size: var(--font-size-2xs);
-  color: var(--comp-inverse-text-muted);
+  color: var(--color-text-muted);
 }
 
 .legendItem::before {
   content: "";
   display: inline-block;
-  width: 6px;
-  height: 6px;
+  width: 8px;
+  height: 8px;
   margin-right: var(--space-1);
-  border: var(--border-width-hair) solid var(--comp-inverse-border);
+  border-radius: var(--radius-full);
 }
 
 .legendItem[data-kind="time"]::before {
-  background-image: var(--comp-pattern-time-inverse);
+  background-color: var(--color-track);
 }
 
 .legendItem[data-kind="done"]::before {
-  background-color: var(--comp-inverse-border);
+  background-color: var(--color-accent);
 }
 
 .legend b {
   margin-left: var(--space-1);
   font-weight: var(--font-weight-semibold);
-  color: var(--comp-inverse-text);
+  color: var(--color-text);
 }
 
 @media (width <= 900px) {
   .card {
-    flex-shrink: 0;
+    display: none;
   }
 }

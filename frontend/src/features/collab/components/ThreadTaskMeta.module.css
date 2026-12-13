@@ -7,7 +7,7 @@
   border-bottom: var(--border-width-thin) solid var(--color-border-strong);
   background-color: var(--color-bg-subtle);
   color: var(--color-text);
-  font-size: var(--font-size-sm);
+  font-size: var(--font-size-xs);
   flex-shrink: 0;
 }
 
@@ -22,7 +22,7 @@
   width: 10px;
   height: 10px;
   border: var(--border-width-hair) solid var(--color-border-strong);
-  border-radius: var(--radius-none);
+  border-radius: var(--radius-md);
 }
 
 .swatch[data-status="TODO"] {
@@ -35,7 +35,7 @@
 }
 
 .swatch[data-status="BLOCKED"] {
-  background-image: var(--comp-pattern-warn);
+  background-color: var(--comp-status-late-bg);
 }
 
 .swatch[data-status="DONE"] {
@@ -44,7 +44,7 @@
 }
 
 .prefix {
-  font-family: var(--font-mono);
+  font-family: var(--font-sans);
   font-size: var(--font-size-xs);
   font-weight: var(--font-weight-semibold);
 }
@@ -52,11 +52,11 @@
 .link {
   padding: var(--space-0);
   border: 0;
-  border-radius: var(--radius-none);
+  border-radius: var(--radius-md);
   background: none;
   color: inherit;
   font: inherit;
-  font-weight: var(--font-weight-black);
+  font-weight: var(--font-weight-bold);
   text-align: left;
   cursor: pointer;
 }
@@ -72,7 +72,7 @@
 }
 
 .note {
-  font-family: var(--font-mono);
+  font-family: var(--font-sans);
   font-size: var(--font-size-2xs);
   font-weight: var(--font-weight-semibold);
   color: var(--color-text-muted);

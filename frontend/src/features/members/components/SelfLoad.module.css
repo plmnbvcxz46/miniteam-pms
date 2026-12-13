@@ -9,20 +9,20 @@
 }
 
 .big {
-  font-family: var(--font-mono);
-  font-weight: var(--font-weight-heavy);
+  font-family: var(--font-sans);
+  font-weight: var(--font-weight-bold);
   font-size: var(--font-size-figure);
   line-height: var(--line-height-solid);
-  letter-spacing: var(--letter-spacing-tighter);
+  letter-spacing: var(--letter-spacing-figure);
 }
 
 .big[data-over="true"] {
-  color: var(--color-warning-text);
+  color: var(--color-accent);
 }
 
 .cap {
   margin-left: var(--space-2);
-  font-size: var(--font-size-lg);
+  font-size: var(--font-size-md);
   letter-spacing: var(--letter-spacing-normal);
   color: var(--color-text-muted);
 }

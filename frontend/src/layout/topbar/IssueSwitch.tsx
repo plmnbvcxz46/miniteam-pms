@@ -57,7 +57,7 @@ export default function IssueSwitch() {
       <ActionPopover
         open={open}
         onOpenChange={setOpen}
-        title="ARCHIVE"
+        title="往期"
         meta={issues.length}
         width="lg"
         align="start"

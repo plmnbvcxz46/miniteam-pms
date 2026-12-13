@@ -45,7 +45,6 @@ function HeroCardDemo() {
       <div className={demoStyles.heroGrid}>
         <HeroCard
           tone="alert"
-          kicker="// FORECAST"
           title="预测完工"
           badge={
             <Badge variant="solid" size="sm">
@@ -60,7 +59,6 @@ function HeroCardDemo() {
 
         <HeroCard
           tone="calm"
-          kicker="// FORECAST"
           title="预测完工"
           badge={<span className={demoStyles.calmStatus}>正常</span>}
           footer={<span>暂无超期任务</span>}
@@ -119,7 +117,6 @@ export function ReportPatternsShowcase() {
     <section className={styles.panel}>
       <div className={styles.panelHead}>
         <div className={styles.panelHeading}>
-          <span className={styles.kicker}>// PATTERNS · REPORTS</span>
           <h2 className={styles.panelTitle}>Legend、HeroCard 与 LoadBar</h2>
         </div>
         <p className={styles.panelNote}>

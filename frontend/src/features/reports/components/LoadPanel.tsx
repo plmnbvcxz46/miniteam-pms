@@ -24,7 +24,6 @@ export default function LoadPanel({ workload }: LoadPanelProps) {
 
   return (
     <Panel
-      kicker="// WORKLOAD"
       title="成员工时"
       headerRight={<span className={styles.unit}>{unitText}</span>}
     >

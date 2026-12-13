@@ -74,7 +74,7 @@ function MessageList({
         <div className={styles.emptyMessages}>
           {readOnly
             ? "该讨论暂无消息"
-            : "在下方输入框发送第一条消息，即可发起该讨论"}
+            : "发送第一条消息"}
         </div>
       ) : (
         detail.comments.map((comment) => (
@@ -116,7 +116,7 @@ export function ThreadDetailPanel({
 
   if (!detail) {
     return (
-      <Panel variant="flat" className={className}>
+      <Panel variant="plain" className={className}>
         <div className={styles.empty}>
           {!ready ? "正在加载…" : readOnly ? "暂无讨论" : "暂无讨论，点右上角发起"}
         </div>
@@ -130,8 +130,7 @@ export function ThreadDetailPanel({
 
   return (
     <Panel
-      variant="flat"
-      kicker={isDraft ? "// NEW TOPIC" : "// DISCUSSION"}
+      variant="plain"
       title={detail.title}
       className={className}
     >
@@ -155,7 +154,7 @@ export function ThreadDetailPanel({
           taskDocuments={taskDocuments}
           placeholder={
             isDraft
-              ? "写下讨论的第一条消息，@ 可提及成员和任务下的文件"
+              ? "第一条消息，@ 提及成员或文件"
               : undefined
           }
           initialValue={draftInitial}

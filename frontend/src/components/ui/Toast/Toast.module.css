@@ -23,17 +23,15 @@
   justify-content: space-between;
   gap: var(--space-3);
   padding: var(--space-3) var(--space-4);
-  background-color: var(--color-surface);
+  background-color: var(--color-surface-raised);
   color: var(--color-text);
-  border: var(--border-width-thin) solid var(--color-border-strong);
-  border-left: var(--border-width-thick) solid var(--color-surface-inverse);
-  border-radius: var(--radius-none);
-  box-shadow: var(--shadow-lg);
+  border: var(--border-width-hair) solid var(--color-border);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-float);
 }
 
 .toast[data-tone="danger"] {
-  border-color: var(--color-danger);
-  border-left: var(--border-width-thick) solid var(--color-danger-bg);
+  border-left: var(--border-width-thick) solid var(--color-danger);
 }
 
 .toast[data-state="open"] {
@@ -80,7 +78,7 @@
 
 .title {
   font-family: var(--font-sans);
-  font-size: var(--font-size-md);
+  font-size: var(--font-size-sm);
   font-weight: var(--font-weight-semibold);
   line-height: var(--line-height-tight);
   color: var(--color-text);
@@ -110,13 +108,13 @@
   width: 24px;
   height: 24px;
   padding: var(--space-0);
-  font-family: var(--font-mono);
-  font-size: var(--font-size-md);
+  font-family: var(--font-sans);
+  font-size: var(--font-size-sm);
   line-height: var(--line-height-none);
   background-color: transparent;
   color: var(--color-text-muted);
   border: var(--border-width-thin) solid transparent;
-  border-radius: var(--radius-none);
+  border-radius: var(--radius-md);
   cursor: pointer;
   transition-property: background-color, border-color, color, transform;
   transition-duration: var(--duration-fast);
@@ -134,6 +132,3 @@
   color: var(--color-text);
 }
 
-.close:active {
-  transform: translate(1px, 1px);
-}
