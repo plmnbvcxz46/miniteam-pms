@@ -9,12 +9,8 @@ export interface FormDrawerProps {
   open: boolean;
   /** 开关状态变化回调 */
   onOpenChange: (open: boolean) => void;
-  /** 可选上方英文小标 */
-  kicker?: ReactNode;
-  /** 抽屉标题前半段 */
+  /** 抽屉标题 */
   title: ReactNode;
-  /** 抽屉标题信号橙强调词 */
-  accentTitle?: ReactNode;
   /** 可选标题下方说明 */
   description?: ReactNode;
   /** 主提交按钮文案 */
@@ -37,9 +33,7 @@ export interface FormDrawerProps {
 export function FormDrawer({
   open,
   onOpenChange,
-  kicker,
   title,
-  accentTitle,
   description,
   submitLabel,
   cancelLabel = "取消",
@@ -51,23 +45,13 @@ export function FormDrawer({
   children,
 }: FormDrawerProps) {
   const formId = useId();
-  const fullTitle =
-    accentTitle != null ? (
-      <>
-        {title}
-        <em className={styles.accent}>{accentTitle}</em>
-      </>
-    ) : (
-      title
-    );
-
   const footer = (
     <div className={styles.footerRow}>
       <div className={styles.footerActions}>
         <Button
           type="submit"
           form={formId}
-          variant="accent"
+          variant="primary"
           loading={submitting}
           disabled={submitDisabled}
         >
@@ -92,8 +76,7 @@ export function FormDrawer({
     <Drawer open={open} onOpenChange={onOpenChange}>
       <DrawerContent
         size="md"
-        kicker={kicker}
-        title={fullTitle}
+        title={title}
         description={description}
         footer={footer}
       >

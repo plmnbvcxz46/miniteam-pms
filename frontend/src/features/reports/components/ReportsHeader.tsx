@@ -7,7 +7,7 @@ import type {
   RangeOption,
   ReportSummary,
 } from "../../../shared/types/reports";
-import { formatKicker } from "../utils";
+import { formatSummary } from "../utils";
 
 interface ReportsHeaderProps {
   summary: ReportSummary;
@@ -33,9 +33,8 @@ export default function ReportsHeader({
 }: ReportsHeaderProps) {
   return (
     <PageHeader
-      kicker={formatKicker(summary, period, today)}
-      title="统计"
-      accentTitle="报表"
+      title="统计报表"
+      aside={formatSummary(summary, period, today)}
       actions={
         <>
           <ToggleGroup

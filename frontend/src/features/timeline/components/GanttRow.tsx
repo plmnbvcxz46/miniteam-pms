@@ -1,4 +1,6 @@
 import { TaskBar } from "../../../components/patterns/TaskBar";
+import { Avatar } from "../../../components/ui/Avatar";
+import { getTaskTone } from "../../../shared/constants/task";
 import type { Activity } from "../../../shared/types/global";
 import type { TaskDetail } from "../../../shared/types/task";
 import type { AxisRange } from "../../../shared/utils/date";
@@ -45,14 +47,15 @@ export default function GanttRow({
         className={styles.nameButton}
         type="button"
         data-critical={critical ? "true" : undefined}
+        data-tone={getTaskTone(task)}
         onClick={() => onOpen(task.id)}
       >
+        <span className={styles.key} title={critical ? "关键路径" : undefined}>
+          {critical ? "◆" : ""}
+        </span>
         <b className={styles.title} {...hoverName}>
           {task.title}
         </b>
-        <small className={styles.meta} {...hoverName}>
-          {task.assignee?.realName ?? "未分配"} · {task.planDays} 天
-        </small>
       </button>
       <div
         className={styles.lane}
@@ -74,6 +77,14 @@ export default function GanttRow({
           variant="gantt"
         />
       </div>
+      <span className={styles.owner}>
+        <Avatar
+          size="sm"
+          name={task.assignee?.realName}
+          open={!task.assignee}
+          label={task.assignee ? `负责人 ${task.assignee.realName}` : "未分配"}
+        />
+      </span>
     </div>
   );
 }

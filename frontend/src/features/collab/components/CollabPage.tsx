@@ -61,10 +61,8 @@ export function CollabPage() {
     return (
       <PageState
         status={page.error ? "error" : "missing"}
-        kicker="// COLLAB"
-        title="团队"
-        accentTitle="协作"
-        description={page.error || "该期次下暂无团队协作快照"}
+        title="团队协作"
+        description={page.error || "这一期没有存档"}
         onRetry={
           page.error
             ? () => {
@@ -87,7 +85,7 @@ export function CollabPage() {
   return (
     <div className={styles.page}>
       <CollabHeader
-        kicker={page.kicker}
+        summary={page.summary}
         readOnly={page.readOnly}
         onOpenNew={() => page.setDrawer({ taskId: null, lockTask: false })}
       />

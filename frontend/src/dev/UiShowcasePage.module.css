@@ -1,11 +1,7 @@
-/* 开发环境组件样式手册页公共布局与面板骨架：100% 语义 Token、0 圆角暖纸黑墨 + 单信号橙 */
+/* 开发环境组件样式手册页公共布局与面板骨架：100% 语义 Token、深绿瑞士网格 */
 .page {
   min-height: 100vh;
   background-color: var(--color-bg);
-  background-image:
-    linear-gradient(to right, var(--color-grid-line) 1px, transparent 1px),
-    linear-gradient(to bottom, var(--color-grid-line) 1px, transparent 1px);
-  background-size: 24px 24px;
   color: var(--color-text);
   padding: var(--space-8) var(--space-7) var(--space-12);
 }
@@ -46,21 +42,21 @@
 }
 
 .kicker {
-  font-family: var(--font-mono);
+  font-family: var(--font-sans);
   font-size: var(--font-size-2xs);
   font-weight: var(--font-weight-semibold);
-  letter-spacing: var(--letter-spacing-wider);
+  letter-spacing: var(--letter-spacing-wide);
   color: var(--color-text-muted);
   text-transform: uppercase;
 }
 
 .title {
   margin: 0;
-  font-family: var(--font-display);
-  font-size: var(--font-size-display);
-  font-weight: var(--font-weight-black);
+  font-family: var(--font-sans);
+  font-size: var(--font-size-display-sm);
+  font-weight: var(--font-weight-bold);
   line-height: var(--line-height-none);
-  letter-spacing: var(--letter-spacing-tight);
+  letter-spacing: var(--letter-spacing-figure);
 }
 
 .titleAccent {
@@ -70,14 +66,14 @@
 
 .subtitle {
   margin: 0;
-  font-size: var(--font-size-sm);
+  font-size: var(--font-size-xs);
   color: var(--color-text-muted);
 }
 
 .panel {
   background-color: var(--color-surface);
   border: var(--border-width-thin) solid var(--color-border-strong);
-  border-radius: var(--radius-none);
+  border-radius: var(--radius-md);
   padding: var(--space-5);
   display: flex;
   flex-direction: column;
@@ -96,20 +92,20 @@
 .panelTitle {
   margin: 0;
   font-family: var(--font-sans);
-  font-size: var(--font-size-lg);
-  font-weight: var(--font-weight-black);
+  font-size: var(--font-size-md);
+  font-weight: var(--font-weight-bold);
   line-height: var(--line-height-tight);
 }
 
 .panelNote {
   margin: 0;
-  font-family: var(--font-mono);
+  font-family: var(--font-sans);
   font-size: var(--font-size-xs);
   color: var(--color-text-muted);
 }
 
 .code {
-  font-family: var(--font-mono);
+  font-family: var(--font-sans);
   font-size: var(--font-size-xs);
   font-weight: var(--font-weight-semibold);
 }
@@ -162,6 +158,6 @@
   }
 
   .title {
-    font-size: var(--font-size-display-sm);
+    font-size: var(--font-size-figure);
   }
 }

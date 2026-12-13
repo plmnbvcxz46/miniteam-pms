@@ -1,4 +1,4 @@
-/* 基础按钮组件：严格 0 圆角、暖纸黑白 + 单信号橙，变体与交互态全由 data-* 与标准伪类驱动 */
+/* 基础按钮：胶囊形，default 描边、primary 深绿实底、danger 砖红，变体与交互态全由 data-* 与标准伪类驱动 */
 .button {
   position: relative;
   display: inline-flex;
@@ -8,12 +8,12 @@
   vertical-align: middle;
   user-select: none;
   cursor: pointer;
-  font-family: var(--font-mono);
-  font-weight: var(--font-weight-semibold);
+  font-family: var(--font-sans);
+  font-weight: var(--font-weight-medium);
   line-height: var(--line-height-none);
   border: var(--border-width-thin) solid var(--color-border-strong);
-  border-radius: var(--radius-none);
-  background-color: var(--color-surface);
+  border-radius: var(--radius-full);
+  background-color: transparent;
   color: var(--color-text);
   transition-property: background-color, color, border-color, transform, opacity;
   transition-duration: var(--duration-fast);
@@ -58,17 +58,17 @@
 }
 
 .button[data-size="sm"] {
-  height: 30px;
+  height: 28px;
 }
 
 .button[data-size="md"] {
-  height: 34px;
+  height: 32px;
 }
 
 .button[data-size="lg"] {
   height: 40px;
   padding: 0 var(--space-4);
-  font-size: var(--font-size-sm);
+  font-size: var(--font-size-xs);
 }
 
 .button[data-size="icon"] {
@@ -76,7 +76,7 @@
   width: 40px;
   height: 40px;
   padding: var(--space-0);
-  font-size: var(--font-size-md);
+  font-size: var(--font-size-sm);
 }
 
 .button[data-variant="dashed"] {
@@ -91,34 +91,22 @@
 .button[data-variant="default"]:active:not(:disabled),
 .button[data-variant="dashed"]:active:not(:disabled) {
   background-color: var(--color-border);
-  transform: translate(1px, 1px);
 }
 
 .button[data-variant="primary"] {
-  background-color: var(--color-surface-inverse);
+  background-color: var(--color-accent);
+  border-color: var(--color-accent);
   color: var(--color-text-inverse);
 }
 
 .button[data-variant="primary"]:hover:not(:disabled) {
-  background-color: var(--color-surface-inverse-hover);
+  background-color: var(--color-accent-hover);
+  border-color: var(--color-accent-hover);
 }
 
-.button[data-variant="accent"] {
-  background-color: var(--color-accent);
-  color: var(--color-text);
-  font-weight: var(--font-weight-heavy);
-}
-
-.button[data-variant="accent"]:hover:not(:disabled) {
-  background-color: var(--color-accent-text);
-  color: var(--color-text-inverse);
-}
-
-.button[data-variant="primary"]:active:not(:disabled),
-.button[data-variant="accent"]:active:not(:disabled) {
+.button[data-variant="primary"]:active:not(:disabled) {
   background-color: var(--color-surface-inverse);
-  color: var(--color-text-inverse);
-  transform: translate(1px, 1px);
+  border-color: var(--color-surface-inverse);
 }
 
 .button[data-variant="danger"] {
@@ -131,10 +119,8 @@
 }
 
 .button[data-variant="danger"]:active:not(:disabled) {
-  background-color: var(--color-danger-bg);
-  color: var(--color-text);
-  border-color: var(--color-border-strong);
-  transform: translate(1px, 1px);
+  background-color: var(--color-danger);
+  color: var(--color-text-inverse);
 }
 
 .button[data-variant="link"] {
@@ -151,7 +137,7 @@
 }
 
 .button[data-variant="link"]:hover:not(:disabled) {
-  color: var(--color-accent-text);
+  color: var(--color-accent);
 }
 
 .button[data-variant="link"]:active:not(:disabled) {
@@ -159,19 +145,14 @@
 }
 
 .button:disabled:not([data-loading="true"]) {
-  background-color: var(--color-bg-subtle);
+  background-color: transparent;
   color: var(--color-text-faint);
   border-color: var(--color-border);
   cursor: not-allowed;
 }
 
 .button[data-variant="dashed"]:disabled:not([data-loading="true"]) {
-  background-color: var(--color-surface);
   border-color: var(--color-text-faint);
-}
-
-.button[data-variant="link"]:disabled:not([data-loading="true"]) {
-  background-color: transparent;
 }
 
 .button[data-loading="true"] {

@@ -54,7 +54,6 @@ export function TimelinePatternsShowcase() {
     <section className={styles.panel}>
       <div className={styles.panelHead}>
         <div className={styles.panelHeading}>
-          <span className={styles.kicker}>// PATTERNS · TASK BAR</span>
           <h2 className={styles.panelTitle}>TaskBar 三变体（阶段 4 第 7 步）</h2>
         </div>
         <p className={styles.panelNote}>

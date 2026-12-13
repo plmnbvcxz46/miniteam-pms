@@ -18,7 +18,6 @@ export default function UiShowcasePage() {
       <div className={styles.container}>
         <header className={styles.header}>
           <div className={styles.headerMeta}>
-            <span className={styles.kicker}>// STYLE GUIDE · PHASE 3 COMPLETE</span>
             <h1 className={styles.title}>
               组件样式<em className={styles.titleAccent}>手册</em>
             </h1>

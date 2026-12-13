@@ -12,9 +12,7 @@ export default function NoAccess({ onBack }: NoAccessProps) {
   return (
     <section className={styles.page} id="view-task" data-view="task">
       <PageHeader
-        kicker="任务详情"
-        title="无权"
-        accentTitle="查看"
+        title="无权查看"
         actions={
           <Button size="sm" variant="default" onClick={onBack}>
             ← 返回

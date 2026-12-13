@@ -34,12 +34,12 @@
 }
 
 .labelTitle {
-  font-size: var(--font-size-md);
-  font-weight: var(--font-weight-black);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-bold);
 }
 
 .labelSub {
-  font-family: var(--font-mono);
+  font-family: var(--font-sans);
   font-size: var(--font-size-2xs);
   color: var(--color-text-muted);
   line-height: var(--line-height-normal);
@@ -76,8 +76,8 @@
 }
 
 .whoName {
-  font-weight: var(--font-weight-black);
-  font-size: var(--font-size-2xl);
+  font-weight: var(--font-weight-bold);
+  font-size: var(--font-size-xl);
   letter-spacing: var(--letter-spacing-snug);
   line-height: var(--line-height-tight);
   white-space: nowrap;
@@ -86,7 +86,7 @@
 }
 
 .whoMeta {
-  font-family: var(--font-mono);
+  font-family: var(--font-sans);
   font-size: var(--font-size-2xs);
   font-weight: var(--font-weight-semibold);
   line-height: var(--line-height-normal);
@@ -110,15 +110,15 @@
 }
 
 .loadNumber {
-  font-family: var(--font-mono);
-  font-weight: var(--font-weight-heavy);
+  font-family: var(--font-sans);
+  font-weight: var(--font-weight-bold);
   font-size: var(--font-size-figure);
   line-height: var(--line-height-solid);
-  letter-spacing: var(--letter-spacing-tighter);
+  letter-spacing: var(--letter-spacing-figure);
 }
 
 .loadNumber[data-late="true"] {
-  color: var(--color-warning-text);
+  color: var(--color-accent);
 }
 
 .countCell {
@@ -127,9 +127,9 @@
   justify-content: flex-start;
   gap: var(--space-1-5);
   padding-top: var(--space-2);
-  font-family: var(--font-mono);
-  font-weight: var(--font-weight-heavy);
-  font-size: var(--font-size-2xl);
+  font-family: var(--font-sans);
+  font-weight: var(--font-weight-bold);
+  font-size: var(--font-size-xl);
 }
 
 .countUnit {
@@ -139,8 +139,8 @@
 }
 
 .roleCell {
-  font-family: var(--font-mono);
-  font-size: var(--font-size-sm);
+  font-family: var(--font-sans);
+  font-size: var(--font-size-xs);
   font-weight: var(--font-weight-semibold);
 }
 
@@ -158,7 +158,7 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  font-family: var(--font-mono);
+  font-family: var(--font-sans);
   font-size: var(--font-size-xs);
   color: var(--color-text-muted);
 }
@@ -175,10 +175,10 @@
   }
 
   .whoName {
-    font-size: var(--font-size-xl);
+    font-size: var(--font-size-lg);
   }
 
   .loadNumber {
-    font-size: var(--font-size-display-sm);
+    font-size: var(--font-size-figure);
   }
 }

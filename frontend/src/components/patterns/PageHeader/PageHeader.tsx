@@ -1,5 +1,4 @@
 import type { ReactNode } from "react";
-import { Separator } from "../../ui/Separator";
 import styles from "./PageHeader.module.css";
 
 export type PageHeaderSize = "default" | "compact";
@@ -7,71 +6,69 @@ export type PageHeaderSize = "default" | "compact";
 export interface PageHeaderProps {
   /** 外层语义容器标签：默认 header，在已有 <header> 内部嵌套时传 div */
   as?: "header" | "div";
-  /** 刊头上标（默认自动包裹 [ ... ]） */
-  kicker?: ReactNode;
-  /** 为 true 时不自动添加 [ ] 包裹 */
-  kickerRaw?: boolean;
-  /** 可选面包屑/返回条（用于详情页等） */
-  breadcrumb?: ReactNode;
-  /** 主标题前半段 */
+  /** 页面名称，写入 <h1>；有 figure 时只给读屏软件读，页面上显示 figure */
   title: ReactNode;
-  /** 主标题信号橙强调部分 */
-  accentTitle?: ReactNode;
-  /** 可选副标题 */
-  subtitle?: ReactNode;
-  /** 标题字号档位：default（60px，窄屏降 44px）| compact（恒定 44px） */
+  /** 页头数字，回答这一页最重要的问题（如今天日期、任务总数、计划完工日） */
+  figure?: ReactNode;
+  /** 数字旁的短词，如“任务” */
+  unit?: ReactNode;
+  /** 数字上方的小标签，如“计划” */
+  label?: ReactNode;
+  /** 标题下方一行信息（详情页的状态、负责人等） */
+  meta?: ReactNode;
+  /** 右侧短标签或数量构成条，与数字底部对齐 */
+  aside?: ReactNode;
+  /** 可选返回条（详情页） */
+  breadcrumb?: ReactNode;
+  /** 字号档位：default（112px，窄屏 72px）| compact（详情页，恒定 72px） */
   size?: PageHeaderSize;
-  /** 右侧操作区 */
+  /** 页头行右侧操作（详情页的编辑、返回等） */
   actions?: ReactNode;
-  /** 是否在底部显示报刊粗细双横线（默认 true） */
-  showRule?: boolean;
+  /** 页头下方工具行：左侧筛选，右侧主按钮 */
+  toolbar?: ReactNode;
   className?: string;
 }
 
 export function PageHeader({
   as = "header",
-  kicker,
-  kickerRaw = false,
-  breadcrumb,
   title,
-  accentTitle,
-  subtitle,
+  figure,
+  unit,
+  label,
+  meta,
+  aside,
+  breadcrumb,
   size = "default",
   actions,
-  showRule = true,
+  toolbar,
   className,
 }: PageHeaderProps) {
   const Tag = as;
+  const hasFigure = figure != null;
 
   return (
     <Tag
       data-size={size}
+      data-figure={hasFigure ? "true" : undefined}
       className={className ? `${styles.pageHeader} ${className}` : styles.pageHeader}
     >
+      {breadcrumb != null && <div className={styles.breadcrumb}>{breadcrumb}</div>}
       <div className={styles.row}>
         <div className={styles.main}>
-          {breadcrumb != null && (
-            <div className={styles.breadcrumb}>{breadcrumb}</div>
+          {label != null && <div className={styles.label}>{label}</div>}
+          <h1 className={hasFigure ? "sr-only" : styles.title}>{title}</h1>
+          {hasFigure && (
+            <p className={styles.figureLine} aria-hidden="true">
+              <span className={styles.figure}>{figure}</span>
+              {unit != null && <span className={styles.unit}>{unit}</span>}
+            </p>
           )}
-          {kicker != null && (
-            <div
-              className={styles.kicker}
-              data-raw={kickerRaw ? "true" : undefined}
-            >
-              {kicker}
-            </div>
-          )}
-          <h1 className={styles.title}>
-            {title}
-            {accentTitle != null && (
-              <em className={styles.accent}>{accentTitle}</em>
-            )}
-          </h1>
-          {subtitle != null && <p className={styles.subtitle}>{subtitle}</p>}
+          {meta != null && <div className={styles.meta}>{meta}</div>}
         </div>
+        {aside != null && <div className={styles.aside}>{aside}</div>}
         {actions != null && <div className={styles.actions}>{actions}</div>}
       </div>
-      {showRule && <Separator variant="masthead" />}
+      {toolbar != null && <div className={styles.toolbar}>{toolbar}</div>}
     </Tag>
   );
 }

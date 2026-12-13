@@ -1,36 +1,35 @@
-/* 侧栏分组导航：分组标题与 1px 墨线分隔的导航项 */
+/* 侧栏导航：图标加文字，当前页为深绿圆角块白字 */
 .group {
   display: flex;
   flex-direction: column;
+  gap: var(--space-0-5);
 }
 
 .group::before {
   content: attr(data-label);
-  font-family: var(--font-mono);
+  padding: var(--space-0) var(--space-3) var(--space-1);
   font-size: var(--font-size-2xs);
-  font-weight: var(--font-weight-semibold);
-  letter-spacing: var(--letter-spacing-wider);
-  padding-bottom: var(--space-2);
-  border-bottom: var(--border-width-thin) solid var(--color-border-strong);
+  letter-spacing: var(--letter-spacing-wide);
+  color: var(--color-text-muted);
 }
 
 .item {
   display: flex;
   align-items: center;
-  gap: var(--space-2);
+  gap: var(--space-3);
   width: 100%;
-  height: 38px;
-  padding: var(--space-0) var(--space-2);
-  background-color: transparent;
+  height: 32px;
+  padding: var(--space-0) var(--space-3);
   border: 0;
-  border-bottom: var(--border-width-hair) solid var(--color-border-strong);
+  border-radius: var(--radius-sm);
+  background-color: transparent;
   font-family: inherit;
-  font-size: var(--font-size-lg);
+  font-size: var(--font-size-sm);
   color: var(--color-text);
   text-align: left;
   text-decoration: none;
   cursor: pointer;
-  transition-property: background-color;
+  transition-property: background-color, color;
   transition-duration: var(--duration-fast);
   transition-timing-function: var(--ease-standard);
 }
@@ -39,13 +38,9 @@
   flex-shrink: 0;
 }
 
-.item:focus-visible {
-  outline: var(--focus-ring);
-  outline-offset: var(--focus-ring-offset-inset);
-}
-
 .item[aria-current="page"] {
   background-color: var(--color-accent);
+  color: var(--color-text-inverse);
   font-weight: var(--font-weight-semibold);
 }
 
@@ -69,7 +64,6 @@
 
   .item {
     width: auto;
-    border-bottom: 0;
     white-space: nowrap;
   }
 }

@@ -1,3 +1,4 @@
+/* 任务条：胶囊形，描边为计划区间，墨色为已用时间或已完成，深绿为逾期或阻塞，浅绿为已完成任务当时的阻塞或超期 */
 .root {
   --tb-bar: 16px;
   --tb-trk: 52px;
@@ -28,7 +29,7 @@
   bottom: var(--space-0);
   transform: translateX(-50%);
   white-space: nowrap;
-  font-family: var(--font-mono);
+  font-family: var(--font-sans);
   font-size: var(--font-size-2xs);
   font-weight: var(--font-weight-semibold);
 }
@@ -66,18 +67,19 @@
   display: block;
   height: var(--tb-bar);
   box-sizing: border-box;
+  border-radius: var(--radius-full);
 }
 
 .fillInk {
-  background-color: var(--color-border-strong);
+  background-color: var(--comp-status-done-bg);
 }
 
 .fillWarn {
-  background-image: var(--comp-pattern-warn);
+  background-color: var(--comp-status-late-bg);
 }
 
 .fillPast {
-  background-image: var(--comp-pattern-past);
+  background-color: var(--color-track);
 }
 
 .frame {
@@ -85,21 +87,20 @@
 }
 
 .root[data-variant="gantt"] .frame {
-  background-color: var(--color-surface);
+  background-color: var(--color-surface-raised);
 }
 
-.root[data-variant="gantt"] .fillWarn,
-.root[data-variant="gantt"] .fillPast {
-  border-top: var(--tb-border) solid var(--color-border-strong);
-  border-bottom: var(--tb-border) solid var(--color-border-strong);
-}
-
-.frame[data-dashed="true"] {
-  border-style: dashed;
+/* 虚线框只用于已完成任务：画成墨色实条，框内浅绿段为当时的阻塞或超期 */
+.frame[data-dashed="true"],
+.root[data-variant="gantt"] .frame[data-dashed="true"] {
+  border-color: var(--comp-status-done-edge);
+  background-color: var(--comp-status-done-bg);
 }
 
 .frame[data-tail="true"] {
   border-left: 0;
+  border-top-left-radius: 0;
+  border-bottom-left-radius: 0;
 }
 
 .frame[data-tail="true"]:not([data-dashed="true"]) {
@@ -161,7 +162,7 @@
 .label {
   position: absolute;
   padding-left: var(--space-1-5);
-  font-family: var(--font-mono);
+  font-family: var(--font-sans);
   font-size: var(--font-size-2xs);
   line-height: var(--line-height-none);
   white-space: nowrap;
@@ -172,7 +173,8 @@
 }
 
 .labelDue[data-late="true"] {
-  color: var(--color-danger);
+  color: var(--color-accent);
+  font-weight: var(--font-weight-semibold);
 }
 
 .labelDone {

@@ -23,7 +23,7 @@ export function ArchiveBlock({
 }: ArchiveBlockProps) {
   return (
     <>
-      <SettingsBlock kicker="ARCHIVE">
+      <SettingsBlock title="归档">
         <Field label="项目状态" htmlFor="settings-archive">
           {archived ? (
             <span className={styles.note}>已归档，项目现在是只读的</span>

@@ -16,13 +16,12 @@ export default function MembersHeader({
 }: MembersHeaderProps) {
   return (
     <PageHeader
-      kicker={`${memberCount} 名成员 · 本周 ${overCapacityCount} 人超出工时上限`}
-      title="成员"
-      accentTitle="权限"
+      title="成员与权限"
+      aside={`${memberCount} 人 · 本周超时 ${overCapacityCount} 人`}
       actions={
         canInvite ? (
-          <Button variant="accent" onClick={onInviteClick}>
-            + 邀请成员
+          <Button variant="primary" onClick={onInviteClick}>
+            邀请成员
           </Button>
         ) : undefined
       }

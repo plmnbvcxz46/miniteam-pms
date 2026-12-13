@@ -1,11 +1,9 @@
-/* 右侧滑出抽屉：基于 radix-ui Dialog，内置点阵遮罩、双横线报刊页头、焦点陷阱与 Esc 关闭 */
+/* 右侧滑出抽屉：基于 radix-ui Dialog，半透明遮罩、标题下 2px 墨线、焦点陷阱与 Esc 关闭 */
 .overlay {
   position: fixed;
   inset: 0;
   z-index: var(--z-backdrop);
-  background-color: var(--color-grid-line);
-  background-image: var(--comp-backdrop-dot);
-  background-size: var(--space-1-5) var(--space-1-5);
+  background-color: var(--color-backdrop);
 }
 
 .overlay[data-state="open"] {
@@ -25,9 +23,8 @@
   width: 100vw;
   background-color: var(--color-surface);
   color: var(--color-text);
-  border-left: var(--border-width-thin) solid var(--color-border-strong);
-  border-radius: var(--radius-none);
-  box-shadow: var(--shadow-lg);
+  border-radius: var(--radius-lg) 0 0 var(--radius-lg);
+  box-shadow: var(--shadow-float);
   outline: none;
 }
 
@@ -84,7 +81,7 @@
 
 .closeGlyph {
   font-family: var(--font-sans);
-  font-size: var(--font-size-xl);
+  font-size: var(--font-size-lg);
   line-height: var(--line-height-none);
   font-weight: var(--font-weight-regular);
 }
@@ -96,31 +93,18 @@
   min-width: 0;
 }
 
-.kicker {
-  font-family: var(--font-mono);
-  font-size: var(--font-size-2xs);
-  font-weight: var(--font-weight-semibold);
-  letter-spacing: var(--letter-spacing-wider);
-  color: var(--color-text-muted);
-  text-transform: uppercase;
-}
-
 .title {
   margin: var(--space-0);
-  font-family: var(--font-display);
-  font-size: var(--font-size-display-sm);
-  font-weight: var(--font-weight-black);
-  line-height: var(--line-height-none);
-  letter-spacing: var(--letter-spacing-tight);
-}
-
-.content[data-size="lg"] .title {
-  font-size: var(--font-size-display);
+  font-family: var(--font-sans);
+  font-size: var(--font-size-xl);
+  font-weight: var(--font-weight-semibold);
+  line-height: var(--line-height-tight);
+  letter-spacing: var(--letter-spacing-snug);
 }
 
 .description {
   margin: var(--space-1) var(--space-0) var(--space-0);
-  font-size: var(--font-size-sm);
+  font-size: var(--font-size-xs);
   line-height: var(--line-height-normal);
   color: var(--color-text-muted);
 }
@@ -143,7 +127,7 @@
   align-items: center;
   gap: var(--space-3);
   padding: var(--space-4) var(--space-8);
-  border-top: var(--border-width-thin) solid var(--color-border-strong);
+  border-top: var(--border-width-hair) solid var(--color-border);
   background-color: var(--color-surface);
 }
 
@@ -153,9 +137,5 @@
   .footer {
     padding-left: var(--space-4);
     padding-right: var(--space-4);
-  }
-
-  .content[data-size="lg"] .title {
-    font-size: var(--font-size-display-sm);
   }
 }

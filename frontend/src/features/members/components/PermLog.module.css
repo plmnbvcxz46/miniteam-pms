@@ -15,7 +15,7 @@
 }
 
 .kicker {
-  font-family: var(--font-mono);
+  font-family: var(--font-sans);
   font-size: var(--font-size-2xs);
   font-weight: var(--font-weight-semibold);
   color: var(--color-text-muted);
@@ -23,8 +23,8 @@
 
 .title {
   font-family: var(--font-sans);
-  font-size: var(--font-size-lg);
-  font-weight: var(--font-weight-black);
+  font-size: var(--font-size-md);
+  font-weight: var(--font-weight-bold);
 }
 
 .feed {

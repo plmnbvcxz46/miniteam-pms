@@ -33,7 +33,6 @@ export default function SchedulePanel({
 
   return (
     <Panel
-      kicker="// SCHEDULE"
       title="排期与依赖"
       headerRight={<span className={styles.unit}>单位（天）</span>}
     >
@@ -41,9 +40,9 @@ export default function SchedulePanel({
         <TaskBar task={task} activities={activities} today={today} />
       </div>
       <div className={styles.deps}>
-        <div className={styles.depHeading}>// PREDECESSORS</div>
+        <div className={styles.depHeading}>前置任务</div>
         {renderDeps(task.predecessors, "没有前置任务")}
-        <div className={styles.depHeading}>// SUCCESSORS</div>
+        <div className={styles.depHeading}>后续任务</div>
         {renderDeps(task.successors, "没有后续任务")}
       </div>
     </Panel>

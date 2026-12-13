@@ -107,7 +107,7 @@ export function AuthForm({ form }: AuthFormProps) {
 
       <Button
         type="submit"
-        variant="accent"
+        variant="primary"
         size="lg"
         fullWidth
         loading={submitting}

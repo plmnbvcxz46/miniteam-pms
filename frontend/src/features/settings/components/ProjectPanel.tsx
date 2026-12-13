@@ -26,7 +26,7 @@ export function ProjectPanel({ canEdit, ...options }: ProjectPanelProps) {
   return (
     <div className={styles.panel}>
       <form noValidate onSubmit={form.handleSave}>
-        <SettingsBlock kicker="PROJECT">
+        <SettingsBlock title="项目信息">
           <Field label="项目名称" error={form.nameError || undefined}>
             <Input
               readOnly={readOnly}

@@ -9,9 +9,9 @@ export interface MetricStripItem {
   unit?: string;
   /** 可选右下角补充说明 */
   sub?: string;
-  /** default 常态（首格自动反色）| alert 顶部信号橙条 + 告警色 */
+  /** default 常态 | alert 数值用深绿 */
   tone?: "default" | "alert";
-  /** 可选右上角徽标（如 风险） */
+  /** 可选右上角标签，如差值 Badge(accent) */
   badge?: ReactNode;
 }
 
@@ -20,7 +20,7 @@ export interface MetricStripProps {
   className?: string;
 }
 
-/** 4 格 KPI 指标条：首格反白、--font-size-figure 大号数字、支持 unit/sub/alert/badge */
+/** 数字格：每格一个标签和一个数值，格间 1px 浅线 */
 export function MetricStrip({ items, className }: MetricStripProps) {
   return (
     <div className={className ? `${styles.strip} ${className}` : styles.strip}>
@@ -31,7 +31,7 @@ export function MetricStrip({ items, className }: MetricStripProps) {
           data-tone={item.tone === "alert" ? "alert" : undefined}
         >
           <div className={styles.top}>
-            <span className={styles.label}>// {item.label}</span>
+            <span className={styles.label}>{item.label}</span>
             {item.badge != null && (
               <span className={styles.badge}>{item.badge}</span>
             )}

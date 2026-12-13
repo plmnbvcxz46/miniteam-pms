@@ -14,7 +14,6 @@ export default function WeeklyPanel({ items }: WeeklyPanelProps) {
 
   return (
     <Panel
-      kicker="// TASKS"
       title="完成任务"
       headerRight={<span className={styles.unit}>单位：项</span>}
     >

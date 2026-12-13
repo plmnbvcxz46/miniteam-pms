@@ -29,7 +29,7 @@ export function ReportsPage() {
     return (
       <PageState
         status="missing"
-        description="这一期没有存档，看不到当时的报表。"
+        description="这一期没有存档"
       />
     );
   }

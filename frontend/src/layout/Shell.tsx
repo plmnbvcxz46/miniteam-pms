@@ -69,21 +69,13 @@ export default function Shell() {
   return (
     <ToastHost>
       <div className={styles.shell} id="shell">
-        <aside className={styles.sidebar} id="index">
+        <header className={styles.masthead} id="masthead">
           <ProjectSwitch
             projects={projects}
             currentId={currentProject?.id ?? null}
             onSelect={selectProject}
             onCreate={() => setProjectFormOpen(true)}
           />
-          <SidebarNav
-            riskCount={riskCount}
-            onOpenSettings={() => setSettingsSection("people")}
-          />
-          {currentProject && <SummaryCard period={currentProject} />}
-        </aside>
-
-        <header className={styles.masthead} id="masthead">
           <IssueSwitch />
           <div className={styles.slot}>
             {currentProject && <WeekLine period={currentProject} />}
@@ -104,6 +96,14 @@ export default function Shell() {
             onOpenProfile={() => setSettingsSection("me")}
           />
         </header>
+
+        <aside className={styles.sidebar} id="index">
+          <SidebarNav
+            riskCount={riskCount}
+            onOpenSettings={() => setSettingsSection("people")}
+          />
+          {currentProject && <SummaryCard period={currentProject} />}
+        </aside>
 
         <main className={styles.main}>
           {currentProject ? (

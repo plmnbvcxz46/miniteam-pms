@@ -2,6 +2,7 @@ import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { useToast } from "../../../components/patterns/ToastHost";
 import { taskStatusOrder } from "../../../shared/constants/task";
+import type { ProgressPart } from "../../../components/ui/Progress";
 import type { TaskDetail } from "../../../shared/types/task";
 import { useAccess } from "../../../stores/access/useAccess";
 import { useMe } from "../../../stores/auth/useAuth";
@@ -44,13 +45,15 @@ export function useBoardPage() {
   );
 
   const allTasks = Object.values(taskMap).filter(canViewTask);
-  const blockedCount = allTasks.filter((t) => t.status === "BLOCKED").length;
-  const criticalCount = allTasks.filter(
-    (t) => t.critical && t.status !== "DONE",
-  ).length;
-  const kicker = `共 ${allTasks.length} 项 · ${
-    blockedCount > 0 ? `${blockedCount} 项阻塞` : "没有阻塞"
-  } · ${criticalCount} 项在关键路径`;
+  const countOf = (status: TaskDetail["status"]) =>
+    allTasks.filter((t) => t.status === status).length;
+  const doingCount = countOf("DOING");
+  const doneCount = countOf("DONE");
+  const parts: ProgressPart[] = [
+    { key: "done", label: "已完成", value: doneCount, tone: "ink" },
+    { key: "doing", label: "进行中", value: doingCount, tone: "accent" },
+    { key: "todo", label: "未开始", value: allTasks.length - doneCount - doingCount, tone: "open" },
+  ];
 
   const isDimmed = (task: TaskDetail) => {
     if (filter === "mine") return task.assignee?.id !== currentUser.id;
@@ -75,7 +78,8 @@ export function useBoardPage() {
   return {
     filter,
     setFilter,
-    kicker,
+    total: allTasks.length,
+    parts,
     today,
     isPast,
     columns,

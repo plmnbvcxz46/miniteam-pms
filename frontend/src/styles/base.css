@@ -19,7 +19,7 @@ body {
 body {
   margin: 0;
   font-family: var(--font-sans);
-  font-size: var(--font-size-md);
+  font-size: var(--font-size-sm);
   line-height: var(--line-height-normal);
   font-variant-numeric: tabular-nums;
 }

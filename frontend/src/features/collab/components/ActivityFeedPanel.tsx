@@ -79,14 +79,13 @@ export function ActivityFeedPanel({
 
   return (
     <Panel
-      variant="dark"
-      kicker="// ACTIVITY"
+      variant="tint"
       title="动态"
       headerRight={<span className={styles.count}>{activities.length}</span>}
       className={className}
     >
       <ActivityFeed
-        surface="dark"
+        surface="light"
         items={items}
         activeId={activeActivityId}
         autoScrollTop

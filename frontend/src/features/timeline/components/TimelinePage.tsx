@@ -12,7 +12,7 @@ export function TimelinePage() {
     return (
       <PageState
         status="missing"
-        description="这一期没有存档，看不到当时的时间线。"
+        description="这一期没有存档"
       />
     );
   }
@@ -26,7 +26,9 @@ export function TimelinePage() {
   return (
     <section className={styles.page}>
       <TimelineHeader
-        kicker={page.kicker}
+        plannedEnd={page.forecast.planEnd}
+        predictedEnd={page.forecast.predictedEnd}
+        delayDays={page.forecast.delayDays}
         scale={page.scale}
         onChangeScale={page.setScale}
         onCreateTask={page.onCreateTask}

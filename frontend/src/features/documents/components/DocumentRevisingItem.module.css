@@ -32,7 +32,7 @@
 }
 
 .row[aria-selected="true"] {
-  background-color: var(--comp-inverse-bg);
+  background-color: var(--color-surface-inverse);
   color: var(--comp-inverse-text);
   border-bottom-color: var(--comp-inverse-border-subtle);
 }
@@ -49,8 +49,8 @@
 }
 
 .docTitle {
-  font-weight: var(--font-weight-black);
-  font-size: var(--font-size-lg);
+  font-weight: var(--font-weight-bold);
+  font-size: var(--font-size-md);
   line-height: var(--line-height-tight);
   white-space: nowrap;
   overflow: hidden;
@@ -58,7 +58,7 @@
 }
 
 .docMeta {
-  font-family: var(--font-mono);
+  font-family: var(--font-sans);
   font-size: var(--font-size-2xs);
   color: var(--color-text-muted);
   white-space: nowrap;
@@ -107,13 +107,13 @@
 .barOver {
   border: var(--border-width-thin) solid var(--color-border-strong);
   border-left: 0;
-  background-image: var(--comp-pattern-warn);
+  background-color: var(--comp-status-late-bg);
 }
 
 .row[aria-selected="true"] .barOver {
   border-color: var(--comp-inverse-border);
   border-left: 0;
-  background-image: var(--comp-pattern-warn-inverse);
+  background-color: var(--comp-status-late-bg);
 }
 
 .now {
@@ -129,7 +129,7 @@
   position: absolute;
   top: var(--space-0-5);
   padding-left: var(--space-1-5);
-  font-family: var(--font-mono);
+  font-family: var(--font-sans);
   font-size: var(--font-size-2xs);
   line-height: var(--line-height-none);
   white-space: nowrap;
@@ -137,7 +137,7 @@
 }
 
 .dueLabel[data-late="true"] {
-  color: var(--color-accent-text);
+  color: var(--color-accent);
 }
 
 .row[aria-selected="true"] .dueLabel {
@@ -145,14 +145,15 @@
 }
 
 .row[aria-selected="true"] .dueLabel[data-late="true"] {
-  color: var(--color-accent);
+  color: var(--comp-inverse-text);
+  text-decoration: underline;
 }
 
 .version {
   text-align: right;
-  font-family: var(--font-mono);
-  font-weight: var(--font-weight-heavy);
-  font-size: var(--font-size-2xl);
+  font-family: var(--font-sans);
+  font-weight: var(--font-weight-bold);
+  font-size: var(--font-size-xl);
   line-height: var(--line-height-none);
   letter-spacing: var(--letter-spacing-snug);
 }
@@ -163,7 +164,7 @@
 }
 
 .statusText {
-  font-family: var(--font-mono);
+  font-family: var(--font-sans);
   font-size: var(--font-size-2xs);
   font-weight: var(--font-weight-semibold);
   color: var(--color-text-muted);

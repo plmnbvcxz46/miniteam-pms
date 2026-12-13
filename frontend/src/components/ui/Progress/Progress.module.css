@@ -1,23 +1,22 @@
-/* 进度条原语：基于 radix-ui Progress，支持 solid（单轨/超载线）、dual（单轨双层对比）、segmented（分段格子） */
+/* 进度条：基于 radix-ui Progress。bar 细条（可带上限线），stack 数量构成，segmented 按周格子，dual 时间与完成两层 */
 .root {
   position: relative;
   display: block;
   width: 100%;
-  overflow: hidden;
-  border-radius: var(--radius-none);
 }
 
 .root[data-fixed-segments="true"] {
   width: auto;
 }
 
-/* ---------- 变体 1：solid（单轨进度条 + 可选上限线） ---------- */
-.solidTrack {
+/* ---------- bar：4px 细条 ---------- */
+.barTrack,
+.dualTrack {
   position: relative;
   width: 100%;
-  height: 12px;
-  background-color: var(--color-surface);
-  border: var(--border-width-thin) solid var(--color-border-strong);
+  height: 4px;
+  border-radius: var(--radius-full);
+  background-color: var(--color-border);
   overflow: hidden;
 }
 
@@ -25,18 +24,29 @@
 .dualIndicator {
   display: block;
   height: 100%;
+  border-radius: var(--radius-full);
   background-color: var(--color-surface-inverse);
   transition-property: width, background-color;
   transition-duration: var(--duration-normal);
   transition-timing-function: var(--ease-standard);
 }
 
-.root[data-tone="warning"] .indicator {
-  background-color: var(--color-warning);
+.root[data-tone="accent"] .indicator,
+.root[data-tone="warning"] .indicator,
+.root[data-striped="true"] .indicator {
+  background-color: var(--color-accent);
 }
 
-.root[data-striped="true"] .indicator {
-  background-image: var(--comp-pattern-warn);
+.root[data-tone="accent"] .barTrack {
+  background-color: var(--color-track);
+}
+
+.root[data-surface="inverse"] .barTrack {
+  background-color: var(--color-border-inverse-subtle);
+}
+
+.root[data-surface="inverse"] .indicator {
+  background-color: var(--color-text-inverse);
 }
 
 .thresholdLine {
@@ -44,21 +54,12 @@
   top: 0;
   bottom: 0;
   width: var(--border-width-thick);
-  background-color: var(--color-accent-text);
+  background-color: var(--color-border-strong);
   transform: translateX(-50%);
   pointer-events: none;
 }
 
-/* ---------- 变体 2：dual（单轨叠加时间斜纹 + 完成实底对比条） ---------- */
-.dualTrack {
-  position: relative;
-  width: 100%;
-  height: 8px;
-  background-color: var(--color-surface);
-  border: var(--border-width-thin) solid var(--color-border-strong);
-  overflow: hidden;
-}
-
+/* ---------- dual：时间进度（浅灰绿）+ 完成进度（深绿） ---------- */
 .secondaryFill,
 .dualIndicator {
   position: absolute;
@@ -70,26 +71,29 @@
 .secondaryFill {
   display: block;
   height: 100%;
-  background-image: var(--comp-pattern-past);
+  background-color: var(--color-track);
   transition-property: width;
   transition-duration: var(--duration-normal);
   transition-timing-function: var(--ease-standard);
 }
 
+.dualIndicator {
+  background-color: var(--color-accent);
+}
+
 .root[data-surface="inverse"] .dualTrack {
-  background-color: var(--color-surface-inverse);
-  border-color: var(--color-border-inverse);
+  background-color: var(--color-border-inverse-subtle);
 }
 
 .root[data-surface="inverse"] .secondaryFill {
-  background-image: var(--comp-pattern-time-inverse);
+  background-color: var(--color-text-inverse-muted);
 }
 
 .root[data-surface="inverse"] .dualIndicator {
-  background-color: var(--color-border-inverse);
+  background-color: var(--color-text-inverse);
 }
 
-/* ---------- 变体 3：segmented（按周/按期分段格子条） ---------- */
+/* ---------- segmented：按周格子，已过为墨色，本周深绿描边 ---------- */
 .segmentGrid {
   display: grid;
   grid-auto-flow: column;
@@ -102,8 +106,9 @@
 .segmentCell {
   display: block;
   height: 100%;
-  border: var(--border-width-thin) solid var(--color-border-strong);
-  background-color: var(--color-surface);
+  border: var(--border-width-hair) solid var(--color-border-strong);
+  border-radius: var(--radius-xs);
+  background-color: var(--color-surface-raised);
 }
 
 .segmentCell[data-seg-state="past"] {
@@ -113,4 +118,31 @@
 .segmentCell[data-seg-state="today"] {
   border: var(--border-width-thick) solid var(--color-accent);
   background-color: transparent;
+}
+
+/* ---------- stack：按数量比例分段，段间留 2px ---------- */
+.stack {
+  display: flex;
+  gap: var(--space-0-5);
+  height: 10px;
+}
+
+.part {
+  flex-basis: 0;
+  min-width: 4px;
+  border: var(--border-width-thin) solid var(--color-border-strong);
+  border-radius: var(--radius-xs);
+}
+
+.part[data-tone="ink"] {
+  background-color: var(--color-surface-inverse);
+}
+
+.part[data-tone="accent"] {
+  border-color: var(--color-accent);
+  background-color: var(--color-accent);
+}
+
+.part[data-tone="open"] {
+  background-color: var(--color-surface-raised);
 }

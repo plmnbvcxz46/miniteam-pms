@@ -1,0 +1,34 @@
+/* 圆形头像：实线圈为负责人，虚线圈为未分配，内写姓氏 */
+.avatar {
+  display: inline-grid;
+  flex-shrink: 0;
+  place-items: center;
+  border: var(--border-width-thin) solid currentColor;
+  border-radius: var(--radius-full);
+  font-family: var(--font-sans);
+  font-weight: var(--font-weight-semibold);
+  line-height: var(--line-height-none);
+  user-select: none;
+}
+
+.avatar[data-open="true"] {
+  border-style: dashed;
+}
+
+.avatar[data-size="sm"] {
+  width: 24px;
+  height: 24px;
+  font-size: var(--font-size-2xs);
+}
+
+.avatar[data-size="md"] {
+  width: 28px;
+  height: 28px;
+  font-size: var(--font-size-xs);
+}
+
+.avatar[data-size="lg"] {
+  width: 32px;
+  height: 32px;
+  font-size: var(--font-size-sm);
+}

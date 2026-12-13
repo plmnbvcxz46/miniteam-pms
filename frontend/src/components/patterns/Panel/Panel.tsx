@@ -1,16 +1,16 @@
 import type { ReactNode } from "react";
 import styles from "./Panel.module.css";
 
-export type PanelVariant = "default" | "flat" | "dark";
+export type PanelVariant = "plain" | "card" | "tint";
 
 export interface PanelProps {
-  /** 面板视觉变体：default（暖纸带内边距）| flat（无内边距）| dark（反色墨底） */
+  /** 视觉变体：plain（无底，标题下 2px 墨线，默认）| card（白底圆角卡片）| tint（浅灰绿底） */
   variant?: PanelVariant;
-  /** 可选上方小标（如 // TODAY） */
-  kicker?: ReactNode;
-  /** 可选中文主标题 */
+  /** 可选大号计数，放在标题前 */
+  count?: ReactNode;
+  /** 区块标题，用中文短词 */
   title?: ReactNode;
-  /** 可选头部右侧操作或计数区域 */
+  /** 标题行右侧操作或图例 */
   headerRight?: ReactNode;
   /** 内容区是否开启纵向内联滚动 */
   scrollable?: boolean;
@@ -19,15 +19,15 @@ export interface PanelProps {
 }
 
 export function Panel({
-  variant = "default",
-  kicker,
+  variant = "plain",
+  count,
   title,
   headerRight,
   scrollable = false,
   className,
   children,
 }: PanelProps) {
-  const hasHeader = kicker != null || title != null || headerRight != null;
+  const hasHeader = count != null || title != null || headerRight != null;
 
   return (
     <section
@@ -37,10 +37,8 @@ export function Panel({
     >
       {hasHeader && (
         <header className={styles.header}>
-          <div className={styles.heading}>
-            {kicker != null && <span className={styles.kicker}>{kicker}</span>}
-            {title != null && <h2 className={styles.title}>{title}</h2>}
-          </div>
+          {count != null && <span className={styles.count}>{count}</span>}
+          {title != null && <h2 className={styles.title}>{title}</h2>}
           {headerRight != null && (
             <div className={styles.headerRight}>{headerRight}</div>
           )}

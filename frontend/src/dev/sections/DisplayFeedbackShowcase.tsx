@@ -57,7 +57,7 @@ export function DisplayFeedbackShowcase() {
     <>
       <section className={styles.panel}>
         <div className={styles.panelHead}>
-          <div className={styles.panelHeading}><span className={styles.kicker}>// BADGE</span><h2 className={styles.panelTitle}>Badge 状态与分类徽标</h2></div>
+          <div className={styles.panelHeading}><h2 className={styles.panelTitle}>Badge 状态与分类徽标</h2></div>
           <p className={styles.panelNote}>solid（墨底常态）/ outline（墨框）/ muted（弱化）/ accent（信号橙，仅用于需注意状态）</p>
         </div>
         <div className={styles.formGrid}>
@@ -75,7 +75,7 @@ export function DisplayFeedbackShowcase() {
 
       <section className={styles.panel}>
         <div className={styles.panelHead}>
-          <div className={styles.panelHeading}><span className={styles.kicker}>// ALERT</span><h2 className={styles.panelTitle}>Alert 行内与横幅提示</h2></div>
+          <div className={styles.panelHeading}><h2 className={styles.panelTitle}>Alert 行内与横幅提示</h2></div>
           <p className={styles.panelNote}>inline / banner × info（中性色）/ warning（信号橙）/ danger（信号橙）</p>
         </div>
         <div className={styles.fieldStack}>
@@ -89,7 +89,7 @@ export function DisplayFeedbackShowcase() {
 
       <section className={styles.panel}>
         <div className={styles.panelHead}>
-          <div className={styles.panelHeading}><span className={styles.kicker}>// TABS · RADIX UI</span><h2 className={styles.panelTitle}>Tabs 平铺报刊风标签页</h2></div>
+          <div className={styles.panelHeading}><h2 className={styles.panelTitle}>Tabs 平铺报刊风标签页</h2></div>
           <p className={styles.panelNote}>基于 radix-ui Tabs · 墨底反白激活态 · 支持方向键切换与单项禁用</p>
         </div>
         <DemoTabs defaultValue="me">

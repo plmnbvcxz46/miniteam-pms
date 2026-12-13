@@ -83,7 +83,7 @@
 
 .moreTags {
   flex: none;
-  font-family: var(--font-mono);
+  font-family: var(--font-sans);
   font-size: var(--font-size-2xs);
   font-weight: var(--font-weight-semibold);
   color: var(--color-text-muted);
@@ -94,7 +94,7 @@
   align-items: center;
   justify-content: flex-end;
   gap: var(--space-2);
-  font-family: var(--font-mono);
+  font-family: var(--font-sans);
   font-size: var(--font-size-xs);
   font-weight: var(--font-weight-semibold);
   line-height: var(--line-height-none);
@@ -102,7 +102,7 @@
 }
 
 .load[data-over="true"] {
-  color: var(--color-warning-text);
+  color: var(--color-accent);
 }
 
 .optionRow[data-state="miss"] .name,

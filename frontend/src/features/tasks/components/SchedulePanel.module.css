@@ -1,6 +1,6 @@
 /* 排期与依赖面板：任务进度条与上下游依赖列表 */
 .unit {
-  font-family: var(--font-mono);
+  font-family: var(--font-sans);
   font-size: var(--font-size-2xs);
   color: var(--color-text-muted);
 }
@@ -20,7 +20,7 @@
 }
 
 .depHeading {
-  font-family: var(--font-mono);
+  font-family: var(--font-sans);
   font-size: var(--font-size-2xs);
   font-weight: var(--font-weight-semibold);
   color: var(--color-text-muted);
@@ -28,7 +28,7 @@
 }
 
 .empty {
-  font-family: var(--font-mono);
+  font-family: var(--font-sans);
   font-size: var(--font-size-xs);
   color: var(--color-text-muted);
   padding: var(--space-2) var(--space-0);

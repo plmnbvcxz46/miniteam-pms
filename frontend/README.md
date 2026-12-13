@@ -46,7 +46,7 @@ frontend/
     │   ├── base.css                 # Reset、color-scheme、基础排版、:focus-visible、.sr-only、reduced-motion
     │   └── main.css                 # 统一样式入口：tokens/*.css → base.css
     ├── components/
-    │   ├── ui/                      # 19 项无业务基础组件（Alert/Button/Drawer/Input/Progress/Select/Tabs/Toast 等）
+    │   ├── ui/                      # 20 项无业务基础组件（Alert/Avatar/Button/Drawer/Input/Progress/Select/Tabs/Toast 等）
     │   └── patterns/                # 跨模块业务范式组件（PageHeader/Panel/FormDrawer/SearchDropdown/TaskBar/MetricStrip 等）
     ├── features/                    # 按业务域收敛的页面、局部组件、领域 hooks 与工具函数（共 11 个域）
     │   ├── auth/                    # 登录与注册
@@ -97,7 +97,7 @@ frontend/
 
 1. **单向依赖红线（`eslint.config.js` 拦截）**：`features/*` → `components/patterns/*` → `components/ui/*` → `styles/tokens/*`；各 `features/<域>/` 之间禁止互引；`*.tsx` 组件内禁止直接导入 `services/*`。
 2. **UI 组件库引入**：统一从 `"radix-ui"` 单包具名导入，不引入独立 `@radix-ui/*` 分包，不私自新增重型第三方依赖。
-3. **样式与 Token 红线（`stylelint.config.mjs` 校验）**：统一使用 `*.module.css` 与 `data-*` 状态属性；禁止引用 `--gray-*` / `--signal-*` 原始色板或写死色值；传给 `components/ui/` 的 `className` **仅限布局属性**（边距、尺寸、定位），不得覆盖视觉风格。
+3. **样式与 Token 红线（`stylelint.config.mjs` 校验）**：统一使用 `*.module.css` 与 `data-*` 状态属性；禁止引用 `--gray-*` / `--green-*` / `--red-*` 原始色板或写死色值；传给 `components/ui/` 的 `className` **仅限布局属性**（边距、尺寸、定位），不得覆盖视觉风格。
 4. **体量门禁**：`.ts` / `.tsx`（覆盖 `components`、`dev`、`features`、`layout`、`services`、`stores`）及样式文件有效行数建议 **≤ 150 行**、硬上限 **250 行**；单函数有效行数 **≤ 80 行**。
 
 详细约定请参阅：

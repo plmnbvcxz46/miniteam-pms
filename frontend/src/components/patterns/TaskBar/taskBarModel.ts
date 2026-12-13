@@ -17,7 +17,7 @@ export interface TimeSpan {
 
 /**
  * 框内填充：
- * ink 实心黑（正常用掉的时间）/ warn 橙色斜纹（阻塞、逾期，未完成）/ past 黑色斜纹（已完成任务的历史异常）
+ * ink 墨色（正常用掉的时间）/ warn 深绿（阻塞、逾期，未完成）/ past 浅绿（已完成任务当时的阻塞、超期）
  */
 export interface BarFill extends TimeSpan {
   kind: "ink" | "warn" | "past";

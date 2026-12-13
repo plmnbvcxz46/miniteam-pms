@@ -17,7 +17,7 @@ export function MePanel() {
   return (
     <div className={styles.panel}>
       <form noValidate onSubmit={form.handleSave}>
-        <SettingsBlock kicker="IDENTITY">
+        <SettingsBlock title="基本信息">
           <Field label="姓名" error={form.errors.name || undefined}>
             <Input
               value={form.realName}
@@ -63,7 +63,7 @@ export function MePanel() {
           </Alert>
         )}
       </form>
-      <SettingsBlock kicker="SECURITY">
+      <SettingsBlock title="密码">
         <Field label="密码" align="top" htmlFor="settings-password">
           {changingPassword ? (
             <PasswordForm

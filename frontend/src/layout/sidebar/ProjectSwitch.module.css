@@ -1,18 +1,23 @@
-/* 侧栏顶部项目切换触发器与列表项 */
+/* 顶栏左侧：品牌字标（与侧栏同宽）+ 当前项目切换 */
+.brand {
+  width: 184px;
+}
+
 .trigger {
   box-sizing: border-box;
   display: flex;
   align-items: center;
   gap: var(--space-2);
-  width: 100%;
-  padding: var(--space-2) var(--space-3);
+  max-width: 280px;
+  height: 32px;
+  padding: var(--space-0) var(--space-3);
   border: 0;
-  border-radius: var(--radius-none);
-  background-color: var(--color-surface-inverse);
-  color: var(--color-text-inverse);
-  font-family: var(--font-display);
-  font-weight: var(--font-weight-black);
-  font-size: var(--font-size-lg);
+  border-radius: var(--radius-full);
+  background-color: transparent;
+  color: var(--color-text);
+  font-family: var(--font-sans);
+  font-weight: var(--font-weight-semibold);
+  font-size: var(--font-size-sm);
   letter-spacing: var(--letter-spacing-normal);
   cursor: pointer;
   transition-property: background-color;
@@ -26,7 +31,7 @@
 }
 
 .trigger:hover {
-  background-color: var(--color-surface-inverse-hover);
+  background-color: var(--color-bg-subtle);
 }
 
 .projectName {
@@ -57,7 +62,7 @@
 }
 
 .status {
-  font-family: var(--font-mono);
+  font-family: var(--font-sans);
   font-size: var(--font-size-2xs);
   font-weight: var(--font-weight-semibold);
   letter-spacing: var(--letter-spacing-wide);
@@ -66,7 +71,7 @@
 
 .name {
   grid-column: 2;
-  font-size: var(--font-size-md);
+  font-size: var(--font-size-sm);
   font-weight: var(--font-weight-semibold);
   line-height: var(--line-height-normal);
   color: var(--color-text);
@@ -74,7 +79,7 @@
 
 .meta {
   grid-column: 2 / 4;
-  font-family: var(--font-mono);
+  font-family: var(--font-sans);
   font-size: var(--font-size-2xs);
   letter-spacing: var(--letter-spacing-wide);
   color: var(--color-text-muted);
@@ -109,7 +114,7 @@
 
 .item[aria-current="true"] .status {
   grid-row: 1 / span 2;
-  color: var(--color-accent-text);
+  color: var(--color-accent);
 }
 
 .item[aria-current="true"] .status::after {

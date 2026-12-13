@@ -18,8 +18,8 @@ export function toMonthDay(date: string, preserveZero = true): string {
   return `${month}.${day}`;
 }
 
-/** 格式化顶部 Kicker 文案 */
-export function formatKicker(
+/** 页头右侧短标签：第 05/10 周 · 完成 3/12 */
+export function formatSummary(
   summary: ReportSummary,
   period?: ProjectPeriod,
   today?: string,
@@ -33,7 +33,7 @@ export function formatKicker(
   } else {
     weekLabel = `已过计划周期（共 ${summary.totalWeeks} 周）`;
   }
-  return `${weekLabel} · 已完成 ${summary.done} / ${summary.total} 项 · 剩余 ${summary.remaining} 项`;
+  return `${weekLabel} · 完成 ${summary.done}/${summary.total}`;
 }
 
 /** 格式化延期天数文案 */

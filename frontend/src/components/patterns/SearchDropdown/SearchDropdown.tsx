@@ -39,7 +39,7 @@ export interface SearchDropdownProps<T> {
   /** 什么时候掉出面板：聚焦就开，或者有输入才开（默认） */
   openOn?: "focus" | "input";
 
-  /** 面板头部左边的词，前面自动带 // */
+  /** 面板标题行左侧的名称，如“成员” */
   headWord: string;
   /** 面板头部右边的结果数，默认是 items 的数量 */
   count?: ReactNode;

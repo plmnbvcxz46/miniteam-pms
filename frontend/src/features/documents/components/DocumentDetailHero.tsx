@@ -20,7 +20,6 @@ export default function DocumentDetailHero({
   return (
     <HeroCard
       tone={isLate ? "alert" : "surface"}
-      kicker={doc.n}
       badge={
         isLate ? (
           <Badge variant="solid" size="sm">

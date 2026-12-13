@@ -12,12 +12,8 @@ export type PageStateStatus = "loading" | "missing" | "error" | "empty";
 export interface PageStateProps {
   /** 页面状态：loading（加载中）| missing（往期无存档）| error（加载失败）| empty（无数据） */
   status: PageStateStatus;
-  /** 可选页头刊头小标 */
-  kicker?: ReactNode;
-  /** 可选页头主标题 */
+  /** 可选页面名称，传了就显示页头 */
   title?: ReactNode;
-  /** 可选页头信号橙强调词 */
-  accentTitle?: ReactNode;
   /** 状态说明文案 */
   description?: ReactNode;
   /** 可选自定义操作槽 */
@@ -31,9 +27,7 @@ export interface PageStateProps {
 
 export function PageState({
   status,
-  kicker,
   title,
-  accentTitle,
   description,
   action,
   onRetry,
@@ -51,7 +45,7 @@ export function PageState({
   return (
     <section className={className ? `${styles.root} ${className}` : styles.root}>
       {title != null && (
-        <PageHeader kicker={kicker} title={title} accentTitle={accentTitle} />
+        <PageHeader title={title} />
       )}
 
       {status === "loading" && (

@@ -31,7 +31,7 @@ interface PanelProps<T> {
   onPickFooter: () => void;
 }
 
-/** 浮层内容：黑底头部（// 词 + 结果数）、可滚动结果列表、可选固定末行 */
+/** 浮层内容：标题行（名称 + 结果数）、可滚动结果列表、可选固定末行 */
 export function SearchDropdownPanel<T>(props: PanelProps<T>) {
   const { rows, activeIdx, footer } = props;
   const keepFocus = (e: { preventDefault: () => void }) => e.preventDefault();
@@ -39,7 +39,7 @@ export function SearchDropdownPanel<T>(props: PanelProps<T>) {
   return (
     <>
       <div className={styles.head} aria-hidden="true">
-        <span>// {props.headWord}</span>
+        <span>{props.headWord}</span>
         <em>{props.count}</em>
       </div>
       <div role="listbox" id={props.listId} aria-labelledby={props.labelId}>

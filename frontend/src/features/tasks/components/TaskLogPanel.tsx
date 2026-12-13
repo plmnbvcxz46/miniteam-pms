@@ -20,9 +20,9 @@ export default function TaskLogPanel({ activities, today }: TaskLogPanelProps) {
   }));
 
   return (
-    <Panel variant="dark" kicker="// LOG" title="操作记录">
+    <Panel variant="tint" title="操作记录">
       <ActivityFeed
-        surface="dark"
+        surface="light"
         items={items}
         emptyText="暂无操作记录"
         className={styles.feed}

@@ -1,38 +1,26 @@
-/* Level 3：组件色与纹理（仅确有必要；只允许引用 Level 2 语义色，严禁直引原始色板） */
+/* Level 3：组件色（只允许引用 Level 2 语义色，严禁直引原始色板） */
 :root {
-  /* 局部反色面板与选中块 */
-  --comp-inverse-bg: var(--color-surface-inverse);
+  /* 深绿强调块（逾期卡、强调行、深色面板）上的配色 */
+  --comp-inverse-bg: var(--color-accent);
   --comp-inverse-text: var(--color-text-inverse);
   --comp-inverse-text-muted: var(--color-text-inverse-muted);
   --comp-inverse-border: var(--color-border-inverse);
   --comp-inverse-border-subtle: var(--color-border-inverse-subtle);
 
-  /* 斜纹状态纹理 */
-  --comp-pattern-warn: repeating-linear-gradient(
-    135deg,
-    var(--color-warning) 0 3px,
-    var(--color-surface) 3px 6px
-  );
-  --comp-pattern-warn-inverse: repeating-linear-gradient(
-    135deg,
-    var(--color-warning) 0 3px,
-    var(--color-surface-inverse) 3px 6px
-  );
-  --comp-pattern-past: repeating-linear-gradient(
-    135deg,
-    var(--color-border-strong) 0 3px,
-    var(--color-surface) 3px 6px
-  );
-  --comp-pattern-time-inverse: repeating-linear-gradient(
-    -45deg,
-    var(--color-border-inverse) 0 1.5px,
-    transparent 1.5px 4px
-  );
-
-  /* 抽屉与弹窗半色调点阵遮罩 */
-  --comp-backdrop-dot: radial-gradient(
-    circle,
-    var(--color-text-muted) 0 0.8px,
-    transparent 1.1px
-  );
+  /* 任务状态：任务卡、任务条、周视图、图例共用 */
+  --comp-status-late-bg: var(--color-accent);
+  --comp-status-late-edge: var(--color-accent);
+  --comp-status-late-line: solid;
+  --comp-status-doing-bg: var(--color-surface-tint);
+  --comp-status-doing-edge: var(--color-surface-tint);
+  --comp-status-doing-line: solid;
+  --comp-status-todo-bg: var(--color-surface-raised);
+  --comp-status-todo-edge: var(--color-border-strong);
+  --comp-status-todo-line: solid;
+  --comp-status-wait-bg: var(--color-surface-raised);
+  --comp-status-wait-edge: var(--color-border-dashed);
+  --comp-status-wait-line: dashed;
+  --comp-status-done-bg: var(--color-surface-inverse);
+  --comp-status-done-edge: var(--color-surface-inverse);
+  --comp-status-done-line: solid;
 }

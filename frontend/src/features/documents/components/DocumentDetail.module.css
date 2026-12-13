@@ -20,17 +20,17 @@
 }
 
 .heroFigure {
-  font-family: var(--font-mono);
-  font-weight: var(--font-weight-heavy);
+  font-family: var(--font-sans);
+  font-weight: var(--font-weight-bold);
   font-size: var(--font-size-figure);
   line-height: var(--line-height-solid);
-  letter-spacing: var(--letter-spacing-tighter);
+  letter-spacing: var(--letter-spacing-figure);
 }
 
 .heroSub {
-  font-family: var(--font-mono);
+  font-family: var(--font-sans);
   font-size: var(--font-size-xs);
-  font-weight: var(--font-weight-heavy);
+  font-weight: var(--font-weight-bold);
   line-height: var(--line-height-normal);
 }
 
@@ -39,8 +39,9 @@
   flex-direction: column;
   flex: 1;
   min-height: 0;
-  border: var(--border-width-thin) solid var(--color-border-strong);
-  background-color: var(--color-surface);
+  border: var(--border-width-hair) solid var(--color-border);
+  border-radius: var(--radius-md);
+  background-color: var(--color-surface-raised);
 }
 
 .facts {
@@ -50,11 +51,11 @@
   margin: var(--space-0);
   padding: var(--space-3) var(--space-4);
   border-bottom: var(--border-width-thin) solid var(--color-border-strong);
-  font-size: var(--font-size-md);
+  font-size: var(--font-size-sm);
 }
 
 .factLabel {
-  font-family: var(--font-mono);
+  font-family: var(--font-sans);
   font-size: var(--font-size-2xs);
   color: var(--color-text-muted);
   align-self: center;
@@ -88,7 +89,7 @@
 }
 
 .taskLink:hover {
-  color: var(--color-accent-text);
+  color: var(--color-accent);
 }
 
 .taskLink:focus-visible {

@@ -17,8 +17,6 @@ export interface DrawerContentProps
   > {
   /** 抽屉宽度：md（640px 表单抽屉，默认）| lg（880px 设置抽屉） */
   size?: DrawerSize;
-  /** 可选上方英文小标（// WORD） */
-  kicker?: ReactNode;
   /** 抽屉主标题（必填，提供无障碍对话框名称） */
   title: ReactNode;
   /** 可选副标题/说明 */
@@ -31,7 +29,6 @@ export interface DrawerContentProps
 
 export function DrawerContent({
   size = "md",
-  kicker,
   title,
   description,
   headerExtra,
@@ -56,7 +53,6 @@ export function DrawerContent({
         <header className={styles.header}>
           <div className={styles.headerTop}>
             <div className={styles.titleBlock}>
-              {kicker != null && <span className={styles.kicker}>{kicker}</span>}
               <RadixDialog.Title className={styles.title}>
                 {title}
               </RadixDialog.Title>
@@ -77,7 +73,7 @@ export function DrawerContent({
           {headerExtra != null && (
             <div className={styles.headerExtra}>{headerExtra}</div>
           )}
-          <Separator variant="masthead" />
+          <Separator variant="rule" />
         </header>
 
         <div className={styles.body}>{children}</div>

@@ -1,8 +1,8 @@
 /* 个人负责任务面板内容样式（仅使用语义 Token） */
 .total {
-  font-family: var(--font-mono);
-  font-weight: var(--font-weight-heavy);
-  font-size: var(--font-size-2xl);
+  font-family: var(--font-sans);
+  font-weight: var(--font-weight-bold);
+  font-size: var(--font-size-xl);
   line-height: var(--line-height-solid);
   letter-spacing: var(--letter-spacing-snug);
 }
@@ -32,15 +32,15 @@
   display: inline-flex;
   align-items: center;
   gap: var(--space-1-5);
-  font-family: var(--font-mono);
+  font-family: var(--font-sans);
   font-size: var(--font-size-xs);
   font-weight: var(--font-weight-semibold);
 }
 
 .statNum {
-  font-family: var(--font-mono);
-  font-size: var(--font-size-2xl);
-  font-weight: var(--font-weight-heavy);
+  font-family: var(--font-sans);
+  font-size: var(--font-size-xl);
+  font-weight: var(--font-weight-bold);
   line-height: var(--line-height-none);
   letter-spacing: var(--letter-spacing-snug);
 }
@@ -53,7 +53,8 @@
   display: inline-block;
   flex-shrink: 0;
   width: 14px;
-  height: 8px;
+  height: 10px;
+  border-radius: var(--radius-full);
   border: var(--border-width-thin) solid var(--color-border-strong);
 }
 
@@ -62,7 +63,7 @@
 }
 
 .swatch[data-status="BLOCKED"] {
-  background-image: var(--comp-pattern-warn);
+  background-color: var(--comp-status-late-bg);
 }
 
 .swatch[data-status="DONE"] {
@@ -87,7 +88,7 @@
 
 .taskNo,
 .taskStatus {
-  font-family: var(--font-mono);
+  font-family: var(--font-sans);
   font-size: var(--font-size-xs);
   font-weight: var(--font-weight-semibold);
 }

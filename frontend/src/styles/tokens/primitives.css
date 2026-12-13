@@ -1,21 +1,23 @@
 /* Level 1：原始色板（Primitives）
-   仅允许被 semantic.css 引用；严禁组件或业务样式直接引用 --gray-* / --signal-*。 */
+   仅允许被 semantic.css 引用；严禁组件或业务样式直接引用 --gray-* / --green-* / --red-*。 */
 :root {
-  /* 暖纸中性色阶 */
+  /* 灰绿中性色阶 */
   --gray-0: #ffffff;
-  --gray-50: #fafaf7;
-  --gray-100: #f2f1ec;
-  --gray-200: #e4e3dc;
-  --gray-300: #cfcec8;
-  --gray-350: #c4c2bb;
-  --gray-400: #8f8d86;
-  --gray-600: #5e5e5e;
-  --gray-700: #3a3a3a;
-  --gray-800: #2a2a2a;
-  --gray-950: #0a0a0a;
+  --gray-50: #f8f9f6;
+  --gray-100: #eef0ec;
+  --gray-200: #e4e8e3;
+  --gray-300: #d3d9d2;
+  --gray-400: #7f8983;
+  --gray-600: #525e57;
+  --gray-800: #2a2e2c;
+  --gray-950: #111111;
 
-  /* 信号橙色阶（全站唯一强调色相） */
-  --signal-400: #ff7442;
-  --signal-500: #ff5a1f;
-  --signal-700: #b83a00;
+  /* 深绿色阶（全站唯一强调色相） */
+  --green-100: #d5ddd4;
+  --green-200: #b7c4b6;
+  --green-700: #1f5640;
+  --green-800: #173f2f;
+
+  /* 砖红：只用于错误和破坏性操作 */
+  --red-700: #a5372a;
 }

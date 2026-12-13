@@ -22,23 +22,23 @@
 
 .heroFigure {
   margin-top: auto;
-  font-family: var(--font-mono);
+  font-family: var(--font-sans);
   font-size: var(--font-size-figure);
-  font-weight: var(--font-weight-heavy);
+  font-weight: var(--font-weight-bold);
   line-height: var(--line-height-solid);
-  letter-spacing: var(--letter-spacing-tighter);
+  letter-spacing: var(--letter-spacing-figure);
 }
 
 .heroNote {
-  font-size: var(--font-size-lg);
-  font-weight: var(--font-weight-black);
+  font-size: var(--font-size-md);
+  font-weight: var(--font-weight-bold);
   line-height: var(--line-height-tight);
 }
 
 .calmStatus {
   font-family: var(--font-sans);
   font-size: var(--font-size-xs);
-  font-weight: var(--font-weight-black);
+  font-weight: var(--font-weight-bold);
 }
 
 .surfaceRow {

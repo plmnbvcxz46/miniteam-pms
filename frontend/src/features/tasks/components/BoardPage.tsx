@@ -1,12 +1,11 @@
 import { createPortal } from "react-dom";
-import { Button } from "../../../components/ui/Button";
+import { TaskCard } from "../../../components/patterns/TaskCard";
 import { useBoardPage } from "../hooks/useBoardPage";
 import BatchAssignBar from "./BatchAssignBar";
 import BlockedBy from "./BlockedBy";
 import BoardColumn from "./BoardColumn";
 import BoardHeader from "./BoardHeader";
 import styles from "./BoardPage.module.css";
-import TaskCard from "./TaskCard";
 
 function DragGhost({ b }: { b: ReturnType<typeof useBoardPage> }) {
   if (!b.drag) return null;
@@ -15,8 +14,6 @@ function DragGhost({ b }: { b: ReturnType<typeof useBoardPage> }) {
   return createPortal(
     <TaskCard
       task={task}
-      today={b.today}
-      activities={b.activityMap[b.drag.taskId]}
       lifted
       floating
       style={{ left: b.drag.left, top: b.drag.top, width: b.drag.width }}
@@ -31,7 +28,8 @@ export default function BoardPage() {
   return (
     <section className={styles.page} id="view-board" data-view="board">
       <BoardHeader
-        kicker={b.kicker}
+        total={b.total}
+        parts={b.parts}
         filter={b.filter}
         onChangeFilter={b.setFilter}
         onCreateTask={b.handleCreateTask}
@@ -55,9 +53,7 @@ export default function BoardPage() {
               key={status}
               status={status}
               tasks={tasks}
-              today={b.today}
               isPast={b.isPast}
-              activityMap={b.activityMap}
               drag={b.drag}
               isDimmed={b.isDimmed}
               canMove={b.canMove}
@@ -65,21 +61,6 @@ export default function BoardPage() {
               selectedIds={b.batch.selecting ? b.batch.selected : undefined}
               onPressCard={b.handlePress}
               onOpenTask={b.handleOpenTask}
-              head={
-                b.handleCreateTask &&
-                status === "TODO" && (
-                  <div className={styles.headSlot}>
-                    <Button
-                      variant="dashed"
-                      size="md"
-                      fullWidth
-                      onClick={b.handleCreateTask}
-                    >
-                      + 新建任务
-                    </Button>
-                  </div>
-                )
-              }
             >
               {status === "BLOCKED" && (
                 <BlockedBy

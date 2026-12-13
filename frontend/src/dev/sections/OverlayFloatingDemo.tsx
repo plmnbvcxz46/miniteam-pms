@@ -65,7 +65,6 @@ function PopoverAndMenuDemo({ onAction }: { onAction: (action: string) => void }
         <PopoverAnchor asChild><DemoPopoverTrigger>展开 Popover 浮层 ▾</DemoPopoverTrigger></PopoverAnchor>
         <DemoPopoverContent padding={DEFAULT_POPOVER_PADDING}>
           <div className={widgetStyles.popoverBody}>
-            <span className={styles.kicker}>// ISSUE ARCHIVE</span>
             <span className={styles.code}>第 32 期 · 2026.11.22</span>
             <span className={styles.desc}>基于 Radix Popover Portal 渲染，自动碰撞翻转、Esc 或点击外部关闭并返还焦点。</span>
             <div className={styles.row}>
@@ -114,13 +113,12 @@ export function OverlayFloatingDemo({ onAction }: { onAction: (action: string) =
           <DrawerTrigger asChild><Button variant="default">{label}</Button></DrawerTrigger>
           <DemoDrawerContent
             size={size}
-            kicker={`// DRAWER · ${size.toUpperCase()}`}
             title={size === "md" ? "新建任务" : "系统设置"}
             description="基于 Radix Dialog：点阵遮罩、masthead 粗黑刊头双线（5px+1.5px）、大号 × 关闭钮、焦点陷阱与 Esc 关闭。"
             footer={
               <>
                 <DrawerClose asChild>
-                  <Button variant="accent" onClick={() => { explicitActionRef.current = true; onAction(`Drawer（${size}）：已保存并关闭`); }}>保存并关闭</Button>
+                  <Button variant="primary" onClick={() => { explicitActionRef.current = true; onAction(`Drawer（${size}）：已保存并关闭`); }}>保存并关闭</Button>
                 </DrawerClose>
                 <DrawerClose asChild>
                   <Button variant="default" onClick={() => { explicitActionRef.current = true; onAction(`Drawer（${size}）：已取消并关闭`); }}>取消</Button>

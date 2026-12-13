@@ -54,13 +54,14 @@ export function getTaskStatusNote(task: DiscussionTask): string {
   return taskStatusLabel[task.status] ?? "";
 }
 
-export function formatCollabKicker(
+/** 页头右侧短标签：讨论 6 · 今日 2 · 逾期 1 */
+export function formatCollabSummary(
   discussionCount: number,
   todayActivityCount: number,
   overdueCount: number,
 ): string {
-  const overduePart = overdueCount > 0 ? ` · ${overdueCount} 个关联逾期` : "";
-  return `${discussionCount} 个讨论 · 今天 ${todayActivityCount} 条动态${overduePart}`;
+  const overduePart = overdueCount > 0 ? ` · 逾期 ${overdueCount}` : "";
+  return `讨论 ${discussionCount} · 今日 ${todayActivityCount}${overduePart}`;
 }
 
 /** 文字里的 @ 提及片段 */

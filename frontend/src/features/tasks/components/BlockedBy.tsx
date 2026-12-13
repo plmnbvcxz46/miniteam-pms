@@ -13,7 +13,7 @@ export default function BlockedBy({ tasks, onOpenTask }: BlockedByProps) {
 
   return (
     <div className={styles.box}>
-      <span className={styles.kicker}>// BLOCKING</span>
+      <span className={styles.kicker}>受阻</span>
       <div className={styles.list}>
         {tasks.map((task) => (
           <ListRow

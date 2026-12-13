@@ -29,8 +29,7 @@ export default function DocumentRevising({
 }: DocumentRevisingProps) {
   return (
     <Panel
-      variant="flat"
-      kicker="// REVISING"
+      variant="plain"
       title="修订中"
       className={styles.panel}
       headerRight={

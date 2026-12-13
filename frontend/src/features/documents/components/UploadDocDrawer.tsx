@@ -45,7 +45,7 @@ function TaskAssociationField({
         value={form.taskQuery}
         onChange={form.handleTaskQueryChange}
         placeholder="输入任务名筛选"
-        headWord="TASKS"
+        headWord="任务"
         count={form.filteredTasks.length}
         emptyText="没有匹配的任务"
         openOn="focus"
@@ -172,8 +172,7 @@ export default function UploadDocDrawer({
     <FormDrawer
       open={isOpen}
       onOpenChange={handleOpenChange}
-      title="上传"
-      accentTitle="文档"
+      title="上传文档"
       submitLabel={form.submitting ? "上传中…" : "确认上传"}
       submitting={form.submitting}
       submitError={form.submitError || undefined}

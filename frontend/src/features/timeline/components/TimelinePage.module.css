@@ -1,18 +1,6 @@
+/* 时间线：页头、任务图、关键路径表，自上而下 */
 .page {
-  flex: none;
   display: flex;
   flex-direction: column;
-  gap: var(--space-4);
-  height: calc(100vh - 94px);
-  max-height: calc(100vh - 94px);
-  min-height: 480px;
-  overflow: hidden;
-}
-
-@media (width <= 900px) {
-  .page {
-    height: auto;
-    max-height: none;
-    overflow: visible;
-  }
+  gap: var(--space-6);
 }

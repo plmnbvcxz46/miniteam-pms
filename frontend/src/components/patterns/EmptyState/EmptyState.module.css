@@ -12,8 +12,9 @@
 
 .empty[data-variant="dashed"] {
   padding: var(--space-6);
-  border: var(--border-width-thin) dashed var(--color-border);
-  background-color: var(--color-empty-tint);
+  border: var(--border-width-thin) dashed var(--color-border-dashed);
+  border-radius: var(--radius-md);
+  background-color: var(--color-surface-raised);
 }
 
 .empty[data-variant="compact"] {
@@ -22,14 +23,14 @@
 
 .title {
   font-family: var(--font-sans);
-  font-size: var(--font-size-md);
+  font-size: var(--font-size-sm);
   font-weight: var(--font-weight-semibold);
   color: var(--color-text);
 }
 
 .description {
   margin: var(--space-0);
-  font-size: var(--font-size-md);
+  font-size: var(--font-size-sm);
   line-height: var(--line-height-normal);
   color: var(--color-text-muted);
 }

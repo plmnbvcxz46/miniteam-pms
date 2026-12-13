@@ -20,7 +20,6 @@ export default function BurndownPanel({
 }: BurndownPanelProps) {
   return (
     <Panel
-      kicker="// BURNDOWN"
       title="剩余任务"
       headerRight={<Legend items={BURNDOWN_LEGENDS} />}
       className={className}

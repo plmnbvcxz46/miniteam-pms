@@ -13,15 +13,10 @@ interface CriticalPanelProps {
 export default function CriticalPanel({ tasks, cpm }: CriticalPanelProps) {
   return (
     <Panel
-      variant="flat"
-      kicker="// CPM"
-      title="关键路径计算"
+      variant="plain"
+      count={cpm.total}
+      title="工作日 · 关键路径"
       className={styles.panel}
-      headerRight={
-        <span className={styles.total}>
-          总工期 <em>{cpm.total}</em> 个工作日
-        </span>
-      }
     >
       {tasks.length === 0 ? (
         <div className={styles.empty}>

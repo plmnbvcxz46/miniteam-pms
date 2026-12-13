@@ -1,6 +1,6 @@
 /* 成员工时面板与坐标轴样式（仅使用语义 Token） */
 .unit {
-  font-family: var(--font-mono);
+  font-family: var(--font-sans);
   font-size: var(--font-size-2xs);
   color: var(--color-text-muted);
 }
@@ -27,7 +27,7 @@
 }
 
 .name {
-  font-size: var(--font-size-sm);
+  font-size: var(--font-size-xs);
   font-weight: var(--font-weight-semibold);
   white-space: nowrap;
   overflow: hidden;
@@ -36,13 +36,13 @@
 
 .value {
   text-align: right;
-  font-family: var(--font-mono);
-  font-size: var(--font-size-lg);
-  font-weight: var(--font-weight-heavy);
+  font-family: var(--font-sans);
+  font-size: var(--font-size-md);
+  font-weight: var(--font-weight-bold);
 }
 
 .value[data-late="true"] {
-  color: var(--color-warning-text);
+  color: var(--color-accent);
 }
 
 .axisRow {
@@ -50,7 +50,7 @@
   display: grid;
   grid-template-columns: 78px minmax(0, 1fr) 30px;
   gap: var(--space-2);
-  font-family: var(--font-mono);
+  font-family: var(--font-sans);
   font-size: var(--font-size-2xs);
   line-height: var(--line-height-tight);
   color: var(--color-text-muted);

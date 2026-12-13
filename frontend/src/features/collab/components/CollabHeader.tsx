@@ -2,21 +2,21 @@ import { PageHeader } from "../../../components/patterns/PageHeader";
 import { Button } from "../../../components/ui/Button";
 
 interface CollabHeaderProps {
-  kicker: string;
+  /** 右侧短标签，如“讨论 6 · 今日 2” */
+  summary: string;
   readOnly: boolean;
   onOpenNew: () => void;
 }
 
-export function CollabHeader({ kicker, readOnly, onOpenNew }: CollabHeaderProps) {
+export function CollabHeader({ summary, readOnly, onOpenNew }: CollabHeaderProps) {
   return (
     <PageHeader
-      kicker={kicker}
-      title="团队"
-      accentTitle="协作"
+      title="团队协作"
+      aside={summary}
       actions={
         !readOnly ? (
-          <Button variant="accent" size="md" onClick={onOpenNew}>
-            + 发起讨论
+          <Button variant="primary" size="md" onClick={onOpenNew}>
+            发起讨论
           </Button>
         ) : undefined
       }

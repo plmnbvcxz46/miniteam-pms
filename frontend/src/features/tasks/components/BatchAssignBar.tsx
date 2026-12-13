@@ -42,7 +42,7 @@ export default function BatchAssignBar({
         </SelectContent>
       </Select>
       <Button
-        variant="accent"
+        variant="primary"
         disabled={count === 0 || userId === "" || applying}
         onClick={() => onApply(Number(userId))}
       >

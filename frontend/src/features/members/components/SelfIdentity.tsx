@@ -17,7 +17,7 @@ export default function SelfIdentity({
   skillTags,
 }: SelfIdentityProps) {
   return (
-    <Panel variant="dark" kicker="// PROFILE" title="基本信息">
+    <Panel variant="tint" title="基本信息">
       <div className={styles.body}>
         <b className={styles.name}>{user.realName}</b>
         <dl className={styles.kv}>

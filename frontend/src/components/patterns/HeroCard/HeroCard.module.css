@@ -1,58 +1,45 @@
-/* 报刊强调卡外壳：统一外框、顶栏、风险/平静/暖纸三态与底部摘要分割线 */
+/* 重点卡：alert 深绿实底白字、calm 浅灰绿底、surface 白底深绿描边 */
 .card {
-  border: var(--border-width-thin) solid var(--color-border-strong);
-  border-radius: var(--radius-none);
-  padding: var(--space-3) var(--space-4);
   display: flex;
   flex-direction: column;
-  gap: var(--space-1-5);
+  gap: var(--space-3);
   min-height: 0;
   min-width: 0;
+  padding: var(--space-4);
+  border-radius: var(--radius-md);
   overflow: hidden;
 }
 
 .card[data-tone="alert"] {
-  background-color: var(--color-accent);
-  color: var(--color-text);
-}
-
-.card[data-tone="calm"] {
   background-color: var(--comp-inverse-bg);
   color: var(--comp-inverse-text);
 }
 
+.card[data-tone="calm"] {
+  background-color: var(--color-surface-tint);
+  color: var(--color-text);
+}
+
 .card[data-tone="surface"] {
-  background-color: var(--color-surface);
+  background-color: var(--color-surface-raised);
+  border: var(--border-width-thick) solid var(--color-accent);
   color: var(--color-text);
 }
 
 .header {
   display: flex;
   justify-content: space-between;
-  align-items: flex-start;
-  gap: var(--space-2);
+  align-items: center;
+  gap: var(--space-3);
   flex-shrink: 0;
 }
 
-.heading {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-0-5);
-  min-width: 0;
-}
-
-.kicker {
-  font-family: var(--font-mono);
-  font-size: var(--font-size-2xs);
-  font-weight: var(--font-weight-heavy);
-  line-height: var(--line-height-none);
-}
-
 .title {
+  flex: 1;
+  min-width: 0;
   margin: var(--space-0);
-  font-family: var(--font-sans);
-  font-size: var(--font-size-lg);
-  font-weight: var(--font-weight-black);
+  font-size: var(--font-size-md);
+  font-weight: var(--font-weight-semibold);
   line-height: var(--line-height-tight);
 }
 
@@ -65,14 +52,14 @@
   flex-direction: column;
   flex: 1;
   min-height: 0;
-  gap: var(--space-1-5);
+  gap: var(--space-2);
 }
 
 .footer {
-  border-top: var(--border-width-hair) solid currentColor;
-  padding-top: var(--space-2);
-  font-size: var(--font-size-xs);
-  line-height: var(--line-height-tight);
-  min-width: 0;
   flex-shrink: 0;
+  min-width: 0;
+  padding-top: var(--space-2);
+  border-top: var(--border-width-hair) solid currentColor;
+  font-size: var(--font-size-xs);
+  line-height: var(--line-height-normal);
 }
