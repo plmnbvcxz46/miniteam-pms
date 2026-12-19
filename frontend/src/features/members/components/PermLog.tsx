@@ -21,7 +21,6 @@ export default function PermLog({ logs }: PermLogProps) {
   return (
     <section className={styles.wrap}>
       <div className={styles.head}>
-        <span className={styles.kicker}>变更记录</span>
         <b className={styles.title}>变更记录</b>
       </div>
       <ActivityFeed

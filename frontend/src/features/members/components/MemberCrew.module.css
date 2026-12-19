@@ -13,7 +13,7 @@
 .crew {
   display: grid;
   grid-auto-flow: column;
-  grid-template-rows: 84px 104px 46px 50px repeat(4, 50px);
+  grid-template-rows: 80px 96px 50px 48px repeat(4, 54px);
   column-gap: var(--space-3);
   min-width: 900px;
 }
@@ -28,7 +28,7 @@
   justify-content: center;
   gap: var(--space-0-5);
   border-bottom: var(--border-width-hair) solid var(--color-border-strong);
-  padding-right: var(--space-2);
+  padding: var(--space-1-5) var(--space-2) var(--space-1-5) var(--space-0);
   position: sticky;
   left: 0;
   z-index: var(--z-sticky);
@@ -38,13 +38,14 @@
 .labelTitle {
   font-size: var(--font-size-sm);
   font-weight: var(--font-weight-bold);
+  line-height: var(--line-height-tight);
 }
 
 .labelSub {
   font-family: var(--font-sans);
   font-size: var(--font-size-2xs);
   color: var(--color-text-muted);
-  line-height: var(--line-height-normal);
+  line-height: var(--line-height-tight);
 }
 
 .toolsCell {
@@ -124,14 +125,17 @@
 }
 
 .countCell {
-  flex-direction: row;
+  align-items: flex-start;
+}
+
+.countValue {
+  display: inline-flex;
   align-items: baseline;
-  justify-content: flex-start;
   gap: var(--space-1-5);
-  padding-top: var(--space-2);
   font-family: var(--font-sans);
   font-weight: var(--font-weight-bold);
   font-size: var(--font-size-xl);
+  line-height: var(--line-height-none);
 }
 
 .countUnit {
@@ -167,7 +171,7 @@
 
 @media (height <= 820px) {
   .crew {
-    grid-template-rows: 74px 86px 40px 42px repeat(4, 40px);
+    grid-template-rows: 72px 84px 44px 44px repeat(4, 48px);
   }
 
   .whoCell {

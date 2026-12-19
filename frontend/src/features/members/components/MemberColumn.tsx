@@ -82,7 +82,10 @@ export default function MemberColumn({
       />
 
       <div className={`${styles.cell} ${styles.countCell}`}>
-        {member.taskCount} <small className={styles.countUnit}>项</small>
+        <span className={styles.countValue}>
+          {member.taskCount}
+          <small className={styles.countUnit}>项</small>
+        </span>
       </div>
 
       <div className={`${styles.cell} ${styles.roleCell}`}>
