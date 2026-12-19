@@ -1,6 +1,19 @@
-/* 时间线：页头、任务图、关键路径表，自上而下 */
+/* 时间线：页头、任务图、关键路径表，桌面端一屏展示并各自内联滚动 */
 .page {
+  flex: none;
   display: flex;
   flex-direction: column;
-  gap: var(--space-6);
+  gap: var(--space-3);
+  height: calc(100vh - var(--shell-vh-offset));
+  max-height: calc(100vh - var(--shell-vh-offset));
+  min-height: var(--page-min-height);
+  overflow: hidden;
+}
+
+@media (width <= 900px) {
+  .page {
+    height: auto;
+    max-height: none;
+    overflow: visible;
+  }
 }

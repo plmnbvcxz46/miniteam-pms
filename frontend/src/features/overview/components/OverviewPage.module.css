@@ -1,12 +1,26 @@
-/* 概览：页头、12 列卡片行、本周排期，自上而下 */
+/* 概览：页头、12 列卡片行、本周排期，一屏展示，排期区局部内联滚动 */
 .page {
+  flex: none;
   display: flex;
   flex-direction: column;
-  gap: var(--space-6);
+  gap: var(--space-4);
+  height: calc(100vh - var(--shell-vh-offset));
+  max-height: calc(100vh - var(--shell-vh-offset));
+  min-height: var(--page-min-height);
+  overflow: hidden;
 }
 
 .cards {
+  flex-shrink: 0;
   display: grid;
   grid-template-columns: repeat(12, minmax(0, 1fr));
   gap: var(--space-2);
+}
+
+@media (width <= 1100px) {
+  .page {
+    height: auto;
+    max-height: none;
+    overflow: visible;
+  }
 }

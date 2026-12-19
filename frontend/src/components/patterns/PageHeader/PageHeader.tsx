@@ -20,7 +20,7 @@ export interface PageHeaderProps {
   aside?: ReactNode;
   /** 可选返回条（详情页） */
   breadcrumb?: ReactNode;
-  /** 字号档位：default（112px，窄屏 72px）| compact（详情页，恒定 72px） */
+  /** 字号档位：default（92px，窄屏 72px）| compact（详情页，恒定 72px） */
   size?: PageHeaderSize;
   /** 页头行右侧操作（详情页的编辑、返回等） */
   actions?: ReactNode;

@@ -7,7 +7,7 @@ import GanttDeps, { type DepHover } from "./GanttDeps";
 import styles from "./GanttPanel.module.css";
 import GanttRow from "./GanttRow";
 
-const ROW_HEIGHT = 40;
+const ROW_HEIGHT = 30;
 
 interface GanttBodyProps {
   tasks: TaskDetail[];

@@ -1,9 +1,20 @@
-/* 成员管理页主容器：min-width: 0 防止横向滚动矩阵撑宽外层主区域 */
+/* 成员管理页主容器：桌面端一屏锁高，min-width: 0 防止横向滚动矩阵撑宽外层主区域 */
 .view {
-  flex: 1;
+  flex: none;
   min-width: 0;
-  min-height: 0;
+  height: calc(100vh - var(--shell-vh-offset));
+  max-height: calc(100vh - var(--shell-vh-offset));
+  min-height: var(--page-min-height);
   display: flex;
   flex-direction: column;
   gap: var(--space-3);
+  overflow: hidden;
+}
+
+@media (width <= 900px) {
+  .view {
+    height: auto;
+    max-height: none;
+    overflow: visible;
+  }
 }

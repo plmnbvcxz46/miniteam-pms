@@ -1,9 +1,11 @@
 /* 成员权限横向矩阵样式：左侧吸顶指标列 + 按列流式成员卡（仅使用语义 Token） */
 .scrollWrap {
-  flex-shrink: 0;
+  flex: 1;
+  min-height: 0;
   width: 100%;
   min-width: 0;
-  overflow: auto hidden;
+  overflow: auto;
+  overscroll-behavior: contain;
   scrollbar-width: thin;
   scrollbar-color: var(--color-border-strong) transparent;
 }

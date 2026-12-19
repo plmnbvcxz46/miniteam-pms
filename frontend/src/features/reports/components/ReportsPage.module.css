@@ -1,8 +1,9 @@
 /* 统计报表页面布局：一屏展示（≤900px 降级自适应），3 列 × 2 行报刊网格 */
 .view {
-  flex: 1;
-  height: calc(100vh - 94px);
-  min-height: 480px;
+  flex: none;
+  height: calc(100vh - var(--shell-vh-offset));
+  max-height: calc(100vh - var(--shell-vh-offset));
+  min-height: var(--page-min-height);
   display: flex;
   flex-direction: column;
   gap: var(--space-3);
@@ -25,6 +26,7 @@
 @media (width <= 900px) {
   .view {
     height: auto;
+    max-height: none;
     overflow: visible;
   }
 

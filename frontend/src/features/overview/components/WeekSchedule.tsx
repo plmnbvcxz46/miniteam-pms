@@ -69,6 +69,7 @@ export function WeekSchedule({ schedule, onApplyAll, applying, onOpenTask }: Wee
   return (
     <Panel
       title="本周"
+      className={styles.panel}
       headerRight={
         <>
           <Legend items={LEGEND} />
@@ -93,15 +94,17 @@ export function WeekSchedule({ schedule, onApplyAll, applying, onOpenTask }: Wee
           <span />
         </div>
         <div className={styles.body}>
-          <span className={styles.columns} aria-hidden="true">
-            {schedule.days.map((day) => (
-              <span key={day.date} className={styles.column} data-today={day.isToday ? "true" : undefined} />
+          <div className={styles.bodyInner}>
+            <span className={styles.columns} aria-hidden="true">
+              {schedule.days.map((day) => (
+                <span key={day.date} className={styles.column} data-today={day.isToday ? "true" : undefined} />
+              ))}
+            </span>
+            {schedule.rows.map((row) => (
+              <ScheduleRow key={row.id} row={row} onOpenTask={onOpenTask} />
             ))}
-          </span>
-          {schedule.rows.map((row) => (
-            <ScheduleRow key={row.id} row={row} onOpenTask={onOpenTask} />
-          ))}
-          {schedule.rows.length === 0 && <p className={styles.empty}>本周没有排期</p>}
+            {schedule.rows.length === 0 && <p className={styles.empty}>本周没有排期</p>}
+          </div>
         </div>
       </div>
     </Panel>

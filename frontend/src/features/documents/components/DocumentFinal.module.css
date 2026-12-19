@@ -17,6 +17,8 @@
   align-content: start;
   overflow: hidden auto;
   min-height: 0;
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-border-strong) transparent;
 }
 
 .card {

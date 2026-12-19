@@ -15,7 +15,7 @@
 
 .root[data-variant="gantt"] {
   --tb-bar: 14px;
-  --tb-trk: 40px;
+  --tb-trk: var(--gantt-row-height);
   --tb-border: var(--border-width-thin);
 }
 
@@ -68,6 +68,18 @@
   height: var(--tb-bar);
   box-sizing: border-box;
   border-radius: var(--radius-full);
+}
+
+.fill[data-cut-start="true"],
+.frame[data-cut-start="true"] {
+  border-top-left-radius: 0;
+  border-bottom-left-radius: 0;
+}
+
+.fill[data-cut-end="true"],
+.frame[data-cut-end="true"] {
+  border-top-right-radius: 0;
+  border-bottom-right-radius: 0;
 }
 
 .fillInk {
