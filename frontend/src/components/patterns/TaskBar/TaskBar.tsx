@@ -71,9 +71,11 @@ function DueMark({
 
 function BarFrames({
   frames,
+  bounds,
   spanStyle,
 }: {
   frames: BarFrame[];
+  bounds: TimeSpan;
   spanStyle: (span: TimeSpan) => { left: string; width: string };
 }) {
   return (
@@ -85,6 +87,8 @@ function BarFrames({
           data-taskbar-hit="true"
           data-dashed={frame.dashed ? "true" : undefined}
           data-tail={frame.tail ? "true" : undefined}
+          data-cut-start={frame.from > bounds.from ? "true" : undefined}
+          data-cut-end={frame.to < bounds.to ? "true" : undefined}
           style={spanStyle(frame)}
         />
       ))}
@@ -94,9 +98,11 @@ function BarFrames({
 
 function BarFills({
   fills,
+  bounds,
   spanStyle,
 }: {
   fills: BarFill[];
+  bounds: TimeSpan;
   spanStyle: (span: TimeSpan) => { left: string; width: string };
 }) {
   return (
@@ -106,6 +112,8 @@ function BarFills({
           key={i}
           className={`${styles.fill} ${FILL_CLASS[fill.kind]}`}
           data-taskbar-hit="true"
+          data-cut-start={fill.from > bounds.from ? "true" : undefined}
+          data-cut-end={fill.to < bounds.to ? "true" : undefined}
           style={spanStyle(fill)}
         />
       ))}
@@ -190,6 +198,10 @@ export function TaskBar({
     left: pct(from),
     width: `${x(to) - x(from)}%`,
   });
+  const bounds: TimeSpan = {
+    from: Math.min(...model.frames.map((f) => f.from)),
+    to: Math.max(...model.frames.map((f) => f.to)),
+  };
   const label = `${taskStatusLabel[task.status]}，计划 ${formatDayLabel(task.planStart!)} 至 ${formatDayLabel(task.dueDate!)}`;
 
   return (
@@ -220,13 +232,13 @@ export function TaskBar({
 
         {variant === "gantt" ? (
           <>
-            <BarFrames frames={model.frames} spanStyle={spanStyle} />
-            <BarFills fills={model.fills} spanStyle={spanStyle} />
+            <BarFrames frames={model.frames} bounds={bounds} spanStyle={spanStyle} />
+            <BarFills fills={model.fills} bounds={bounds} spanStyle={spanStyle} />
           </>
         ) : (
           <>
-            <BarFills fills={model.fills} spanStyle={spanStyle} />
-            <BarFrames frames={model.frames} spanStyle={spanStyle} />
+            <BarFills fills={model.fills} bounds={bounds} spanStyle={spanStyle} />
+            <BarFrames frames={model.frames} bounds={bounds} spanStyle={spanStyle} />
           </>
         )}
 

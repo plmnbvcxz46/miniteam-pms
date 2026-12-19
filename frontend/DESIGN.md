@@ -137,6 +137,7 @@
 | `--radius-full` | `9999px` | 按钮、筛选项、徽标、头像、进度条、甘特条 |
 
 - **描边**：`--border-width-hair`（1px）用于分隔线和卡片浅描边；`--border-width-thin`（1.5px）用于按钮、头像、输入框和状态条；`--border-width-thick`（2px）用于区块标题下的墨线、强调卡描边和焦点环。
+- **外壳与一屏尺寸**：`--shell-masthead-height`（52px）、`--shell-padding-x`（`--space-6`）、`--shell-padding-bottom`（`--space-5`）、`--shell-main-padding-y`（`--space-5`）、`--shell-main-padding-x`（`--space-6`），由它们自动计算 `--shell-vh-offset` 供所有桌面一屏页使用；另规划 `--page-min-height`（480px）与 `--gantt-row-height`（30px，甘特行与 `TaskBar[data-variant="gantt"]` 共用）。
 - **阴影**：页面内不用阴影，层级靠底色区分。只有浮层用 `--shadow-float: 0 8px 24px rgba(17, 17, 17, 0.12)`，并配 1px 浅描边。
 
 ### 3.5 字体（`typography.css`）
@@ -153,9 +154,10 @@
 | `--font-size-md` | `15px` | 任务名、卡片标题、区块标题 |
 | `--font-size-lg` | `20px` | 页头数字旁的单位、抽屉小标题 |
 | `--font-size-xl` | `30px` | 卡片内日期、抽屉标题 |
+| `--font-size-2xl` | `40px` | 无 `figure` 页的中文页头标题（文档、成员、报表、协作） |
 | `--font-size-figure` | `52px` | 区块计数、预测日期等次级大数字 |
-| `--font-size-display-sm` | `72px` | 窄屏（`≤900px` 或高 `≤760px`）的页头数字 |
-| `--font-size-display` | `112px` | 页头数字 |
+| `--font-size-display-sm` | `72px` | 窄屏（`≤900px` 或高 `≤760px`）与 `compact` 页头数字 |
+| `--font-size-display` | `92px` | 页头数字 |
 
 - **行高**：`--line-height-solid`（0.9，大号数字）、`--line-height-none`（1，单行标签）、`--line-height-tight`（1.2，标题）、`--line-height-normal`（1.45，正文）、`--line-height-relaxed`（1.7，长文本）。
 - **字距**：`--letter-spacing-display`（-4px，页头数字）、`--letter-spacing-figure`（-2px，次级大数字）、`--letter-spacing-snug`（-1px，30px 日期）、`--letter-spacing-normal`（0）、`--letter-spacing-wide`（0.5px，11px 标签）。
@@ -170,10 +172,10 @@
 
 ## 4. 页面布局
 
-- **外壳**：顶栏高 60px（左侧 `MINITEAM` 字标、当前项目和期号，右侧周进度格、通知和账户）；左侧导航宽 184px，图标加文字，当前页为深绿圆角块白字；主内容区为 `--color-surface` 底、`--radius-lg` 圆角，内边距 28px 32px。画布、导航、顶栏都是 `--color-bg`，没有边框。
-- **页头**：概览、看板、时间线左侧是页头数字（`--font-size-display`），其余页面是页面名称（`--font-size-figure`）；右侧最多两行短标签或一条数量构成条，底部对齐。页头下面是工具行（筛选、搜索、主按钮），主按钮靠右。
+- **外壳**：顶栏高 `--shell-masthead-height`（52px；左侧 `MINITEAM` 字标、当前项目和期号，右侧周进度格、通知和账户）；左侧导航宽 184px，图标加文字，当前页为深绿圆角块白字；主内容区为 `--color-surface` 底、`--radius-lg` 圆角，内边距 `--shell-main-padding-y` / `--shell-main-padding-x`（20px 24px）。画布、导航、顶栏都是 `--color-bg`，没有边框。
+- **页头**：概览、看板、时间线左侧是页头数字（`--font-size-display`，92px；窄屏/矮屏及 `compact` 档位 `--font-size-display-sm`，72px），其余页面是页面名称（`--font-size-2xl`，40px）；右侧最多两行短标签或一条数量构成条，底部对齐。页头下面是工具行（筛选、搜索、主按钮），主按钮靠右。
 - **网格**：主内容用 12 列网格，卡片间距 `--space-2`。重点卡片占 5 列，次要卡片占 4 列，数字卡占 3 列。
-- **一屏展示**：主页面尽量收在一屏内，长列表在区块内部滚动（`overflow-y: auto`）；SVG 图表用定位贴合网格分配的高度，不让固有宽高比撑高页面。
+- **一屏展示**：桌面端主页面统一通过 `calc(100vh - var(--shell-vh-offset))` 锁死一屏，超长区域在容器内局部滚动（`overflow-y: auto`）；SVG 图表用定位贴合网格分配的高度，不让固有宽高比撑高页面。
 - **周视图与时间线**：左列任务名（180px），中间按天或按周的格子，右列头像（36px）；今天所在列用 `--color-accent-subtle` 底，今天线用深绿实线，计划完工线用墨色虚线，预测完工线用深绿虚线，线的标签写在图下方。
 
 ---

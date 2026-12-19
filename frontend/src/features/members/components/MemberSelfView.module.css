@@ -1,11 +1,14 @@
 /* 成员个人视图布局：上三等分卡片 + 下 2:1 负责任务与变更记录网格（仅使用语义 Token） */
 .view {
-  flex: 1;
+  flex: none;
   min-width: 0;
-  min-height: 0;
+  height: calc(100vh - var(--shell-vh-offset));
+  max-height: calc(100vh - var(--shell-vh-offset));
+  min-height: var(--page-min-height);
   display: flex;
   flex-direction: column;
   gap: var(--space-3);
+  overflow: hidden;
 }
 
 .grid {
@@ -22,6 +25,12 @@
 }
 
 @media (width <= 900px) {
+  .view {
+    height: auto;
+    max-height: none;
+    overflow: visible;
+  }
+
   .grid {
     grid-template-columns: minmax(0, 1fr);
     grid-template-rows: none;

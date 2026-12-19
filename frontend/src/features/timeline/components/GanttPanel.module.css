@@ -1,6 +1,7 @@
 /* 时间线图：吸顶日期轴、标记线（今天实线深绿、计划虚线墨色、预测虚线深绿）与任务行 */
 .panel {
   flex: 1;
+  min-height: 0;
 }
 
 .empty {
@@ -16,7 +17,7 @@
 }
 
 .chart {
-  padding-bottom: var(--space-6);
+  padding-bottom: var(--space-2);
 }
 
 .head {

@@ -47,4 +47,17 @@
   --focus-ring: var(--focus-ring-width) solid var(--focus-ring-color);
   --focus-ring-offset: 2px;
   --focus-ring-offset-inset: -2px;
+
+  /* 外壳与一屏布局尺寸 */
+  --shell-masthead-height: 52px;
+  --shell-padding-x: var(--space-6);
+  --shell-padding-bottom: var(--space-5);
+  --shell-main-padding-y: var(--space-5);
+  --shell-main-padding-x: var(--space-6);
+  --shell-vh-offset: calc(
+    var(--shell-masthead-height) + var(--shell-padding-bottom) +
+      var(--shell-main-padding-y) * 2
+  );
+  --page-min-height: 480px;
+  --gantt-row-height: 30px;
 }

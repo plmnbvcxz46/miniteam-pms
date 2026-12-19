@@ -58,7 +58,7 @@
 
 .urgent {
   grid-column: span 5;
-  min-height: 260px;
+  min-height: 204px;
 }
 
 .urgentFoot {
@@ -96,8 +96,8 @@
   flex: 1;
   flex-direction: column;
   justify-content: space-between;
-  gap: var(--space-3);
-  padding: var(--space-4);
+  gap: var(--space-2);
+  padding: var(--space-3);
   border: 0;
   border-radius: var(--radius-md);
   background-color: var(--comp-status-doing-bg);

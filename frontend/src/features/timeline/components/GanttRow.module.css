@@ -2,7 +2,7 @@
 .row {
   display: flex;
   align-items: center;
-  height: 34px;
+  height: var(--gantt-row-height);
   border-bottom: var(--border-width-hair) solid var(--color-border);
 }
 
