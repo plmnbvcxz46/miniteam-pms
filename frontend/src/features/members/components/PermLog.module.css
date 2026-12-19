@@ -11,14 +11,7 @@
 .head {
   display: flex;
   flex-direction: column;
-  gap: var(--space-0-5);
-}
-
-.kicker {
-  font-family: var(--font-sans);
-  font-size: var(--font-size-2xs);
-  font-weight: var(--font-weight-semibold);
-  color: var(--color-text-muted);
+  justify-content: flex-start;
 }
 
 .title {
